@@ -25,6 +25,11 @@ page shell where pairs give hearts, wish and claim.
   All database calls live in the data layer; stores hold signals,
   refresh on focus, and ignore stale responses after a pair switch.
 - Browser storage access is always wrapped (private mode, SSR).
+- Solid 2: no `<A>` (plain anchors with the base; the router sets
+  `aria-current`/`data-active`). Optional fetches use the small
+  `createFetched` helper, never async memos, so nothing suspends the
+  shell. Module-level stores reset during mount are `ownedWrite`.
+  Never put JSX at module level (breaks prerender).
 
 **Look and feel**
 - Warm editorial "paper + ink"; dark theme is "ember" (terracotta, not

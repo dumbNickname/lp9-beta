@@ -1,4 +1,4 @@
-import { Show, createEffect, createSignal, onMount } from "solid-js";
+import { Show, createEffect, createSignal, onSettled } from "solid-js";
 import { APP_NAME } from "~/constants";
 import { loading as sessionLoading, user } from "~/lib/session";
 import {
@@ -31,30 +31,40 @@ import { markRecoveryPrompted, wasRecoveryPrompted } from "~/lib/recoveryPrompte
 export default function AppShell() {
   // Grab a `#pair=` invite before anything else can drop it (onboarding,
   // remounts). PairFlow reads it from the pendingJoin signal.
-  onMount(() => {
+  onSettled(() => {
     captureInviteFromUrl();
   });
   // Already paired and opening someone's invite: go straight to the
   // new-pair flow, which lands on the confirm step.
-  createEffect(() => {
-    if (pendingJoin() && relationship() && !relationshipLoading()) setAddingPartner(true);
-  });
+  createEffect(
+    () => !!(pendingJoin() && relationship() && !relationshipLoading()),
+    (join) => {
+      if (join) setAddingPartner(true);
+    },
+  );
 
-  createEffect(() => {
-    if (user()) {
-      void refreshProfile();
-      void refreshRelationship();
-    }
-  });
+  // Solid 2 renders before effects in the same flush: without this gate the
+  // first frame after sign-in would mount Onboarding before the profile
+  // fetch has even flagged itself as loading.
+  const [fetchStarted, setFetchStarted] = createSignal(false);
+  createEffect(
+    () => user(),
+    (u) => {
+      if (u) {
+        void refreshProfile();
+        void refreshRelationship();
+        setFetchStarted(true);
+      }
+    },
+  );
   useProfileFocusRefresh();
   useRelationshipFocusRefresh();
 
   // Whether the recovery overlay is currently dismissed for the active
   // relationship. Recomputed when the active relationship changes.
-  const [recoveryDone, setRecoveryDone] = createSignal(false);
-  createEffect(() => {
+  const [recoveryDone, setRecoveryDone] = createSignal(() => {
     const rel = relationship();
-    setRecoveryDone(rel ? wasRecoveryPrompted(rel.id) : true);
+    return rel ? wasRecoveryPrompted(rel.id) : true;
   });
 
   const dismissRecovery = (relId: string) => {
@@ -66,7 +76,7 @@ export default function AppShell() {
   return (
     <main class="app-main">
       <h1 class="visually-hidden">{APP_NAME}</h1>
-      <Show when={!sessionLoading() && user()} fallback={<p>Loading...</p>}>
+      <Show when={!sessionLoading() && user() && fetchStarted()} fallback={<p>Loading...</p>}>
         <Show when={!profileLoading()} fallback={<p>Loading...</p>}>
           <Show when={profile()?.display_name} fallback={<Onboarding />}>
             <Show when={!relationshipLoading()} fallback={<p>Loading...</p>}>

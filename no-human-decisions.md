@@ -315,3 +315,29 @@ editorial paper + ink.
 - **Decision:** `qrcode` (MIT), generation-only.
 - **Owner input given:** picked `qrcode` over `qr-code-styling`.
 - **Alternatives:** `qr-code-styling` (logo/dot styling we don't need).
+
+## Solid 2 migration (redesign step 1)
+
+### D-S2.1 Same stack as the sibling project
+- **Decision:** Solid 2 + `@solidjs/router` 2 on plain Vite 8 with
+  `@solidjs/vite-plugin`; prerender `/`, `/privacy`, `/terms`, `/app`.
+  SolidStart/Vinxi dropped (no Solid 2 support).
+- **Owner input given:** asked for the same setup.
+
+### D-S2.2 `createFetched` instead of async memos
+- **Decision:** a tiny signal + effect helper replaces `createResource`
+  for optional lookups (names, status). Never suspends.
+- **Why:** an async memo would suspend into the shell's `<Loading>` and
+  blank the whole screen on every refetch.
+- **Alternatives:** async memos with local `<Loading>` boundaries.
+
+### D-S2.3 404 page is the `/app` shell
+- **Decision:** post-build copies the prerendered `/app` HTML to
+  `404.html`; the router renders the app for unknown paths; the Worker
+  uses `404-page` handling.
+- **Why:** Solid 2 hydrates the markup it gets; the home page as 404
+  would mismatch the app route.
+
+### D-S2.4 Same-page hash links get `aria-current`
+- **Decision:** accepted. The router marks `#how` on `/` as current
+  (same path). Harmless; revisit in the landing redesign.

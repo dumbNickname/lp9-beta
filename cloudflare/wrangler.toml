@@ -7,9 +7,9 @@ compatibility_date = "2026-10-01"
 workers_dev = true
 
 [assets]
-directory = "../.output/public"
+directory = "../dist/client"
 binding = "ASSETS"
-not_found_handling = "single-page-application"
+not_found_handling = "404-page"
 
 [triggers]
 crons = ["17 4 * * *"]

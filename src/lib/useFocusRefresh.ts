@@ -1,7 +1,7 @@
-import { onCleanup, onMount } from "solid-js";
+import { onSettled } from "solid-js";
 
 export function useFocusRefresh(fn: () => void | Promise<void>): void {
-  onMount(() => {
+  onSettled(() => {
     const onFocus = () => {
       if (document.visibilityState !== "visible") return;
       void Promise.resolve()
@@ -10,9 +10,9 @@ export function useFocusRefresh(fn: () => void | Promise<void>): void {
     };
     document.addEventListener("visibilitychange", onFocus);
     window.addEventListener("focus", onFocus);
-    onCleanup(() => {
+    return () => {
       document.removeEventListener("visibilitychange", onFocus);
       window.removeEventListener("focus", onFocus);
-    });
+    };
   });
 }

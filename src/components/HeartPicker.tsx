@@ -40,11 +40,10 @@ export default function HeartPicker(props: Props) {
             ref={(el) => (refs[n - 1] = el)}
             type="button"
             role="radio"
-            class="heart-picker-option"
-            classList={{ "is-on": (props.value ?? 0) >= n }}
-            aria-checked={props.value === n}
+            class={["heart-picker-option", { "is-on": (props.value ?? 0) >= n }]}
+            aria-checked={props.value === n ? "true" : "false"}
             aria-label={`${n} ${n === 1 ? "heart" : "hearts"}`}
-            tabIndex={(props.value ?? 1) === n ? 0 : -1}
+            tabindex={(props.value ?? 1) === n ? 0 : -1}
             disabled={props.disabled}
             onClick={() => select(n)}
             onKeyDown={(e) => onKeyDown(e, n)}

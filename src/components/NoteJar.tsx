@@ -47,8 +47,7 @@ export default function NoteJar(props: Props) {
       <h2 id="jar-title" class="visually-hidden">Memory jar</h2>
       <button
         type="button"
-        class="jar"
-        classList={{ "jar--empty": notes().length === 0, [`jar--shake${shake() % 2}`]: shake() > 0 }}
+        class={["jar", { "jar--empty": notes().length === 0, [`jar--shake${shake() % 2}`]: shake() > 0 }]}
         disabled={notes().length === 0}
         onClick={pull}
         aria-label={
@@ -72,7 +71,7 @@ export default function NoteJar(props: Props) {
               const [x, y, r, s] = SLOTS[i()]!;
               return (
                 <span
-                  class={`jar-heart jar-heart--${hueAt(i())}`}
+                  class={["jar-heart", `jar-heart--${hueAt(i())}`]}
                   style={{
                     "inset-inline-start": `${x}%`,
                     "inset-block-start": `${y}%`,

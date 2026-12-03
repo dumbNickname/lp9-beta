@@ -123,8 +123,7 @@ export default function RecoveryPassword(props: Props) {
 
   return (
     <form
-      class="recovery-password"
-      classList={{ "recovery-password--set": props.mode === "set" }}
+      class={["recovery-password", { "recovery-password--set": props.mode === "set" }]}
       onSubmit={handleSubmit}
     >
       <div class="recovery-art" aria-hidden="true">

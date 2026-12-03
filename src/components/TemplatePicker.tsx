@@ -58,7 +58,7 @@ export default function TemplatePicker(props: Props) {
               type="button"
               role="tab"
               class="segmented-option"
-              aria-selected={tab() === a}
+              aria-selected={tab() === a ? "true" : "false"}
               onClick={() => setTab(a)}
             >
               {ARCHETYPE_LABELS[a]}
@@ -70,7 +70,7 @@ export default function TemplatePicker(props: Props) {
         <For each={visible()} fallback={<li class="feed-empty">All of these are on your list.</li>}>
           {(t) => (
             <li>
-              <label class="template-item" classList={{ "is-on": picked().has(t.key) }}>
+              <label class={["template-item", { "is-on": picked().has(t.key) }]}>
                 <input
                   type="checkbox"
                   checked={picked().has(t.key)}

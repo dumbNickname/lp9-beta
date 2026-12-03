@@ -1,5 +1,5 @@
 {
-  "exclude": ["node_modules", "supabase/functions", "cloudflare", ".output", ".vinxi"],
+  "exclude": ["node_modules", "supabase/functions", "cloudflare", "dist"],
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
@@ -13,8 +13,8 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
-    "types": ["vinxi/types/client", "vitest/globals", "node"],
+    "jsxImportSource": "@solidjs/web",
+    "types": ["vite/client", "vitest/globals", "node"],
     "paths": {
       "~/*": ["./src/*"]
     }

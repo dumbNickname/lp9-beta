@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, Show } from "solid-js";
 import { HeartRow } from "~/components/HeartIcon";
 import { COMMENT_MAX } from "~/lib/crypto/comments";
 import { friendlyPointsError } from "~/lib/data/points";
@@ -31,10 +31,10 @@ export default function HeartNote(props: Props) {
   const ticking = createMemo(
     () => props.mine && withinWindow(props.item.created_at, EDIT_WINDOW_MS, now()),
   );
-  createEffect(() => {
-    if (!ticking()) return;
+  createEffect(ticking, (on) => {
+    if (!on) return;
     const t = setInterval(() => setNow(Date.now()), 15_000);
-    onCleanup(() => clearInterval(t));
+    return () => clearInterval(t);
   });
 
   const [editing, setEditing] = createSignal(false);
@@ -72,8 +72,7 @@ export default function HeartNote(props: Props) {
 
   return (
     <li
-      class="note"
-      classList={{ "note--mine": props.mine, "note--theirs": !props.mine, "note--new": !!props.isNew }}
+      class={["note", { "note--mine": props.mine, "note--theirs": !props.mine, "note--new": !!props.isNew }]}
     >
       <div class="note-meta">
         <span class="note-who">
@@ -96,7 +95,7 @@ export default function HeartNote(props: Props) {
               <span class="visually-hidden">Edit comment</span>
               <textarea
                 rows={2}
-                maxLength={COMMENT_MAX}
+                maxlength={COMMENT_MAX}
                 value={draft()}
                 onInput={(e) => setDraft(e.currentTarget.value)}
                 disabled={busy()}

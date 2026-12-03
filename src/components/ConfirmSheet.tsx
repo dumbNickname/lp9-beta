@@ -1,5 +1,5 @@
 import { createSignal, onCleanup, Show } from "solid-js";
-import { Portal } from "solid-js/web";
+import { Portal } from "@solidjs/web";
 
 // In-app confirm sheet replacing window.confirm (PRD-44). One global
 // instance; `confirmSheet()` resolves true/false. Falls back to
@@ -20,7 +20,14 @@ interface Pending extends ConfirmOptions {
 
 type Choice = "confirm" | "alt" | "cancel";
 
-const [pending, setPending] = createSignal<Pending | null>(null);
+const [pending, setPendingSignal] = createSignal<Pending | null>(null);
+// Plain mirror: Solid 2 reads lag writes until the next flush, and two
+// sheets can be requested in one tick (the first must still be cancelled).
+let current: Pending | null = null;
+const setPending = (p: Pending | null) => {
+  current = p;
+  setPendingSignal(() => p);
+};
 let mounted = false;
 
 export function confirmSheet(opts: ConfirmOptions): Promise<boolean> {
@@ -35,7 +42,7 @@ export function choiceSheet(opts: ConfirmOptions & { altLabel?: string }): Promi
       window.confirm([opts.title, opts.body].filter(Boolean).join("\n\n"));
     return Promise.resolve(ok ? "confirm" : "cancel");
   }
-  pending()?.resolve("cancel");
+  current?.resolve("cancel");
   return new Promise((resolve) => setPending({ ...opts, resolve }));
 }
 
@@ -43,7 +50,7 @@ export default function ConfirmHost() {
   mounted = true;
   onCleanup(() => {
     mounted = false;
-    pending()?.resolve("cancel");
+    current?.resolve("cancel");
     setPending(null);
   });
 
@@ -52,7 +59,7 @@ export default function ConfirmHost() {
   let lastFocus: Element | null = null;
 
   const close = (choice: Choice) => {
-    const p = pending();
+    const p = current;
     setPending(null);
     p?.resolve(choice);
     if (lastFocus instanceof HTMLElement) lastFocus.focus();
@@ -90,8 +97,7 @@ export default function ConfirmHost() {
               <div class="sheet-actions">
                 <button
                   ref={confirmBtn}
-                  type="button"
-                  classList={{ "is-danger": p.tone === "danger" }}
+                  type="button" class={{ "is-danger": p.tone === "danger" }}
                   onClick={() => close("confirm")}
                 >
                   {p.confirmLabel ?? "OK"}

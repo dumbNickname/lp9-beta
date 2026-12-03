@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, For, onSettled, Show } from "solid-js";
 import { sendTestPush, testPushResult } from "~/lib/data/push";
 import { errorMessage } from "~/lib/data/errors";
 import { isIos, isStandalone, SW_URL } from "~/lib/pwa";
@@ -111,7 +111,7 @@ export default function NotificationsCard() {
     }
   };
 
-  onMount(() => {
+  onSettled(() => {
     setDebug(debugEnabled());
     void check();
     if (!debugEnabled() || !("serviceWorker" in navigator)) return;
@@ -122,7 +122,7 @@ export default function NotificationsCard() {
       setSwLog(d.ok ? "Device received the push and showed it." : `Device received the push, show failed: ${d.error}`);
     };
     navigator.serviceWorker.addEventListener("message", onMsg);
-    onCleanup(() => navigator.serviceWorker.removeEventListener("message", onMsg));
+    return () => navigator.serviceWorker.removeEventListener("message", onMsg);
   });
   useFocusRefresh(check);
 
@@ -199,7 +199,7 @@ export default function NotificationsCard() {
           <button
             type="button"
             class="quiet small"
-            aria-pressed={state() === "on"}
+            aria-pressed={state() === "on" ? "true" : "false"}
             onClick={() => void toggle()}
             disabled={busy()}
           >

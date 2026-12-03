@@ -107,7 +107,9 @@ Docs describe ideas, contracts and where things live, not code lines.
 
 ## Tech stack (locked)
 
-- SolidJS + SolidStart (Vinxi), strict TypeScript, pnpm.
+- Solid 2 (`solid-js`, `@solidjs/web`, `@solidjs/router` 2) on plain
+  Vite 8 with `@solidjs/vite-plugin` (prerendered pages + hydration),
+  strict TypeScript, pnpm. Build output: `dist/client`.
 - Static pages + SPA `/app`, built at `/`. Beta: Cloudflare Worker
   (`master`). Production: GitHub Pages at `endeary.com` (`release`).
 - Supabase (Postgres, anonymous auth, RLS, Edge Functions), EU

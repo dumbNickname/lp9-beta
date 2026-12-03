@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 import { isIos, isStandalone } from "~/lib/pwa";
 
 interface BeforeInstallPromptEvent extends Event {
@@ -12,7 +12,7 @@ export default function InstallApp() {
   const [deferred, setDeferred] = createSignal<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = createSignal(false);
 
-  onMount(() => {
+  onSettled(() => {
     setInstalled(isStandalone());
     const onPrompt = (e: Event) => {
       e.preventDefault();
@@ -21,10 +21,10 @@ export default function InstallApp() {
     const onInstalled = () => setInstalled(true);
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
-    onCleanup(() => {
+    return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
-    });
+    };
   });
 
   const install = async () => {

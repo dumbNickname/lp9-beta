@@ -1,4 +1,4 @@
-import { createSignal, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 import QRCode from "qrcode";
 import { buildInvitePayload, buildInviteUrl } from "~/lib/pairing/qr";
 
@@ -29,7 +29,7 @@ export default function InviteQR(props: InviteQRProps) {
           : undefined,
     });
 
-  onMount(() => {
+  onSettled(() => {
     if (!canvas) return;
     QRCode.toCanvas(canvas, inviteUrl(), { errorCorrectionLevel: "M" }).catch(
       () => setError(true),

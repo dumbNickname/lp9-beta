@@ -20,8 +20,8 @@ scripts source.
   (§16h).
 - The pre-commit hook runs gitleaks on staged changes; `--no-verify` is
   the documented escape hatch.
-- The post-build step copies the shell to `404.html` so deep links into
-  `/app` work (§11b), writes a disallow-all `robots.txt` (until launch)
+- The post-build step copies the prerendered `/app` shell to `404.html`
+  so deep links work (§11b), drops Vite's build manifest, writes a disallow-all `robots.txt` (until launch)
   and sets the manifest name from the build's app name.
 - The beta deploy script builds, deploys the Cloudflare Worker and
   syncs keep-alive secrets. Values: exported vars, then `.env.beta`,

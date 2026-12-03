@@ -1,13 +1,22 @@
 import { render } from "@solidjs/testing-library";
-import { MemoryRouter, Route } from "@solidjs/router";
-import { describe, expect, it } from "vitest";
+import { createRouter, memoryHistory } from "@solidjs/router";
+import { describe, expect, it, vi } from "vitest";
 import SiteNav from "~/components/SiteNav";
 
-function renderNav(base = "") {
+function renderNav(path = "/") {
+  const Router = createRouter({
+    routes: [{ path: "/*", component: () => null }],
+    history: memoryHistory(path),
+  });
   return render(() => (
-    <MemoryRouter base={base} root={SiteNav}>
-      <Route path="*" component={() => null} />
-    </MemoryRouter>
+    <Router>
+      {(props) => (
+        <>
+          <SiteNav />
+          {props.children}
+        </>
+      )}
+    </Router>
   ));
 }
 
@@ -19,31 +28,62 @@ describe("SiteNav", () => {
     }
   });
 
-  it("prefixes hrefs with the router base (GitHub Pages sub-path)", () => {
-    const { getByRole } = renderNav("/lp9-beta");
-    expect(getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe(
-      "/lp9-beta/privacy",
-    );
-    expect(getByRole("link", { name: "App" }).getAttribute("href")).toBe(
-      "/lp9-beta/app",
-    );
-  });
-
-  it("isCurrent: end-exact for home, prefix for others, trailing slash tolerant", async () => {
-    const { isCurrent } = await import("~/components/SiteNav");
-    expect(isCurrent("/lp9-beta/", "/lp9-beta", true)).toBe(true);
-    expect(isCurrent("/lp9-beta/app/", "/lp9-beta", true)).toBe(false);
-    expect(isCurrent("/lp9-beta/app/", "/lp9-beta/app")).toBe(true);
-    expect(isCurrent("/lp9-beta", "/lp9-beta/app")).toBe(false);
-    expect(isCurrent("/lp9-beta/application", "/lp9-beta/app")).toBe(false);
-  });
-
-  it("only the current page link has aria-current", () => {
+  it("links carry the Vite base", () => {
     const { getByRole } = renderNav();
+    expect(getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
+    expect(getByRole("link", { name: "App" }).getAttribute("href")).toBe("/app");
+    expect(getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+  });
+
+  it.each([
+    ["/", "Home"],
+    ["/privacy", "Privacy"],
+    ["/terms", "Terms"],
+  ])("on %s only %s has aria-current", (path, name) => {
+    const { getByRole } = renderNav(path);
     const current = ["Home", "App", "Privacy", "Terms"].filter(
-      (name) => getByRole("link", { name }).getAttribute("aria-current") === "page",
+      (n) => getByRole("link", { name: n }).getAttribute("aria-current") === "page",
     );
-    expect(current).toEqual(["Home"]);
+    expect(current).toEqual([name]);
+  });
+
+  it("marks App active (not current) under /app/*", () => {
+    const { getByRole } = renderNav("/app/settings");
+    const app = getByRole("link", { name: "App" });
+    expect(app.hasAttribute("data-active")).toBe(true);
+    expect(app.getAttribute("aria-current")).toBeNull();
+    expect(getByRole("link", { name: "Home" }).hasAttribute("data-active")).toBe(false);
+  });
+
+  it("supports a sub-path base (BASE_PATH)", async () => {
+    vi.resetModules();
+    vi.stubEnv("BASE_URL", "/lp9-beta/");
+    try {
+      const { render: r } = await import("@solidjs/testing-library");
+      const router = await import("@solidjs/router");
+      const Nav = (await import("~/components/SiteNav")).default;
+      const Router = router.createRouter({
+        base: "/lp9-beta",
+        routes: [{ path: "/*", component: () => null }],
+        history: router.memoryHistory("/lp9-beta/privacy"),
+      });
+      const { getByRole } = r(() => (
+        <Router>
+          {(props) => (
+            <>
+              <Nav />
+              {props.children}
+            </>
+          )}
+        </Router>
+      ));
+      const privacy = getByRole("link", { name: "Privacy" });
+      expect(privacy.getAttribute("href")).toBe("/lp9-beta/privacy");
+      expect(privacy.getAttribute("aria-current")).toBe("page");
+      expect(getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/lp9-beta/");
+      expect(getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
-

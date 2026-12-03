@@ -348,9 +348,8 @@ the partner missed it (because they didn't have their phone, etc.).
 - **Deep-link handling on GH Pages:** use the standard 404.html fallback
   trick (GH Pages serves `404.html` for any unmatched path; we set that to
   the app shell, which then reads the URL and renders the right view).
-- Alternative: configure `app.config.ts` prerender so each `/app/*`
-  sub-route emits the same shell HTML — cleaner than 404 trick. Decide at
-  implementation time; both work.
+- The 404 page is a copy of the prerendered `/app` shell; the router
+  renders the app for any unknown path so hydration matches.
 
 #### 11c. "How it works" content
 - **Decision:** **Section on `/`**, not a separate route, for MVP.
@@ -453,7 +452,7 @@ All non-optional; ship with MVP:
 - **Implementation pattern:**
   - CSS custom properties on `:root` for color tokens.
   - `[data-theme="dark"]` selector overrides them.
-  - Inline script in `entry-server.tsx` reads `localStorage("theme")`
+  - Inline script in the document head reads `localStorage("theme")`
     *before paint* to prevent flash.
   - `prefers-color-scheme` media query handles "system."
   - Toggle UI in app header / settings.
@@ -687,7 +686,10 @@ A scheduled job (Supabase Edge Function or pg_cron) runs daily to:
 
 ## Tech stack (locked in)
 
-- **Framework:** SolidJS + SolidStart + Vinxi
+- **Framework (amended 2026-12-03):** Solid 2 + `@solidjs/router` 2 on
+  plain Vite 8 via `@solidjs/vite-plugin` (static prerender of `/`,
+  `/privacy`, `/terms`, `/app`). Replaced SolidStart/Vinxi, which do not
+  support Solid 2; same setup as the sibling project that migrated first.
 - **Build:** Static site generation where possible (SEO homepage), SPA for
   authenticated app area
 - **Package manager:** pnpm
@@ -947,7 +949,7 @@ Rule of thumb: **secrets never enter the repo, even by accident.**
 Layers, top to bottom:
 
 1. **`.env` at repo root, gitignored.** Local dev secrets only. Loaded
-   by Vite/Vinxi automatically. `VITE_` prefix = exposed to browser
+   by Vite automatically. `VITE_` prefix = exposed to browser
    bundle (intentional, e.g. `VITE_SUPABASE_URL`,
    `VITE_SUPABASE_ANON_KEY`). No prefix = server-only.
 2. **`.env.example` committed.** Documents which variables exist with

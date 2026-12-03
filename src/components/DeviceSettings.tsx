@@ -1,6 +1,7 @@
-import { createResource, createSignal, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { confirmSheet } from "~/components/ConfirmSheet";
 import RecoveryPassword from "~/components/RecoveryPassword";
+import { createFetched } from "~/lib/createFetched";
 import { getKey } from "~/lib/crypto/keystore";
 import { getRelationshipWrap } from "~/lib/data/relationship";
 import { resetAccount } from "~/lib/session";
@@ -19,7 +20,7 @@ export default function DeviceSettings(props: Props) {
   const [resetting, setResetting] = createSignal(false);
   const [saved, setSaved] = createSignal("");
 
-  const [status, { refetch }] = createResource(
+  const { value: status, loading: statusLoading, refetch } = createFetched(
     () => props.relationshipId,
     async (relId) => {
       const [key, wrap] = await Promise.all([
@@ -47,7 +48,7 @@ export default function DeviceSettings(props: Props) {
   const done = (msg: string) => {
     setPanel(null);
     setSaved(msg);
-    void refetch();
+    refetch();
     props.onKeyRestored?.();
   };
 
@@ -67,7 +68,7 @@ export default function DeviceSettings(props: Props) {
               <div>
                 <p class="settings-label">Recovery password</p>
                 <p class="settings-value">
-                  <Show when={!status.loading} fallback={"Checking..."}>
+                  <Show when={!statusLoading()} fallback={"Checking..."}>
                     {status()?.hasPassword
                       ? "Set — you can unlock notes on a new device."
                       : "Not set — notes are only readable here."}

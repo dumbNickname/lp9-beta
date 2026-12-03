@@ -1,4 +1,4 @@
-import { createEffect, createResource, createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
 import AppBar from "~/components/AppBar";
 import ForPartner from "~/components/ForPartner";
 import HeartComposer from "~/components/HeartComposer";
@@ -13,6 +13,7 @@ import RecoveryPassword from "~/components/RecoveryPassword";
 import SettingsPage from "~/components/SettingsPage";
 import GuidePage from "~/components/GuidePage";
 import TabBar, { type Page, type Tab, readPage, readTab, writeTab } from "~/components/TabBar";
+import { createFetched } from "~/lib/createFetched";
 import { getDisplayName } from "~/lib/data/profile";
 import type { Relationship } from "~/lib/data/types";
 import { otherMember } from "~/lib/relationship";
@@ -42,14 +43,14 @@ export default function Dashboard(props: Props) {
   const partnerId = () => otherMember(props.relationship, props.userId);
   // Re-fetched on tab focus so a partner's rename shows up (PRD-34).
   const [partnerTick, setPartnerTick] = createSignal(0);
-  const [partnerNameRes] = createResource(
+  const { value: partnerNameRes } = createFetched(
     () => ({ id: partnerId(), tick: partnerTick() }),
     ({ id }) => getDisplayName(id).catch(() => null),
   );
-  const partnerName = () => partnerNameRes.latest || "your partner";
+  const partnerName = () => partnerNameRes() || "your partner";
 
   // Names for every pair on this account (switcher, PRD-43).
-  const [pairNames] = createResource(
+  const { value: pairNames } = createFetched(
     () => ({
       pairs: relationships().map((r) => ({
         id: r.id,
@@ -68,7 +69,7 @@ export default function Dashboard(props: Props) {
     },
   );
   const pairs = () =>
-    relationships().map((r) => ({ id: r.id, partnerName: pairNames.latest?.get(r.id) ?? "…" }));
+    relationships().map((r) => ({ id: r.id, partnerName: pairNames()?.get(r.id) ?? "…" }));
 
   const [restoring, setRestoring] = createSignal(false);
 
@@ -78,11 +79,16 @@ export default function Dashboard(props: Props) {
   resetCoupons();
   resetClaims();
 
-  createEffect(() => {
-    void refreshPoints(props.relationship.id, props.userId);
-    void refreshClaims(props.relationship.id);
-    void refreshCoupons(props.relationship.id);
-  });
+  // Keyed by id: a refreshed relationship object must not refetch everything.
+  const relId = createMemo(() => props.relationship.id);
+  createEffect(
+    () => [relId(), props.userId] as const,
+    ([relId, userId]) => {
+      void refreshPoints(relId, userId);
+      void refreshClaims(relId);
+      void refreshCoupons(relId);
+    },
+  );
 
   // Things waiting on me: drafts to approve + claims to answer/deliver.
   const waitingOnMe = () =>
@@ -120,7 +126,7 @@ export default function Dashboard(props: Props) {
     setPage(null);
     writeTab(tab());
   };
-  onMount(() => {
+  onSettled(() => {
     const onHash = () => {
       const p = readPage();
       setPage(p);
@@ -134,10 +140,10 @@ export default function Dashboard(props: Props) {
     };
     window.addEventListener("hashchange", onHash);
     document.addEventListener("visibilitychange", onFocus);
-    onCleanup(() => {
+    return () => {
       window.removeEventListener("hashchange", onHash);
       document.removeEventListener("visibilitychange", onFocus);
-    });
+    };
   });
   const greeting = () => {
     const h = new Date().getHours();
@@ -147,7 +153,7 @@ export default function Dashboard(props: Props) {
     claims().filter((c) => c.claimer_id === props.userId && c.status === "accepted").length;
 
   return (
-    <div class="dashboard" classList={{ [`dashboard--${tab()}`]: true }} data-warmth={weekWarmth(feed())}>
+    <div class={["dashboard", { [`dashboard--${tab()}`]: true }]} data-warmth={weekWarmth(feed())}>
       <AppBar
         myName={props.displayName}
         partnerName={partnerName()}
@@ -170,7 +176,7 @@ export default function Dashboard(props: Props) {
       <Show when={page() === "settings"}>
         <SettingsPage
           myName={props.displayName}
-          partnerName={partnerNameRes.latest ?? null}
+          partnerName={partnerNameRes() ?? null}
           relationshipId={props.relationship.id}
           onBack={closePage}
           onNewPair={() => setAddingPartner(true)}
@@ -189,7 +195,7 @@ export default function Dashboard(props: Props) {
         <div class="card">
           <PairBadge
             myName={props.displayName}
-            partnerName={partnerNameRes.latest ?? null}
+            partnerName={partnerNameRes() ?? null}
             startEditing
             onDone={() => setEditingName(false)}
           />

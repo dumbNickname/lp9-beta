@@ -78,7 +78,7 @@ export default function ClaimRow(props: Props) {
   };
 
   return (
-    <li class="claim" classList={{ [`claim--${props.claim.status}`]: true }}>
+    <li class={["claim", { [`claim--${props.claim.status}`]: true }]}>
       <div class="claim-main">
         <span class="coupon-emoji" aria-hidden="true">{props.coupon?.emoji || "♡"}</span>
         <div class="claim-body">
@@ -89,11 +89,11 @@ export default function ClaimRow(props: Props) {
             <strong>{props.coupon?.title ?? "a coupon"}</strong>
           </p>
           <p class="claim-status">
-            <span class="claim-state" classList={{ [`claim-state--${props.claim.status}`]: true }}>
+            <span class={["claim-state", { [`claim-state--${props.claim.status}`]: true }]}>
               {claimStatusText(props.claim, mine(), props.partnerName)}
             </span>
             <Show when={props.claim.status === "accepted"}>
-              <span class="when-chip" classList={{ [`when-chip--${urgencyOf(props.claim.scheduled_date)}`]: true }}>
+              <span class={["when-chip", { [`when-chip--${urgencyOf(props.claim.scheduled_date)}`]: true }]}>
                 {props.claim.scheduled_date ? scheduleLabel(props.claim.scheduled_date) : "date to agree"}
               </span>
             </Show>
@@ -157,7 +157,7 @@ export default function ClaimRow(props: Props) {
           <button
             type="button"
             class="link-button claim-details-toggle"
-            aria-expanded={details()}
+            aria-expanded={details() ? "true" : "false"}
             onClick={() => setDetails((v) => !v)}
           >
             {details() ? "Less" : "Details"}
@@ -188,7 +188,7 @@ export default function ClaimRow(props: Props) {
                 : "Why cancel? (optional)"}
             <input
               type="text"
-              maxLength={200}
+              maxlength={200}
               value={note()}
               placeholder={mode() === "accept" ? "Saturday morning?" : ""}
               onInput={(e) => setNote(e.currentTarget.value)}

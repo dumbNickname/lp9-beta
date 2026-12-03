@@ -105,7 +105,7 @@ export default function HeartComposer(props: Props) {
           <span class="visually-hidden">Comment (optional)</span>
           <textarea
             rows={3}
-            maxLength={COMMENT_MAX}
+            maxlength={COMMENT_MAX}
             placeholder={prompt}
             value={text()}
             onInput={(e) => {
@@ -115,8 +115,7 @@ export default function HeartComposer(props: Props) {
             disabled={busy()}
           />
           <span
-            class="composer-counter"
-            classList={{ "is-low": remaining() <= 20 }}
+            class={["composer-counter", { "is-low": remaining() <= 20 }]}
             aria-live="polite"
           >
             {remaining()}

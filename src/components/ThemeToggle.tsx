@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 import {
   applyEffectiveTheme,
   nextChoice,
@@ -22,7 +22,7 @@ export default function ThemeToggle() {
     applyEffectiveTheme(resolveEffectiveTheme(c, systemPrefersDark()));
   };
 
-  onMount(() => {
+  onSettled(() => {
     const stored = readStoredChoice();
     setChoice(stored);
     sync(stored);
@@ -38,7 +38,7 @@ export default function ThemeToggle() {
       if (choice() === "system") sync("system");
     };
     mq.addEventListener("change", onChange);
-    onCleanup(() => mq.removeEventListener("change", onChange));
+    return () => mq.removeEventListener("change", onChange);
   });
 
   const cycle = () => {

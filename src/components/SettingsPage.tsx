@@ -5,7 +5,7 @@ import PairBadge from "~/components/PairBadge";
 import PrivacyToggle from "~/components/PrivacyToggle";
 import ThemeToggle from "~/components/ThemeToggle";
 
-const HOME = import.meta.env.SERVER_BASE_URL || "/";
+const HOME = import.meta.env.BASE_URL || "/";
 
 interface Props {
   myName: string;

@@ -1,17 +1,16 @@
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
-import solid from "eslint-plugin-solid/configs/typescript";
+import solid from "eslint-plugin-solid/configs/v2";
 
 export default tseslint.config(
   {
     ignores: [
       "node_modules/**",
-      ".output/**",
-      ".vinxi/**",
       "dist/**",
       "supabase/functions/**",
       "cloudflare/**",
       ".git/**",
+      ".opencode/**",
     ],
   },
   js.configs.recommended,

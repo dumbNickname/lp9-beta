@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { QrIcon, ScanIcon } from "~/components/Icons";
 import InviteQR from "~/components/InviteQR";
@@ -253,22 +253,19 @@ export default function PairFlow() {
   // wins if both somehow appear, so we only consume the deep link when no
   // invite is outstanding. The AES key persists in IndexedDB; pending
   // metadata in localStorage. (D-25.3)
-  onMount(() => {
+  onSettled(() => {
     const pending = readPendingInvite();
     if (pending) {
       setInvite(pending);
       setView("invite");
       startPolling(pending.code);
-      return;
+    } else {
+      // The shell may already have captured it (e.g. before onboarding).
+      const deepLink = captureInviteFromUrl();
+      if (deepLink) handleDecode(deepLink);
     }
-    // The shell may already have captured it (e.g. before onboarding).
-    const deepLink = captureInviteFromUrl();
-    if (deepLink) {
-      handleDecode(deepLink);
-    }
+    return stopPolling;
   });
-
-  onCleanup(stopPolling);
 
   const confirmName = () => confirm()?.peek?.display_name || "your partner";
 

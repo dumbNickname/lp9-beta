@@ -1,4 +1,4 @@
-import { createSignal, onMount, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
 import { currentPushState, enablePush, type PushState } from "~/lib/push";
 
 // One-tap notification ask on the paired moment (owner 2026-10-18). The
@@ -6,7 +6,7 @@ import { currentPushState, enablePush, type PushState } from "~/lib/push";
 export default function PairedPushAsk(props: { partnerName: string }) {
   const [state, setState] = createSignal<PushState | "loading" | "busy">("loading");
 
-  onMount(() => {
+  onSettled(() => {
     void currentPushState().then(setState, () => setState("unsupported"));
   });
 

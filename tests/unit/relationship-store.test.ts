@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
 const mockGetMyRelationships = vi.fn();
@@ -69,6 +70,7 @@ describe("stores/relationship", () => {
     expect(store.relationships().map((r) => r.id)).toEqual(["r2", "r1"]);
     expect(store.relationship()!.id).toBe("r2");
     store.selectRelationship("r1");
+    flush();
     expect(store.relationship()!.id).toBe("r1");
     expect(localStorage.getItem(store.ACTIVE_REL_KEY)).toBe("r1");
     expect(new URLSearchParams(location.search).get("rel")).toBe("r1");

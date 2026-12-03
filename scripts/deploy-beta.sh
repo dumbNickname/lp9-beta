@@ -35,9 +35,9 @@ export VITE_APP_NAME="${VITE_APP_NAME:-Endeary beta}"
 WRANGLER=(pnpm exec wrangler --config cloudflare/wrangler.toml)
 
 log_info "Building beta (${VITE_APP_NAME}) against ${VITE_SUPABASE_URL}"
-rm -rf .output
+rm -rf dist
 pnpm build
-bash scripts/post-build.sh .output/public
+bash scripts/post-build.sh dist/client
 
 log_info "Deploying Worker"
 "${WRANGLER[@]}" deploy

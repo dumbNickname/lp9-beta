@@ -1,4 +1,3 @@
-import { A } from "@solidjs/router";
 import { For } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { APP_NAME } from "~/constants";
@@ -34,9 +33,9 @@ export default function Home() {
           lovely — then trade hearts for the treats you both said yes to.
         </p>
         <div class="hero-actions">
-          <A href="/app" class="button">
+          <a href={`${import.meta.env.BASE_URL}app`} class="button">
             Start together
-          </A>
+          </a>
           <a href="#how" class="link-quiet">
             How it works
           </a>

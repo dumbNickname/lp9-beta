@@ -110,7 +110,7 @@ pnpm install
 pnpm dev
 ```
 
-Other scripts: `pnpm build` (static site to `.output/public/`),
+Other scripts: `pnpm build` (static site to `dist/client/`),
 `pnpm preview`, `pnpm typecheck`, `pnpm lint`, `pnpm test`,
 `pnpm deploy:beta` (build + deploy the beta Worker; see
 [`docs/production-setup.md`](./docs/production-setup.md)).

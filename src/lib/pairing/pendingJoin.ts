@@ -9,23 +9,28 @@ const [pendingJoin, setPendingJoin] = createSignal<string | null>(null);
 // Set when the user already said "Join" on the onboarding screen, so the
 // confirm step can redeem without asking twice.
 const [joinConfirmed, setJoinConfirmed] = createSignal(false);
+// Plain mirror of pendingJoin: Solid 2 reads lag writes until the next
+// flush, and two captures can run in the same tick (shell, then PairFlow).
+let held: string | null = null;
 
 export function captureInviteFromUrl(): string | null {
-  if (typeof window === "undefined" || !window.location) return pendingJoin();
+  if (typeof window === "undefined" || !window.location) return held;
   const payload = parseInviteUrl(window.location.href);
-  if (payload === null) return pendingJoin();
+  if (payload === null) return held;
   try {
     const { pathname, search } = window.location;
     window.history.replaceState(null, "", `${pathname}${search}`);
   } catch {
     // History API unavailable; the fragment lingers but pairing still runs.
   }
+  held = payload;
   setPendingJoin(payload);
   setJoinConfirmed(false);
   return payload;
 }
 
 export function clearPendingJoin(): void {
+  held = null;
   setPendingJoin(null);
   setJoinConfirmed(false);
 }

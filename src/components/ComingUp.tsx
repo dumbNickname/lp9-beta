@@ -51,13 +51,12 @@ export default function ComingUp(props: Props) {
         <For each={days()}>
           {(d, i) => (
             <li
-              class="cal-day"
-              classList={{
+              class={["cal-day", {
                 "is-today": i() === 0,
                 "has-plan": on(d).length > 0,
                 "plan-mine": on(d).some((c) => c.claimer_id === props.userId),
                 "plan-theirs": on(d).some((c) => c.claimer_id !== props.userId),
-              }}
+              }]}
               aria-label={`${d}${on(d).length ? `: ${on(d).map(title).join(", ")}` : ""}`}
             >
               <span class="cal-wd" aria-hidden="true">{weekday(d)}</span>
@@ -66,8 +65,7 @@ export default function ComingUp(props: Props) {
                 <For each={on(d)}>
                   {(c) => (
                     <span
-                      class="cal-dot"
-                      classList={{ "cal-dot--mine": c.claimer_id === props.userId }}
+                      class={["cal-dot", { "cal-dot--mine": c.claimer_id === props.userId }]}
                     />
                   )}
                 </For>
@@ -86,7 +84,7 @@ export default function ComingUp(props: Props) {
             {(d) => (
               <For each={on(d)}>
                 {(c) => (
-                  <li class="plan" classList={{ "plan--mine": c.claimer_id === props.userId }}>
+                  <li class={["plan", { "plan--mine": c.claimer_id === props.userId }]}>
                     <span class="plan-date">
                       {planFmt.format(parseLocalDate(d))}
                     </span>
@@ -100,7 +98,7 @@ export default function ComingUp(props: Props) {
           </For>
           <For each={[...undated(), ...later()]}>
             {(c) => (
-              <li class="plan plan--undated" classList={{ "plan--mine": c.claimer_id === props.userId }}>
+              <li class={["plan plan--undated", { "plan--mine": c.claimer_id === props.userId }]}>
                 <span class="plan-date">{undatedLabel(c)}</span>
                 <span aria-hidden="true">{emoji(c)}</span>
                 <span class="plan-title">{title(c)}</span>

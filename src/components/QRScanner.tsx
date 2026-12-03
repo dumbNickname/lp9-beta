@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, createUniqueId, onSettled, Show } from "solid-js";
 import { normalizeScannedInput, parseInvitePayload } from "~/lib/pairing/qr";
 import { isNativeSupported, startScan, type Scanner } from "~/lib/pairing/scan";
 import { startFallbackScan } from "~/lib/pairing/scan-fallback";
@@ -113,11 +113,12 @@ export default function QRScanner(props: QRScannerProps) {
     }
   };
 
-  onMount(startCamera);
-
-  onCleanup(() => {
-    disposed = true;
-    cleanup();
+  onSettled(() => {
+    startCamera();
+    return () => {
+      disposed = true;
+      cleanup();
+    };
   });
 
   const submitManual = (e: Event) => {
@@ -179,7 +180,7 @@ export default function QRScanner(props: QRScannerProps) {
             }}
             placeholder="Paste the invite your partner shared"
             autocomplete="off"
-            spellcheck={false}
+            spellcheck="false"
           />
         </label>
 

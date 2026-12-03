@@ -70,7 +70,7 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ] || [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             [ -n "$CLOUDFLARE_API_TOKEN" ] || echo "::warning::CLOUDFLARE_API_TOKEN not set; beta build only, no deploy"
             BASE_PATH=/ VITE_APP_NAME="Endeary beta" pnpm build
-            VITE_APP_NAME="Endeary beta" bash scripts/post-build.sh .output/public
+            VITE_APP_NAME="Endeary beta" bash scripts/post-build.sh dist/client
           else
             bash scripts/deploy-beta.sh
           fi
@@ -106,12 +106,12 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.PROD_SUPABASE_KEY }}
           VITE_VAPID_PUBLIC_KEY: ${{ secrets.PROD_VAPID_PUBLIC_KEY }}
       - name: SPA fallback, robots, manifest name
-        run: bash scripts/post-build.sh .output/public
+        run: bash scripts/post-build.sh dist/client
         env:
           VITE_APP_NAME: Endeary
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .output/public
+          path: dist/client
 
   production-deploy:
     if: github.ref == 'refs/heads/release' && github.event_name == 'push'

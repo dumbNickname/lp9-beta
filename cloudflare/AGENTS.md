@@ -13,7 +13,9 @@ Owns the Worker config and script. The deploy script lives in
 
 ## Local Contracts
 
-- Assets are the build output; unknown paths fall back to the SPA shell.
+- Assets are the build output (`dist/client`); unknown paths get
+  `404.html`, which is the `/app` shell, with HTTP 404 (same as
+  GitHub Pages).
 - Cron reads one row-limited query per project with its publishable
   key. A permission error from Postgres still counts as reached.
   Unconfigured targets are skipped, never failing the run.

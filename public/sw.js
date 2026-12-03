@@ -1,9 +1,9 @@
 /* Service worker (PRD-52): offline shell + web push (PRD-53).
  * Scope = the directory this file is served from (e.g. /lp9-beta/).
  * Never caches cross-origin requests (Supabase stays network-only). */
-const CACHE = "shell-v1";
+const CACHE = "shell-v2";
 const BASE = self.registration.scope; // e.g. https://host/lp9-beta/
-const SHELL = [BASE, BASE + "app", BASE + "manifest.webmanifest", BASE + "icons/icon-192.png"];
+const SHELL = [BASE, BASE + "app/", BASE + "manifest.webmanifest", BASE + "icons/icon-192.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -39,14 +39,15 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() =>
-          caches.match(req).then((hit) => hit || caches.match(BASE + "app") || caches.match(BASE)),
+          caches.match(req).then((hit) => hit || caches.match(BASE + "app/") || caches.match(BASE)),
         ),
     );
     return;
   }
 
   // Hashed build assets are immutable: cache first.
-  if (url.pathname.includes("/_build/assets/") || url.pathname.includes("/icons/")) {
+  const scopePath = new URL(BASE).pathname;
+  if (url.pathname.startsWith(scopePath + "assets/") || url.pathname.includes("/icons/")) {
     event.respondWith(
       caches.match(req).then(
         (hit) =>

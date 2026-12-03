@@ -28,7 +28,7 @@ export default function Together(props: Props) {
               <button
                 type="button"
                 class="together-tab"
-                aria-pressed={view() === v}
+                aria-pressed={view() === v ? "true" : "false"}
                 onClick={() => setView(v)}
               >
                 {label}
@@ -73,8 +73,7 @@ function Season(props: Props) {
                       return (
                         <button
                           type="button"
-                          class={`season-dot season-dot--l${level()}`}
-                          classList={{ "is-open": open() === day().date }}
+                          class={[`season-dot season-dot--l${level()}`, { "is-open": open() === day().date }]}
                           disabled={level() === 0}
                           aria-label={
                             level() === 0
@@ -132,8 +131,7 @@ function DayClock(props: { feed: FeedItem[] }) {
               <Show when={p().c > 0}>
                 <g transform={`rotate(${p().deg})`}>
                   <ellipse
-                    class="dayclock-petal"
-                    classList={{ "is-peak": h === peak() }}
+                    class={["dayclock-petal", { "is-peak": h === peak() }]}
                     cx={10 + p().len / 2}
                     cy="0"
                     rx={p().len / 2}
@@ -189,7 +187,7 @@ function Words(props: Props) {
             <For each={words()}>
               {(w, i) => (
                 <li
-                  class={`words-word words-word--${hueAt(i())}`}
+                  class={["words-word", `words-word--${hueAt(i())}`]}
                   style={{ "--wsz": `${0.95 + (w.n / max()) * 1.1}rem`, "--wr": `${((i() * 37) % 9) - 4}deg` }}
                 >
                   {w.word}

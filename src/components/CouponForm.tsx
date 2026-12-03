@@ -54,7 +54,7 @@ export default function CouponForm(props: Props) {
           <input
             type="text"
             value={emoji()}
-            maxLength={4}
+            maxlength={4}
             placeholder="🎁"
             onInput={(e) => setEmoji(e.currentTarget.value)}
             disabled={busy()}
@@ -65,7 +65,7 @@ export default function CouponForm(props: Props) {
           <input
             type="text"
             value={title()}
-            maxLength={TITLE_MAX}
+            maxlength={TITLE_MAX}
             placeholder="Breakfast in bed"
             onInput={(e) => setTitle(e.currentTarget.value)}
             disabled={busy()}
@@ -111,7 +111,7 @@ export default function CouponForm(props: Props) {
         A few words (optional)
         <textarea
           rows={2}
-          maxLength={TEXT_MAX}
+          maxlength={TEXT_MAX}
           value={description()}
           onInput={(e) => setDescription(e.currentTarget.value)}
           disabled={busy()}
@@ -122,7 +122,7 @@ export default function CouponForm(props: Props) {
         Boundaries you agreed (optional)
         <textarea
           rows={2}
-          maxLength={TEXT_MAX}
+          maxlength={TEXT_MAX}
           value={boundaries()}
           placeholder="e.g. weekends only, 30 minutes max"
           onInput={(e) => setBoundaries(e.currentTarget.value)}

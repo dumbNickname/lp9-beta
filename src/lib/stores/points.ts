@@ -20,12 +20,15 @@ export interface FeedItem extends Point {
   locked: boolean;
 }
 
-const [feed, setFeed] = createSignal<FeedItem[]>([]);
-const [receivedAmounts, setReceivedAmounts] = createSignal<number[]>([]);
-const [pointsLoading, setPointsLoading] = createSignal(false);
-const [pointsError, setPointsError] = createSignal(false);
+// Module-level stores: Dashboard resets them while it mounts (an owned
+// scope), so writes there are allowed explicitly (Solid 2 ownedWrite).
+const OWNED = { ownedWrite: true } as const;
+const [feed, setFeed] = createSignal<FeedItem[]>([], OWNED);
+const [receivedAmounts, setReceivedAmounts] = createSignal<number[]>([], OWNED);
+const [pointsLoading, setPointsLoading] = createSignal(false, OWNED);
+const [pointsError, setPointsError] = createSignal(false, OWNED);
 // null = not checked yet (avoid flashing the "locked" state).
-const [hasCommentKey, setHasCommentKey] = createSignal<boolean | null>(null);
+const [hasCommentKey, setHasCommentKey] = createSignal<boolean | null>(null, OWNED);
 
 let current: { relId: string; userId: string } | null = null;
 let seq = 0;

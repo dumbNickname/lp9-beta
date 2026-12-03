@@ -31,6 +31,10 @@
 
 ## Start here (in order)
 
+- **Redesign in progress** (Cook loop): step 1 Solid 2 migration done
+  (see `WORKLOG.md`). Next: brand strategy (`cook/BRAND.md`, `DESIGN.md`
+  §14 amendment), then tokens/type/logo + landing, then app screens.
+
 - **Migration 0016 (explicit table grants)** live on beta and
   smoke-verified via API; owner to click through the app once (incl.
   push subscribe). Reaches prod with the first `release` push.
@@ -106,7 +110,7 @@
 1. This file → `PROGRESS.md` → `REVIEW.md` → the PRD you work on →
    the relevant `DESIGN.md` sections.
 2. Root `AGENTS.md` "Environment gotchas" (nvm, local E2E recipe,
-   build timeout, `rm -rf .output`, Supabase pause, small writes).
+   build timeout, `rm -rf dist`, Supabase pause, small writes).
 3. Browser E2E scripts lived in `/tmp/opencode/pw/` and are likely
    gone. Recreate from the AGENTS.md recipe; moving them into
    `tests/e2e/` is `REVIEW.md` #17.

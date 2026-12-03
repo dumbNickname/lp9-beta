@@ -1,9 +1,10 @@
-import { createResource, onMount } from "solid-js";
-import { Portal } from "solid-js/web";
+import { onSettled } from "solid-js";
+import { Portal } from "@solidjs/web";
 import HeartIcon from "~/components/HeartIcon";
 import { SparkIcon, TicketIcon } from "~/components/Icons";
 import { initial } from "~/components/PairBadge";
 import PairedPushAsk from "~/components/PairedPushAsk";
+import { createFetched } from "~/lib/createFetched";
 import { getDisplayName } from "~/lib/data/profile";
 import type { Relationship } from "~/lib/data/types";
 import { otherMember } from "~/lib/relationship";
@@ -19,10 +20,10 @@ interface Props {
 // pairing, so the outcome is unmistakable before the dashboard appears.
 export default function PairedMoment(props: Props) {
   const partnerId = () => otherMember(props.relationship, props.userId);
-  const [partner] = createResource(partnerId, (id) => getDisplayName(id).catch(() => null));
+  const { value: partner } = createFetched(partnerId, (id) => getDisplayName(id).catch(() => null));
   const partnerName = () => partner() || "your partner";
   let btn: HTMLButtonElement | undefined;
-  onMount(() => btn?.focus());
+  onSettled(() => btn?.focus());
 
   return (
     <Portal>

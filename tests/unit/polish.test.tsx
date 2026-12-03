@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@solidjs/testing-library";
+import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getKey = vi.fn();
@@ -45,6 +45,16 @@ describe("ConfirmSheet", () => {
     expect(await p3).toBe(false);
   });
 
+  it("a second sheet in the same tick cancels the first (no hung promise)", async () => {
+    const { default: ConfirmHost, confirmSheet } = await import("~/components/ConfirmSheet");
+    render(() => <ConfirmHost />);
+    const first = confirmSheet({ title: "One" });
+    const second = confirmSheet({ title: "Two" });
+    expect(await first).toBe(false);
+    fireEvent.click(await screen.findByRole("button", { name: "Cancel" }));
+    expect(await second).toBe(false);
+  });
+
   it("falls back to window.confirm when no host is mounted", async () => {
     const { confirmSheet } = await import("~/components/ConfirmSheet");
     const spy = vi.spyOn(window, "confirm").mockReturnValue(true);
@@ -74,6 +84,9 @@ describe("lastSeen", () => {
 
 describe("DeviceSettings", () => {
   it("shows recovery status and resets after confirm", async () => {
+    // Earlier tests reset modules; the portal needs the same Solid instance
+    // as the renderer, so take render/screen from the current registry.
+    const { fireEvent, render, screen, waitFor, within } = await import("@solidjs/testing-library");
     getKey.mockResolvedValue({});
     getRelationshipWrap.mockResolvedValue(null);
     const { default: ConfirmHost } = await import("~/components/ConfirmSheet");

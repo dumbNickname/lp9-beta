@@ -1,4 +1,4 @@
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { EyeIcon, GiftIcon, LockIcon, SparkIcon } from "~/components/Icons";
@@ -31,7 +31,7 @@ export default function GuidePage(props: Props) {
         <span class="guide-demo-hearts">
           <For each={[1, 2, 3, 4, 5]}>
             {(n) => (
-              <span classList={{ "is-on": n <= 3 }}>
+              <span class={{ "is-on": n <= 3 }}>
                 <HeartIcon filled={n <= 3} />
               </span>
             )}

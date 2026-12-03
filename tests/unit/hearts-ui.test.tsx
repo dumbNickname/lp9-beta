@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import { cleanup, fireEvent, render, waitFor } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FeedItem } from "~/lib/stores/points";
@@ -174,9 +175,11 @@ describe("HeartNote", () => {
       expect(vi.getTimerCount()).toBe(1);
       expect(r.getByRole("button", { name: "Undo" })).toBeInTheDocument();
       vi.advanceTimersByTime(6 * 60_000);
+      flush();
       expect(r.queryByRole("button", { name: "Undo" })).toBeNull();
       expect(r.getByRole("button", { name: "Edit" })).toBeInTheDocument();
       vi.advanceTimersByTime(24 * 3600_000);
+      flush();
       expect(r.queryByRole("button", { name: "Edit" })).toBeNull();
       expect(vi.getTimerCount()).toBe(0);
     } finally {
@@ -235,6 +238,7 @@ describe("HeartNote", () => {
     // Turning the mode on again re-veils everything.
     privacy.setPrivateMode(false);
     privacy.setPrivateMode(true);
+    flush();
     expect(privacy.isVeiled(item().id)).toBe(true);
   });
 });

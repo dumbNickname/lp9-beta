@@ -7,9 +7,8 @@ export default function PrivacyToggle() {
   return (
     <button
       type="button"
-      class="privacy-toggle"
-      classList={{ "is-on": privateMode() }}
-      aria-pressed={privateMode()}
+      class={["privacy-toggle", { "is-on": privateMode() }]}
+      aria-pressed={privateMode() ? "true" : "false"}
       aria-label={privateMode() ? "Private mode on. Tap to turn off" : "Private mode off. Tap to turn on"}
       title={privateMode() ? "Private mode on" : "Private mode off"}
       onClick={() => togglePrivateMode()}

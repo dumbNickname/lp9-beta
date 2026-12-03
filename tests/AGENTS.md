@@ -13,6 +13,10 @@ the implementer missed.
 ## Local Contracts
 
 - Vitest in jsdom with jest-dom matchers; run via `pnpm test`.
+- Solid 2 batches writes: the setup flushes after every `fireEvent`;
+  after a direct signal write or timer advance, call `flush()` before
+  asserting. Tests that reset modules import the testing library from
+  the fresh registry so portals share the renderer's Solid instance.
 - Pure logic gets plain unit tests; components get render tests.
 - Secret-leak tests need high-entropy strings (gitleaks entropy filter).
 - Some QA checks for doc/infra PRDs are shell scripts.

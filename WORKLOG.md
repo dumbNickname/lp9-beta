@@ -296,3 +296,28 @@ Align the code.
   by hand before CI, account id format, Actions secrets vs environment
   secrets, re-run after changing a secret, why anonymous sign-ins are
   required, `release` before the Supabase connect, DNS moved earlier.
+
+## Session: redesign step 1, Solid 2 migration
+
+- Brief: redesign with the Cook loop and Modern Web Guidance (skills
+  installed project-locally, gitignored); first migrate to Solid 2 like
+  the sibling project. Work on `master`, push per step to beta.
+- Done: Solid 2.0.3, router 2, Vite 8 + `@solidjs/vite-plugin`,
+  prerender crawler; new document/router/app shell; all components
+  converted (effects, lifecycle, class arrays, plain anchors);
+  `createFetched` helper; build output `dist/client`; post-build,
+  Worker, CI and service worker cache path updated.
+- Findings: Solid 2 batches writes, so tests flush after events and
+  direct writes; store resets during Dashboard mount need `ownedWrite`;
+  the invite capture keeps a plain mirror because two captures run in
+  one tick.
+- Independent review: no blockers. Fixed: same-tick confirm sheets
+  (plain mirror), `createFetched` dedupes equal sources and ignores
+  results after disposal, dashboard refetch keyed by pair id, no
+  one-frame Onboarding flash after sign-in, unknown paths render the
+  app without the site header (matches the 404 shell), SW precaches
+  `app/`, exact dependency pins, sub-path nav test restored.
+- Beta deep links now return HTTP 404 with the app shell, like Pages.
+- Checks: typecheck, lint, 533 tests, build, local two-user E2E
+  (pairing, hearts, tabs, deep link, unknown path).
+- Manual look: none beyond the usual click-through on beta.

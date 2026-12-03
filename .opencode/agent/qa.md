@@ -67,7 +67,7 @@ or document why it can't move yet.
 ## What you must NOT do
 
 - Edit anything under `src/`, `supabase/migrations/`, `scripts/`,
-  `.opencode/`, `app.config.ts`, `package.json`, `pnpm-lock.yaml`,
+  `.opencode/`, `vite.config.ts`, `package.json`, `pnpm-lock.yaml`,
   or any other production-code path. Your write surface is
   `tests/qa/**`, the PRD file you were given, and `PROGRESS.md`.
 - "Fix" Dev's bugs. If you find a defect, document it in

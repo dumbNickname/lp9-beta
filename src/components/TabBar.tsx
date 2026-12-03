@@ -67,9 +67,9 @@ export default function TabBar(props: Props) {
               type="button"
               role="tab"
               class={`tabbar-tab tabbar-tab--${t}`}
-              aria-selected={props.tab === t}
+              aria-selected={props.tab === t ? "true" : "false"}
               aria-controls={`panel-${t}`}
-              tabIndex={props.tab === t ? 0 : -1}
+              tabindex={props.tab === t ? 0 : -1}
               onClick={() => props.onSelect(t)}
               onKeyDown={onKey}
             >

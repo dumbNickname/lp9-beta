@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import { cleanup, fireEvent, render, waitFor } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Coupon } from "~/lib/data/types";
@@ -50,6 +51,7 @@ describe("CouponCard", () => {
     expect(getByText("Waiting for you")).toBeInTheDocument();
     fireEvent.click(getByRole("button", { name: "Yes, I'm in" }));
     await waitFor(() => expect(onApprove).toHaveBeenCalled());
+    await waitFor(() => expect(getByRole("button", { name: "Not for me" })).not.toBeDisabled());
     fireEvent.click(getByRole("button", { name: "Not for me" }));
     fireEvent.input(getByRole("textbox"), { target: { value: "  maybe later " } });
     fireEvent.click(getByRole("button", { name: /pass on this one/i }));
@@ -119,11 +121,13 @@ describe("CouponCard", () => {
     expect(JSON.parse(localStorage.getItem("private_coupons")!)).toEqual(["c1"]);
     expect(getByText("Breakfast in bed")).toBeInTheDocument();
     setPrivateMode(true);
+    flush();
     expect(queryByText("Breakfast in bed")).toBeNull();
     // Tap the veil -> "Turn private mode off" (window.confirm fallback = cancel
     // path here, so drive the choice through setPrivateMode instead).
     expect(getByRole("button", { name: /hidden coupon/i })).toBeInTheDocument();
     setPrivateMode(false);
+    flush();
     expect(getByText("Breakfast in bed")).toBeInTheDocument();
     fireEvent.click(getByRole("button", { name: "Unmark private" }));
     expect(JSON.parse(localStorage.getItem("private_coupons")!)).toEqual([]);

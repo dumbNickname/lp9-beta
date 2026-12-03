@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockListCoupons = vi.fn();
@@ -60,6 +61,7 @@ describe("stores stale-response guard", () => {
     expect(store.claimsError()).toBe(true);
     const p = store.refreshClaims("r1");
     store.resetClaims();
+    flush();
     expect(store.claimsError()).toBe(false);
     pending.resolve([{ id: "late" }]);
     await p;

@@ -12,8 +12,11 @@ import {
 } from "~/lib/data/claims";
 import type { Claim } from "~/lib/data/types";
 
-const [claims, setClaims] = createSignal<Claim[]>([]);
-const [claimsError, setClaimsError] = createSignal(false);
+// Module-level stores: Dashboard resets them while it mounts (an owned
+// scope), so writes there are allowed explicitly (Solid 2 ownedWrite).
+const OWNED = { ownedWrite: true } as const;
+const [claims, setClaims] = createSignal<Claim[]>([], OWNED);
+const [claimsError, setClaimsError] = createSignal(false, OWNED);
 
 let currentRel: string | null = null;
 let seq = 0;

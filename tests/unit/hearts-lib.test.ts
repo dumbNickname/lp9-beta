@@ -1,3 +1,4 @@
+import { flush } from "solid-js";
 import "fake-indexeddb/auto";
 import { beforeEach, describe, expect, it } from "vitest";
 import { generateKey } from "~/lib/crypto/aes";
@@ -92,8 +93,10 @@ describe("privacy mode", () => {
   it("defaults OFF (DESIGN §15c amended) and toggles", () => {
     expect(privateMode()).toBe(false);
     togglePrivateMode();
+    flush();
     expect(privateMode()).toBe(true);
     setPrivateMode(false);
+    flush();
     expect(privateMode()).toBe(false);
   });
 });

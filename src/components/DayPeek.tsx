@@ -26,7 +26,7 @@ export default function DayPeek(props: Props) {
       <ul class="day-peek-list">
         <For each={props.items}>
           {(n) => (
-            <li class="day-peek-item" classList={{ "day-peek-item--mine": n.giver_id === props.userId }}>
+            <li class={["day-peek-item", { "day-peek-item--mine": n.giver_id === props.userId }]}>
               <span class="day-peek-who">
                 {n.giver_id === props.userId ? `You to ${props.partnerName}` : `${props.partnerName} to you`}
                 <HeartRow amount={n.amount} />

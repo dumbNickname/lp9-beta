@@ -1,4 +1,4 @@
-import { createResource, createSignal, For, Show } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { initial, NAME_MAX } from "~/components/PairBadge";
 import { peekPairCode } from "~/lib/data/relationship";
@@ -6,6 +6,7 @@ import { parseInvitePayload } from "~/lib/pairing/qr";
 import { pendingJoin, setJoinConfirmed } from "~/lib/pairing/pendingJoin";
 import { saveProfile, refreshProfile } from "~/lib/stores/profile";
 import Callout from "~/components/Callout";
+import { createFetched } from "~/lib/createFetched";
 import { writeArchetypeHint } from "~/lib/archetypeHint";
 
 const ARCHETYPES = [
@@ -33,13 +34,13 @@ export default function Onboarding() {
     const p = pendingJoin();
     return p ? (parseInvitePayload(p)?.code ?? null) : null;
   };
-  const [inviter] = createResource(inviteCode, (code) =>
+  const { value: inviter, loading: inviterLoading } = createFetched(inviteCode, (code) =>
     peekPairCode(code).catch(() => null),
   );
   const inviterName = () => inviter()?.display_name || null;
   // Invite variant while the peek loads or once it found the inviter; an
   // expired/used link falls back to the normal welcome (PairFlow explains).
-  const joining = () => !!inviteCode() && (inviter.loading || !!inviterName());
+  const joining = () => !!inviteCode() && (inviterLoading() || !!inviterName());
 
   const handleSubmit = async (e: Event) => {
     e.preventDefault();
@@ -115,7 +116,7 @@ export default function Onboarding() {
           type="text"
           value={name()}
           onInput={(e) => setName(e.currentTarget.value)}
-          maxLength={NAME_MAX}
+          maxlength={NAME_MAX}
           required
           autocomplete="given-name"
           placeholder={joining() ? "So they know it's you" : "How your partner will see you"}
@@ -133,7 +134,7 @@ export default function Onboarding() {
                   type="button"
                   role="radio"
                   class="chip-option"
-                  aria-checked={archetype() === a.value}
+                  aria-checked={archetype() === a.value ? "true" : "false"}
                   onClick={() => setArchetype(a.value)}
                 >
                   {a.label}

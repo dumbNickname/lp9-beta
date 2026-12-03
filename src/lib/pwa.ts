@@ -1,6 +1,6 @@
 // Service worker registration (PRD-52). The SW file lives at
 // `<BASE_PATH>sw.js`, so its scope is the whole site sub-path.
-export const SW_URL = `${import.meta.env.SERVER_BASE_URL || "/"}sw.js`.replace(/\/{2,}/g, "/");
+export const SW_URL = `${import.meta.env.BASE_URL || "/"}sw.js`.replace(/\/{2,}/g, "/");
 
 export async function registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
   try {

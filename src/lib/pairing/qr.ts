@@ -65,10 +65,10 @@ function defaultOrigin(): string {
 }
 
 function defaultBasePath(): string {
-  // SERVER_BASE_URL is a Vite compile-time replacement (see src/app.tsx). It
+  // BASE_URL is a Vite compile-time replacement (see src/router.ts). It
   // may be undefined during prerender in a separate Node process; guard it.
   try {
-    return import.meta.env.SERVER_BASE_URL || "/";
+    return import.meta.env.BASE_URL || "/";
   } catch {
     return "/";
   }

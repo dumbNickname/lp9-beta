@@ -10,9 +10,12 @@ import {
 } from "~/lib/data/coupons";
 import type { Coupon, CouponInput } from "~/lib/data/types";
 
-const [coupons, setCoupons] = createSignal<Coupon[]>([]);
-const [couponsLoading, setCouponsLoading] = createSignal(false);
-const [couponsError, setCouponsError] = createSignal(false);
+// Module-level stores: Dashboard resets them while it mounts (an owned
+// scope), so writes there are allowed explicitly (Solid 2 ownedWrite).
+const OWNED = { ownedWrite: true } as const;
+const [coupons, setCoupons] = createSignal<Coupon[]>([], OWNED);
+const [couponsLoading, setCouponsLoading] = createSignal(false, OWNED);
+const [couponsError, setCouponsError] = createSignal(false, OWNED);
 
 let currentRel: string | null = null;
 let seq = 0;

@@ -1,4 +1,5 @@
-import { type JSX, Show } from "solid-js";
+import { Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 interface Props {
   // "warning" for honest loss/risk copy; "info" for neutral asides.
@@ -15,7 +16,7 @@ interface Props {
 export default function Callout(props: Props) {
   const variant = () => props.variant ?? "warning";
   return (
-    <div class={`callout callout--${variant()}`} role="note">
+    <div class={["callout", `callout--${variant()}`]} role="note">
       <Show when={props.title}>
         <p class="callout-title">{props.title}</p>
       </Show>

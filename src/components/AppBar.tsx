@@ -1,4 +1,4 @@
-import { createEffect, createSignal, For, on, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, For, onSettled, Show } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { initial, type PairOption } from "~/components/PairBadge";
 import PrivacyToggle from "~/components/PrivacyToggle";
@@ -24,10 +24,10 @@ interface Props {
 
 type Menu = null | "pair" | "balance" | "more";
 
-// Site root under the GH Pages sub-path. Plain <a> (not router <A>) so the
+// Site root under the GH Pages sub-path. Plain <a> (router 2 has no <A>); the
 // bar also renders outside a Route (tests); a full load of the static home
-// page is fine here.
-const HOME = import.meta.env.SERVER_BASE_URL || "/";
+// page or a router-intercepted link both work.
+const HOME = import.meta.env.BASE_URL || "/";
 
 // Compact sticky app bar for /app (PRD-49): home, pair switcher, balance.
 export default function AppBar(props: Props) {
@@ -37,12 +37,10 @@ export default function AppBar(props: Props) {
   // Beat the wallet heart when the balance goes up (not on first render).
   const [bump, setBump] = createSignal(0);
   createEffect(
-    on(
-      () => props.balance,
-      (now, prev) => {
-        if (prev !== undefined && now > prev) setBump((n) => n + 1);
-      },
-    ),
+    () => props.balance,
+    (now, prev) => {
+      if (prev !== undefined && now > prev) setBump((n) => n + 1);
+    },
   );
   const [hintSeen, setHintSeen] = createSignal(readPrivacyHintSeen());
   const dismissHint = () => {
@@ -50,9 +48,15 @@ export default function AppBar(props: Props) {
     markPrivacyHintSeen();
   };
   // Using the eye counts as having learned it.
-  createEffect(on(privateMode, (on) => on && !hintSeen() && dismissHint(), { defer: true }));
+  createEffect(
+    privateMode,
+    (on) => {
+      if (on && !hintSeen()) dismissHint();
+    },
+    { defer: true },
+  );
 
-  onMount(() => {
+  onSettled(() => {
     const onDoc = (e: MouseEvent) => {
       if (menu() && root && !root.contains(e.target as Node)) setMenu(null);
     };
@@ -71,11 +75,11 @@ export default function AppBar(props: Props) {
       );
       ro.observe(el);
     }
-    onCleanup(() => {
+    return () => {
       ro?.disconnect();
       document.removeEventListener("click", onDoc);
       document.removeEventListener("keydown", onKey);
-    });
+    };
   });
 
   return (
@@ -90,7 +94,7 @@ export default function AppBar(props: Props) {
         <button
           type="button"
           class="appbar-pair"
-          aria-expanded={menu() === "pair"}
+          aria-expanded={menu() === "pair" ? "true" : "false"}
           aria-controls="appbar-pair-menu"
           aria-label={`Paired with ${props.partnerName}. Switch pair`}
           onClick={() => toggle("pair")}
@@ -107,9 +111,8 @@ export default function AppBar(props: Props) {
 
         <button
           type="button"
-          class="balance-pill"
-          classList={{ "is-up": bump() > 0 }}
-          aria-expanded={menu() === "balance"}
+          class={["balance-pill", { "is-up": bump() > 0 }]}
+          aria-expanded={menu() === "balance" ? "true" : "false"}
           aria-controls="appbar-balance"
           aria-label={`${props.balance} ${props.balance === 1 ? "heart" : "hearts"} to spend. What is this?`}
           onClick={() => toggle("balance")}
@@ -138,7 +141,7 @@ export default function AppBar(props: Props) {
         <button
           type="button"
           class="appbar-more"
-          aria-expanded={menu() === "more"}
+          aria-expanded={menu() === "more" ? "true" : "false"}
           aria-controls="appbar-more-menu"
           aria-label="More"
           onClick={() => toggle("more")}

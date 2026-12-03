@@ -53,7 +53,7 @@ function StampCard(props: { price: number; short: number }) {
     <span class="stamps" aria-hidden="true">
       <For each={Array.from({ length: slots() }, (_, i) => i)}>
         {(i) => (
-          <span class="stamp" classList={{ "is-on": i < filled() }} style={{ "--sd": `${i * 50}ms` }}>
+          <span class={["stamp", { "is-on": i < filled() }]} style={{ "--sd": `${i * 50}ms` }}>
             <HeartIcon filled={i < filled()} />
           </span>
         )}
@@ -109,12 +109,11 @@ export default function CouponCard(props: Props) {
 
   return (
     <li
-      class="coupon ticket"
-      classList={{
+      class={["coupon ticket", {
         [`coupon--${props.coupon.status}`]: true,
         "coupon--hidden": hidden(),
         "coupon--affordable": !!props.affordable && !props.claimed && !hidden(),
-      }}
+      }]}
     >
       <Show
         when={!hidden()}
@@ -162,12 +161,11 @@ export default function CouponCard(props: Props) {
         <div class="coupon-foot">
           <span class="coupon-state">
           <span
-            class="chip"
-            classList={{
+            class={["chip", {
               [`chip--${props.coupon.status}`]: true,
               "chip--claimed": !!props.claimed,
               "chip--affordable": !!props.affordable && !props.claimed,
-            }}
+            }]}
           >
             {props.affordable && !props.claimed
               ? "You have enough"
@@ -223,7 +221,7 @@ export default function CouponCard(props: Props) {
               <button
                 type="button"
                 class="link-button"
-                aria-pressed={isCouponPrivate(props.coupon.id)}
+                aria-pressed={isCouponPrivate(props.coupon.id) ? "true" : "false"}
                 onClick={() => toggleCouponPrivate(props.coupon.id)}
               >
                 {isCouponPrivate(props.coupon.id) ? "Unmark private" : "Mark private"}
@@ -244,7 +242,7 @@ export default function CouponCard(props: Props) {
               A kind note (optional)
               <input
                 type="text"
-                maxLength={200}
+                maxlength={200}
                 value={note()}
                 placeholder="Maybe something else instead?"
                 onInput={(e) => setNote(e.currentTarget.value)}

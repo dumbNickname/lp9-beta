@@ -98,7 +98,7 @@ export default function PairBadge(props: Props) {
                 <button
                   type="button"
                   class="link-button"
-                  aria-expanded={menuOpen()}
+                  aria-expanded={menuOpen() ? "true" : "false"}
                   aria-controls="pair-menu"
                   onClick={() => setMenuOpen((v) => !v)}
                 >
@@ -154,7 +154,7 @@ export default function PairBadge(props: Props) {
             <input
               type="text"
               value={draft()}
-              maxLength={NAME_MAX}
+              maxlength={NAME_MAX}
               onInput={(e) => setDraft(e.currentTarget.value)}
               disabled={busy()}
               autocomplete="nickname"

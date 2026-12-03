@@ -64,10 +64,9 @@ export default function Garland(props: Props) {
                 >
                   <button
                     type="button"
-                    class={`garland-bulb garland-bulb--l${level()} garland-bulb--${hueAt(i())}`}
-                    classList={{ "is-open": open() === d.date, "is-today": i() === DAYS - 1 }}
+                    class={[`garland-bulb garland-bulb--l${level()} garland-bulb--${hueAt(i())}`, { "is-open": open() === d.date, "is-today": i() === DAYS - 1 }]}
                     disabled={level() === 0}
-                    aria-pressed={open() === d.date}
+                    aria-pressed={open() === d.date ? "true" : "false"}
                     aria-label={
                       level() === 0
                         ? `${formatEventDay(d.date)}: quiet day`
