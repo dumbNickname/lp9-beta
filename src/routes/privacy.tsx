@@ -1,10 +1,39 @@
-import { APP_NAME } from "~/constants";
+import LegalPage from "~/components/LegalPage";
+
+const BASE = import.meta.env.BASE_URL || "/";
+
+const POINTS = [
+  {
+    title: "Your notes are end-to-end encrypted.",
+    body: "Note text is encrypted on your device. The key is shared only between the two of you. We never see it unlocked: with a recovery password we keep only a locked copy that your password opens.",
+  },
+  {
+    title: "Some things are not encrypted.",
+    body: "Everything else, like hearts, dates, names and wishes with their details, is stored as it is, so the app can show, sort and count it.",
+  },
+  {
+    title: "No account needed.",
+    body: "The app starts an anonymous session when you open it. We do not ask for your email.",
+  },
+  {
+    title: "Stored in the EU.",
+    body: "Your app data is stored with our database provider in Frankfurt, Germany.",
+  },
+];
 
 export default function Privacy() {
   return (
-    <main>
-      <h1>{APP_NAME} — Privacy</h1>
-      <p>Privacy policy content lands in Phase 8.</p>
-    </main>
+    <LegalPage
+      title="Privacy"
+      world="theirs"
+      lede="What we keep, and what stays between the two of you."
+      points={POINTS}
+      note={
+        <>
+          The full privacy policy comes before public launch. See also the{" "}
+          <a href={`${BASE}terms`}>terms</a>.
+        </>
+      }
+    />
   );
 }

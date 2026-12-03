@@ -35,3 +35,4 @@ Exact words. Close an item only when a still or clip proves it.
 - 22:10 r03: brand 74, UX 86 (no musts). Fixed: filled-only hearts, chips on one row, night saffron soft #6b3c00 (measured 6.1:1), RTL tilt, #how focus target. Declined: redraw mark (locked), coral in hero (D-BR.6).
 - 22:13 r04: brand 77, code 82. Fixed: header rules moved out of global.css, on-brand tokens, closer focus ring, -webkit-mask, chips as connected steps, smaller section heads, whole hero in the 390 fold, clean closer radius.
 - Open for 3c+: desktop hero is a plain split; light world tints read faint; stickers lack a sticker cue; privacy list still a list. Best so far: r05 (not re-scored). Stills: `stills/r04/`, `stills/r05/`.
+- 22:45 Step 3c legal pages: shared layout, world-tinted "In short" slip. Review 80; fixed four over-claims (key copy with recovery, full plaintext scope, session on app open, app data not hosting in Frankfurt). Stills: `stills/step3c/`.

@@ -51,7 +51,9 @@ page shell where pairs give hearts, wish and claim.
   icon theme toggle) and a site footer; `/app` has its own app bar and
   neither. Phones hide Privacy/Terms in the header (they stay in the
   footer). Public-site styles live in their own stylesheet after the
-  global one.
+  global one. Privacy and terms share one legal layout: interim "In
+  short" facts that must stay literally true to DESIGN §12, until the
+  full texts land.
 - Landing motion is "pass and reflect": hero slips cross once on load;
   worlds slide in on scroll only where scroll timelines exist. Physical
   motion flips in RTL via a direction variable.

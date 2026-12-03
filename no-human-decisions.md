@@ -400,3 +400,12 @@ editorial paper + ink.
 - **Why:** the owner is the copyright holder; the AGPL source offer
   binds people running modified copies of others' code. Revisit if
   outside contributions are merged.
+
+### D-BR.9 Interim legal pages
+- **Decision:** privacy and terms show a short "In short" summary and
+  say the full texts come before public launch. Privacy lists only
+  facts from DESIGN §12 (note text E2E encrypted, locked key copy with
+  a recovery password, everything else plaintext, no email, Frankfurt).
+  Terms: beta, free during the beta, be kind. No contact address yet.
+- **Why:** the pages were bare placeholders; real legal text and the
+  controller contact are owner work (§11d, §12d).

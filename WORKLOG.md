@@ -383,3 +383,10 @@ Align the code.
   privacy, terms, then 1 on `/app`.
 - Owner direction logged in `IDEAS.md` (anonymous users are
   temporary; expiry and reconnect to design). Footer source link: no.
+
+## Session: redesign step 3c, legal pages
+
+- Done: privacy and terms on one legal layout with a short factual
+  summary; full texts stay owner work (D-BR.9).
+- Review 80; all musts fixed (claims made literally true to §12).
+- Manual look: owner reads both summaries for tone and truth.
