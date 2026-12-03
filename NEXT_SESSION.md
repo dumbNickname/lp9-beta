@@ -35,8 +35,8 @@
   step 2 brand strategy done (`cook/BRAND.md`, mark in `cook/mark.svg`,
   `DESIGN.md` §14c amendment). Next: step 3 tokens, Mona Sans,
   logo/favicons, landing + legal pages via cook rounds; then app
-  screens. Owner: look at the brand file and the mark; say if the
-  direction is wrong before the landing is built on it.
+  screens. Mark and palette now owner-approved (simple hug heart, teal
+  lens, golden saffron `#F4B000`).
 
 - **Migration 0016 (explicit table grants)** live on beta and
   smoke-verified via API; owner to click through the app once (incl.

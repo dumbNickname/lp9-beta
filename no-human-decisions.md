@@ -343,10 +343,9 @@ editorial paper + ink.
   (same path). Harmless; revisit in the landing redesign.
 
 ### D-BR.1 Brand chosen by the agent (owner gave free hand)
-- **Decision:** quote-heart mark (rose and saffron halves, coral lens),
-  blush milk + garnet ink, worlds rose / saffron / teal, Mona Sans as
-  the only family, tagline "Say the small things." Full file:
-  `cook/BRAND.md`.
+- **Decision:** blush milk + garnet ink, worlds rose / saffron / teal, Mona Sans as
+  the only family, tagline "Say the small things." The mark itself was
+  chosen by the owner (hug heart, §14c). Full file: `cook/BRAND.md`.
 - **Why:** keeps the name, mirror motif and three worlds; leaves the
   sand palette and the counters and eyebrows the slop ban forbids.
 - **Alternatives:** Bricolage + Figtree + Fraunces (rejected by review

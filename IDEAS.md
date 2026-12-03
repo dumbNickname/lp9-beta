@@ -132,9 +132,11 @@ Thinking so far, to pick up when Phase 6 resumes:
 - **Haptics** (`navigator.vibrate(10)`) on heart select, on Android only.
 ## Design
 
-- Real brand face (name: Endeary): self-host a variable serif (Newsreader /
-  Fraunces) with `font-display: swap`. Currently system fallbacks
-  (Iowan / Palatino / Georgia).
+- **Colour by relationship kind** (owner, early thought): friendship
+  pairs lean on the green (teal) family; love / dating / long
+  relationships on rose and saffron mixes, teal only as a stand-out
+  accent (buttons). Today worlds are coloured by role (Give / My wishes
+  / For partner); needs a design pass on how kind and world combine.
 - Subtle paper grain texture on `--color-bg` (SVG noise, very low
   opacity, respects reduced-motion/data-saver).
 - Pairing screens have cards now (PRD-47); still missing an

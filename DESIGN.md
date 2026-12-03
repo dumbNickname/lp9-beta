@@ -476,9 +476,10 @@ Avoid dating connotations and cute/cringe tone.
   other; nothing owed back): the mark is a mirrored, symmetric form.
 - Visual identity, palette, copy voice, OG image: next branding pass.
 - **Amended 2026-12-03 (redesign, owner gave free hand):** identity
-  lives in `cook/BRAND.md`. Mark = "quote heart" (a speech mark and its
-  mirror image forming a heart; rose and saffron halves, coral
-  overlap). Palette moves off sand/beige to blush milk + garnet ink
+  lives in `cook/BRAND.md`. Mark = "hug heart", chosen by the owner: two
+  round heads leaning together form the lobes, necks the point; rose
+  and golden saffron halves, a plain teal lens where they overlap
+  (friendship), seam closed; no faces. Palette moves off sand/beige to blush milk + garnet ink
   with a coral brand tone; worlds keep their roles (Give rose, My
   wishes saffron, For partner teal, was sage). Type: one family,
   Mona Sans (width axis: wide display, normal UI, italic notes),

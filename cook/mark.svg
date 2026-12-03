@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Endeary">
   <defs>
-    <path id="q" d="M 85 39 C 86 67 70 82 50 94 C 53 80 51.5 67.1 50.5 55.1 A 22 22 0 1 1 85 39 Z"/>
-    <clipPath id="left"><use href="#q" transform="translate(100 0) scale(-1 1)"/></clipPath>
+    <path id="h" d="M 50 55.75 A 22 22 0 1 1 84.95 39.53 C 83.41 59.87 70.00 77.95 50 90 Z"/>
+    <clipPath id="l"><use href="#h" transform="translate(100 0) scale(-1 1)"/></clipPath>
+    <clipPath id="r"><use href="#h"/></clipPath>
   </defs>
-  <use href="#q" transform="translate(100 0) scale(-1 1)" fill="#E23D5F"/>
-  <use href="#q" fill="#FFB321"/>
-  <use href="#q" fill="#FF5A3C" clip-path="url(#left)"/>
+  <use href="#h" transform="translate(100 0) scale(-1 1)" fill="#E23D5F"/>
+  <use href="#h" fill="#F4B000"/>
+  <g clip-path="url(#l)"><rect width="50" height="100" fill="#E23D5F" clip-path="url(#r)"/></g>
+  <path d="M 50 20.25 A 22 22 0 0 0 45.07 50.75 C 46.58 52.87 53.42 52.87 54.93 50.75 A 22 22 0 0 0 50 20.25 Z" fill="#1E9E86"/>
 </svg>

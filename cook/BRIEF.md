@@ -42,6 +42,8 @@ are measured from the DOM each round.
 - Modern Web Guidance: search before HTML/CSS/client JS work.
 - Fonts self-hosted; no third-party requests at runtime.
 - Small VM: one heavy job at a time through the guard.
+- Stills live in `cook/stills/` (gitignored). Once the owner picks,
+  delete the rejected renders; keep only current ones.
 
 ## Time and process
 

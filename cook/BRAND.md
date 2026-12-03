@@ -35,31 +35,31 @@ out the nice thing you did.
 - No em dashes; use a full stop or a comma.
 - Polish later (endeary.pl): same tone, informal "ty".
 
-## Mark: the quote heart
+## Mark: the hug heart
 
-A closing speech mark (fat round head, tail sweeping down) and its
-mirror image, side by side on a vertical axis. The heads are the
-lobes, the tails meet in the point: it reads as a heart first, the
-speech mark second.
+Two round heads leaning together form the lobes of a heart; their
+necks sweep down into its point. Where the heads overlap sits a teal
+lens: the third thing the two make together. No faces, no details;
+the idea lives in the overlap, not in features.
 
-- The speech mark means saying it; the mirror means two people facing
-  each other; the heart is what the two make together. Copy never
-  calls it "speech marks" (a mirrored closing mark is not a true
-  opening mark).
-- Left half rose, right half saffron. The heads overlap by about a
-  third of their width, so a clear coral lens shows at the top: the
-  "third thing" the two make. That split and lens are the ownable part.
-- Tails meet in one shared point; only a hairline split runs between
-  them. One mark at every size; the lens stays visible from 24px.
-  Below that (favicon 16px) it is a two-colour heart, which is fine.
-  The hairline split shows from about 64px; smaller sizes must render
-  it closed (no blurry seam). Check the 16px favicon on a real tab
-  strip: the saffron half has the least contrast on blush milk.
+- The mirror means two people side by side; nothing owed back.
+- Left half rose `#E23D5F`, right half golden saffron `#F4B000`, lens
+  teal `#1E9E86` (friendship; not a blend of the halves, which keeps
+  it away from overlapping-circle brands such as Mastercard).
+- Lobes are true circles. The lens bottom is one smooth round arc
+  ending above the seam, never a point running into it (no slit
+  reading). The seam below is closed to the point. Short taper (not a
+  pin or spade).
+- One file at every size: `cook/mark.svg`. At 16px it reads as a
+  two-colour heart with a teal centre. Check the favicon on a real tab
+  strip: saffron has the least contrast on blush milk.
 - One-colour versions: ink on canvas, canvas on ink.
 - Wordmark: "endeary", lowercase, display face at heavy weight, tight
   tracking. The mark sits left of it or alone.
-- Built in SVG from two identical paths, one mirrored with a transform,
-  so the symmetry is exact. Source: `cook/mark.svg`.
+- Built in SVG from one path and its mirror (a transform), so the
+  symmetry is exact. Local renders (gitignored):
+  `cook/stills/brand/mark-simple-4.png`, `specimen-v2.png` (palette,
+  older mark and saffron).
 - Wordmark ownability (Mona Sans is also GitHub's face): test widths
   in step 3; if it reads as a dev tool, draw a custom "y" whose tail
   ends in the mark's point.
@@ -78,7 +78,7 @@ across themes; each world has a vivid tone (shapes only), an ink
 | Muted ink | `#73505A` (6.5:1) | `#D4AEB4` (9.6:1) |
 | Brand coral | `#FF5A3C` vivid, shapes only | `#FF7A5C` |
 | Give, rose | `#E23D5F`, ink `#B4244A`, soft `#FFE1E7` | `#FF8FA6`, soft `#4A1A26` |
-| My wishes, saffron | `#FFB321`, ink `#8A5300`, soft `#FFEDC2` | `#FFC95C`, soft `#5A3000` burnt amber |
+| My wishes, saffron | `#F4B000` golden, ink `#8A5300`, soft `#FFEDC2` | `#FFC95C`, soft `#5A3000` burnt amber |
 | For partner, teal | `#1E9E86`, ink `#0E6B59`, soft `#D2F1E8` | `#5FD6BC`, soft `#103A32` |
 
 - Vivid tones never carry text (they fail 4.5:1 on canvas). Text in a
@@ -89,13 +89,12 @@ across themes; each world has a vivid tone (shapes only), an ink
   vivid tone (≥ 8.8:1). Never white on vivid rose.
 - Coral is the brand tone and never text (any dark coral ink is
   indistinguishable from rose ink). It owns the shapes of the
-  landing's big moments: the mark, the lens, large fields with a
+  landing's big moments: large fields with a
   meaning (a mark crop, a slip). Never a decorative blob or circle.
   Rose stays the Give world's colour inside the app.
 - The three worlds keep their meaning: Give = rose, My wishes =
   saffron, For partner = teal (was sage; brighter, same role).
-- No purple, no gradients as decoration. One allowed blend: the coral
-  overlap where rose meets saffron.
+- No purple, no gradients or blends as decoration.
 
 ## Type
 

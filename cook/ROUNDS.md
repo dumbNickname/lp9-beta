@@ -23,6 +23,8 @@ Made without asking, one line each.
 Exact words. Close an item only when a still or clip proves it.
 - (none yet)
 
+- 21:40 Owner: mark becomes the hug heart. Faces, notch and warm lens tried and judged (56-74); owner chose the simple form: true circles, teal lens with a round bottom, golden saffron #F4B000 (judge 83, ship). Rejected stills deleted.
+
 ---
 
 <!-- Round entries follow the template in the cook skill. -->

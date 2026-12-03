@@ -338,3 +338,10 @@ Align the code.
   tickets, veiled slip and sticker back replace emoji.
 - Manual look: the mark and palette on a real phone (blush canvas must
   not read as beige).
+- Mark iteration with owner: faces in the lens, a hug notch and warm
+  lens colours were tried; fresh judges scored them 48-74 (Janus/vase
+  faces, slit and drop readings, Mastercard and Tinder echoes). Owner
+  chose the simple form: true-circle lobes, plain teal lens with a
+  round bottom above the seam, golden saffron `#F4B000` (judge 83,
+  "ship"). Saffron vivid changes app-wide; inks unchanged.
+- Manual look: the 16px favicon on a real tab strip (saffron half).
