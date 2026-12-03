@@ -359,3 +359,18 @@ Align the code.
 - Checks: typecheck, lint, 533 tests, build, local two-user E2E.
 - Manual look: the favicon on a real tab strip; the installed icon on
   a phone home screen.
+
+## Session: redesign step 3b, landing
+
+- Done: new landing (hero slips crossing the hug heart, three world
+  fields with scroll-in, night privacy band with a veiled slip, coral
+  closing slip), site header with brand link and icon theme toggle,
+  site footer, public-site styles in their own stylesheet.
+- Cook rounds r01-r04 with two fresh critics each (68/78, 74/84,
+  74/86, 77/82); fixes and declines in `cook/ROUNDS.md` and D-BR.6-8.
+- Finding: the session provider signs every public-page visitor in
+  anonymously; repeated test runs hit the auth rate limit
+  (`REVIEW.md` 16).
+- Checks: typecheck, lint, 535 tests, build.
+- Manual look: slip swap on load and world scroll-in on a real phone;
+  the torn edge on older Safari.

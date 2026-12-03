@@ -34,7 +34,7 @@
 - **Redesign in progress** (Cook loop): step 1 Solid 2 migration and
   step 2 brand strategy done (`cook/BRAND.md`, mark in `cook/mark.svg`,
   `DESIGN.md` §14c amendment). Step 3a (tokens, Mona Sans,
-  icons) done. Next: 3b landing, 3c legal pages via cook rounds; then
+  icons) and 3b (landing, site header/footer, `site.css`) done. Next: 3c legal pages via cook rounds, plus the open 3b shoulds in `cook/ROUNDS.md`; then
   app screens (step 4, includes the in-card gradients). Mark and palette now owner-approved (simple hug heart, teal
   lens, golden saffron `#F4B000`).
 
@@ -103,6 +103,8 @@
 ## Owner action items
 
 - Push: none (steps 1–4 done).
+- Landing: look at the hero slip swap and the scroll-in worlds on a real phone; decide on a source link in the footer (D-BR.8).
+- Public pages sign visitors in anonymously (`REVIEW.md` 16): fix before launch.
 - Branch protection on `master`; sign Supabase DPA before launch.
   Production setup: `docs/production-setup.md` (A-D done: beta on CI,
   prod project connected to `release`; next E DNS + GitHub domain

@@ -43,6 +43,16 @@ page shell where pairs give hearts, wish and claim.
   For partner (teal). World styles inherit the world colour.
 - Mark and app icons: `public/icons/` (from `cook/mark.svg`); PNGs are
   rendered from the SVGs in a headless browser.
+- In-page mark and wordmark come from one component (no SVG ids, so it
+  can repeat); fills via the fixed mark tokens.
+- Public pages share a site header (brand link home, App/Privacy/Terms,
+  icon theme toggle) and a site footer; `/app` has its own app bar and
+  neither. Phones hide Privacy/Terms in the header (they stay in the
+  footer). Public-site styles live in their own stylesheet after the
+  global one.
+- Landing motion is "pass and reflect": hero slips cross once on load;
+  worlds slide in on scroll only where scroll timelines exist. Physical
+  motion flips in RTL via a direction variable.
 - Visual over text: one short line per idea; illustrated empty states.
 - Tasteful motion is welcome (heart burst on send, paired moment, jar,
   balance pulse); all motion off under reduced-motion. No streaks,

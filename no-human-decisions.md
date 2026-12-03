@@ -376,3 +376,26 @@ editorial paper + ink.
   Gradients inside app cards wait for the step 4 screen redesign.
 - **Why:** one small, reviewable diff that already looks like the
   brand; card visuals get redesigned anyway.
+
+### D-BR.6 Landing: coral only in the closer
+- **Decision:** the hero shows the hug-heart mark in its own colours;
+  coral appears once, as the big closing slip. Three critics asked for
+  coral above the fold; declined.
+- **Why:** a coral crop of the mark tested weaker than the full-colour
+  mark (it stopped reading as a heart), and holding coral back makes the
+  closing call to action the payoff.
+
+### D-BR.7 Landing details
+- **Decision:** slips get one irregular torn bottom edge (not
+  scallops, which read as stamps); example hearts are filled only (an
+  empty outline reads as a rating); the privacy band shows a large
+  veiled slip labelled "Hidden until you tap." beside three honest
+  promises (only note text is encrypted; no accounts yet). The theme
+  toggle is an icon whose label names the theme and the next one.
+- **Why:** critic rounds r01-r04 (68-86).
+
+### D-BR.8 No source link in the footer yet
+- **Decision:** the footer says "Free and open source, AGPL-3.0" with
+  no repository link.
+- **Why:** a link ties the public site to the owner's code-host
+  account; owner decides.

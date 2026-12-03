@@ -40,6 +40,18 @@
   --world-theirs-vivid: #1e9e86;
   /* Brand coral: big landing shapes only, never text. */
   --color-brand: #ff5a3c;
+  /* Text and fills on coral, same in both themes (>= 5.7:1). */
+  --color-on-brand: #2a1014;
+  --color-on-brand-fg: #fdf6f7;
+  /* The mark keeps its colours in both themes. */
+  --mark-rose: #e23d5f;
+  --mark-saffron: #f4b000;
+  --mark-lens: #1e9e86;
+  /* Night band on the landing (privacy promise). */
+  --color-band: #2a1014;
+  --color-band-fg: #fdf6f7;
+  --color-band-muted: #e0bfc5;
+  --color-band-surface: #3d1a21;
   /* QR codes need a true light quiet zone to scan, in both themes. */
   --color-qr-bg: #ffffff;
 
@@ -97,12 +109,16 @@
   --world-give-soft: #4a1a26;
   --world-give-vivid: #ff8fa6;
   --world-mine: #ffc95c;
-  --world-mine-soft: #5a3000;
+  --world-mine-soft: #6b3c00;
   --world-mine-vivid: #ffc95c;
   --world-theirs: #5fd6bc;
   --world-theirs-soft: #103a32;
   --world-theirs-vivid: #5fd6bc;
   --color-brand: #ff7a5c;
+  --color-band: #2b1219;
+  --color-band-fg: #fff1ee;
+  --color-band-muted: #d4aeb4;
+  --color-band-surface: #3d1a24;
 
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -14px rgb(0 0 0 / 60%);
   --shadow-sheet: 0 -12px 40px -10px rgb(0 0 0 / 60%);

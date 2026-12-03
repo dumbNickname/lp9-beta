@@ -1,0 +1,760 @@
+/*
+ * Public site: header, footer, landing (cook/BRAND.md).
+ * Mobile first. Motion is "pass and reflect": the hero slips swap across
+ * the mark once; the worlds slide in from alternating sides on scroll.
+ * Base styles are the final state, so reduced motion shows it directly.
+ */
+
+/* --- Mark and wordmark ------------------------------------------------- */
+
+.mark {
+  display: block;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.mark-rose {
+  fill: var(--mark-rose);
+}
+
+.mark-saffron {
+  fill: var(--mark-saffron);
+}
+
+.mark-lens {
+  fill: var(--mark-lens);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--color-fg);
+}
+
+.wordmark-tag {
+  font-stretch: 100%;
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: 0;
+  color: var(--color-muted-fg);
+}
+
+/* --- Header ------------------------------------------------------------ */
+
+.app-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline: max(var(--space-4), (100% - 72rem) / 2);
+  padding-block: var(--space-2);
+  background-color: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-end: var(--border-thin);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  min-block-size: 2.75rem;
+}
+
+.site-nav-list {
+  display: flex;
+  gap: var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav-link {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted-fg);
+  text-decoration: none;
+  padding-block: var(--space-1);
+  border-block-end: 2px solid transparent;
+  transition: color 150ms var(--ease);
+}
+
+.site-nav-link:hover {
+  color: var(--color-fg);
+}
+
+.site-nav-link[aria-current="page"] {
+  color: var(--color-fg);
+  border-block-end-color: var(--color-link);
+}
+
+/* Privacy and Terms live in the footer on phones. */
+@media (max-width: 30rem) {
+  .site-nav-list li:not(:first-child) {
+    display: none;
+  }
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.1rem;
+}
+
+/* --- Footer ------------------------------------------------------------ */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  border-block-start: var(--border-thin);
+  color: var(--color-muted-fg);
+  font-size: var(--text-sm);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-footer-line {
+  flex: 1;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-footer-links a {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+/* --- Landing: shared --------------------------------------------------- */
+
+/* Physical overflow on purpose: overflow-inline has little support. */
+main.home {
+  max-inline-size: none;
+  padding: 0;
+  overflow-x: clip;
+}
+
+.button--big {
+  min-block-size: 3.25rem;
+  padding-inline: 1.75rem;
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Physical-axis motion flips in right-to-left layouts. */
+:root {
+  --dir: 1;
+}
+
+:root:dir(rtl) {
+  --dir: -1;
+}
+
+.slip {
+  --w: var(--world-give);
+  --w-soft: var(--world-give-soft);
+  --w-vivid: var(--world-give-vivid);
+  display: block;
+  margin: 0;
+  padding: 0.9rem 1.1rem 1.1rem;
+  border-radius: 18px;
+  background-color: var(--w-soft);
+  color: var(--w);
+  /* One soft, irregular torn edge along the bottom. */
+  padding-block-end: 1.4rem;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V5C191 8 184 3 172 6S151 9 139 6 117 3 104 7 82 9 69 6 47 3 35 7 13 8 0 6Z'/%3E%3C/svg%3E") bottom / 100% 13px no-repeat;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V5C191 8 184 3 172 6S151 9 139 6 117 3 104 7 82 9 69 6 47 3 35 7 13 8 0 6Z'/%3E%3C/svg%3E") bottom / 100% 13px no-repeat;
+}
+
+.slip--theirs {
+  --w: var(--world-theirs);
+  --w-soft: var(--world-theirs-soft);
+  --w-vivid: var(--world-theirs-vivid);
+}
+
+.slip-who {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.slip-hearts {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--w-vivid);
+}
+
+.slip-text {
+  display: block;
+  margin: var(--space-2) 0 0;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* --- Landing: hero ----------------------------------------------------- */
+
+.hero {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+}
+
+.hero-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hero-title em {
+  display: block;
+  color: var(--color-link);
+}
+
+.hero-lede {
+  max-inline-size: 30ch;
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--color-muted-fg);
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-block-start: var(--space-4);
+}
+
+.hero-fine {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-muted-fg);
+}
+
+.hero-more {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+
+.hero-stage {
+  position: relative;
+  block-size: 23rem;
+  isolation: isolate;
+}
+
+/* The mark itself is the stage: the slips swap across its seam. */
+.hero-field {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 4rem;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 14rem;
+  block-size: 14rem;
+}
+
+.hero-slip {
+  position: absolute;
+  inline-size: min(12rem, 54%);
+}
+
+.hero-slip .slip-text {
+  font-size: 1rem;
+}
+
+.hero-slip--a {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  rotate: calc(-4deg * var(--dir));
+  animation: slip-pass-a 700ms var(--ease) 250ms both;
+}
+
+.hero-slip--b {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  rotate: calc(3deg * var(--dir));
+  animation: slip-pass-b 700ms var(--ease) 250ms both;
+}
+
+@keyframes slip-pass-a {
+  from {
+    opacity: 0;
+    translate: calc(40% * var(--dir)) 55%;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@keyframes slip-pass-b {
+  from {
+    opacity: 0;
+    translate: calc(-40% * var(--dir)) -55%;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .hero-stage {
+    block-size: 36rem;
+  }
+
+  .hero-field {
+    inset-block-start: 4rem;
+    inline-size: 27rem;
+    block-size: 27rem;
+  }
+
+  .hero-slip {
+    inline-size: 16rem;
+  }
+
+  .hero-slip .slip-text {
+    font-size: 1.125rem;
+  }
+}
+
+/* --- Landing: how it works (three worlds) ------------------------------ */
+
+.how:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.how {
+  scroll-margin-block-start: 4.5rem;
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4) var(--space-8);
+}
+
+.how-title,
+.promise-title,
+.closer-title {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6.5vw, 3.25rem);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.worlds {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.world {
+  --w: var(--world-give);
+  --w-soft: var(--world-give-soft);
+  --w-vivid: var(--world-give-vivid);
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: 28px;
+  background-color: var(--w-soft);
+}
+
+.world--mine {
+  --w: var(--world-mine);
+  --w-soft: var(--world-mine-soft);
+  --w-vivid: var(--world-mine-vivid);
+}
+
+.world--theirs {
+  --w: var(--world-theirs);
+  --w-soft: var(--world-theirs-soft);
+  --w-vivid: var(--world-theirs-vivid);
+}
+
+.world h3 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.75rem, 6vw, 3.25rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--w);
+}
+
+.world p {
+  max-inline-size: 32ch;
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.5;
+  color: var(--color-fg);
+}
+
+.world-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: 9rem;
+}
+
+.art-hearts {
+  display: flex;
+  gap: 0.35rem;
+  color: var(--w-vivid);
+  font-size: 2.5rem;
+}
+
+.art-hearts .heart-icon {
+  stroke-width: 1.8;
+}
+
+.art-slip {
+  --w-soft: var(--color-surface);
+  rotate: -2deg;
+}
+
+.sticker {
+  display: grid;
+  gap: 0.15rem;
+  min-inline-size: 11rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 20px;
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  rotate: -3deg;
+}
+
+.sticker--back {
+  rotate: 4deg;
+  margin-block-start: -1.75rem;
+  margin-inline-start: 5rem;
+}
+
+.sticker-title {
+  font-weight: 700;
+  font-stretch: 105%;
+  font-size: var(--text-lg);
+  color: var(--color-fg);
+}
+
+.sticker-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--w);
+}
+
+.sticker-cost .heart-icon {
+  color: var(--w-vivid);
+}
+
+.sticker--claimed {
+  rotate: 2deg;
+}
+
+.art-flow {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A short line between steps so the chips read as a sequence. */
+.art-chip + .art-chip::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: 100%;
+  inset-block-start: 50%;
+  inline-size: 0.75rem;
+  block-size: 2px;
+  background-color: var(--w);
+}
+
+.art-chip {
+  position: relative;
+  padding: 0.5rem 0.8rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  font-weight: 600;
+  color: var(--w);
+}
+
+.art-chip + .art-chip {
+  margin-inline-start: 0.75rem;
+}
+
+.art-chip--done {
+  background-color: var(--w);
+  color: var(--color-surface);
+}
+
+@media (min-width: 48rem) {
+  .world {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: var(--space-6);
+    border-radius: 36px;
+  }
+
+  /* Mirror: the art swaps sides on the middle world. */
+  .world:nth-child(even) .world-art {
+    order: -1;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .world {
+      animation: world-in-start linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .world:nth-child(even) {
+      animation-name: world-in-end;
+    }
+  }
+}
+
+@keyframes world-in-start {
+  from {
+    opacity: 0.15;
+    translate: calc(-8% * var(--dir)) 0;
+  }
+}
+
+@keyframes world-in-end {
+  from {
+    opacity: 0.15;
+    translate: calc(8% * var(--dir)) 0;
+  }
+}
+
+/* --- Landing: the privacy promise (night band) ------------------------- */
+
+.promise {
+  background-color: var(--color-band);
+  color: var(--color-band-fg);
+}
+
+.promise-inner {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+.promise-title {
+  margin: 0;
+  color: var(--color-band-fg);
+}
+
+.slip--veiled {
+  --w-soft: var(--color-band-surface);
+  --w: var(--color-band-muted);
+  inline-size: min(100%, 24rem);
+  padding: 1.4rem 1.6rem 2rem;
+  rotate: 2deg;
+}
+
+.slip--veiled .slip-who {
+  font-size: var(--text-md);
+}
+
+.veil-bars {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: var(--space-3);
+}
+
+.veil-bars span {
+  block-size: 0.9rem;
+  border-radius: 999px;
+  background-color: var(--world-give-vivid);
+  opacity: 0.45;
+}
+
+.veil-bars span:nth-child(2) {
+  inline-size: 80%;
+}
+
+.veil-bars span:nth-child(3) {
+  inline-size: 55%;
+}
+
+.veil-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.promise-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promise-list h3 .heart-icon {
+  margin-inline-end: 0.4rem;
+  vertical-align: -0.1em;
+  color: var(--world-give-vivid);
+}
+
+.promise-item--mine h3 .heart-icon {
+  color: var(--world-mine-vivid);
+}
+
+.promise-item--theirs h3 .heart-icon {
+  color: var(--world-theirs-vivid);
+}
+
+.promise-list h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+  font-stretch: 105%;
+  font-weight: 700;
+  color: var(--color-band-fg);
+}
+
+.promise-list p {
+  max-inline-size: 36ch;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--color-band-muted);
+}
+
+@media (min-width: 48rem) {
+  .promise-inner {
+    grid-template-columns: 1.1fr 0.9fr;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+
+  .promise-list {
+    grid-column: 1;
+  }
+
+  .slip--veiled {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 26rem;
+  }
+}
+
+/* --- Landing: closer (one big coral slip) ----------------------------- */
+
+.closer {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-4);
+}
+
+/* Coral is a shape: garnet text on it in both themes (>= 5.7:1). */
+.closer-slip {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-4);
+  border-radius: 36px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  text-align: center;
+}
+
+.closer-title {
+  margin: 0;
+  color: var(--color-on-brand);
+}
+
+.closer-button {
+  color: var(--color-on-brand-fg);
+  background-color: var(--color-on-brand);
+  border-color: var(--color-on-brand);
+}
+
+.closer-button:focus-visible {
+  outline-color: var(--color-on-brand);
+}
+

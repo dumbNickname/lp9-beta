@@ -30,3 +30,8 @@ Exact words. Close an item only when a still or clip proves it.
 <!-- Round entries follow the template in the cook skill. -->
 
 - 21:50 Step 3a reskin: tokens, Mona Sans, icons; review 72, all musts/shoulds fixed (accent split, muted disabled, no uppercase labels, no glow, 3:1 inputs). Stills: `stills/step3a/`.
+- 22:00 Step 3b landing r01: brand 68, UX/a11y 78 (critic scores, eyeballed from stills + code). Fixed: honest encryption and no-account copy, toggle label in an effect, RTL motion, wish half in the lede, coral closer slip.
+- 22:06 r02: brand 74, UX 84. Fixed: heart hidden by slips, stamp-like scallops, promise copy, toggle label names next theme.
+- 22:10 r03: brand 74, UX 86 (no musts). Fixed: filled-only hearts, chips on one row, night saffron soft #6b3c00 (measured 6.1:1), RTL tilt, #how focus target. Declined: redraw mark (locked), coral in hero (D-BR.6).
+- 22:13 r04: brand 77, code 82. Fixed: header rules moved out of global.css, on-brand tokens, closer focus ring, -webkit-mask, chips as connected steps, smaller section heads, whole hero in the 390 fold, clean closer radius.
+- Open for 3c+: desktop hero is a plain split; light world tints read faint; stickers lack a sticker cue; privacy list still a list. Best so far: r05 (not re-scored). Stills: `stills/r04/`, `stills/r05/`.

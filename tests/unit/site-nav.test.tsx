@@ -23,7 +23,7 @@ function renderNav(path = "/") {
 describe("SiteNav", () => {
   it("renders links to the four main pages", () => {
     const { getByRole } = renderNav();
-    for (const name of ["Home", "App", "Privacy", "Terms"]) {
+    for (const name of [/home/i, "App", "Privacy", "Terms"]) {
       expect(getByRole("link", { name })).toBeInTheDocument();
     }
   });
@@ -32,19 +32,19 @@ describe("SiteNav", () => {
     const { getByRole } = renderNav();
     expect(getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
     expect(getByRole("link", { name: "App" }).getAttribute("href")).toBe("/app");
-    expect(getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/");
+    expect(getByRole("link", { name: /home/i }).getAttribute("href")).toBe("/");
   });
 
-  it.each([
-    ["/", "Home"],
+  it.each<[string, string | RegExp]>([
+    ["/", /home/i],
     ["/privacy", "Privacy"],
     ["/terms", "Terms"],
   ])("on %s only %s has aria-current", (path, name) => {
     const { getByRole } = renderNav(path);
-    const current = ["Home", "App", "Privacy", "Terms"].filter(
+    const current = [/home/i, "App", "Privacy", "Terms"].filter(
       (n) => getByRole("link", { name: n }).getAttribute("aria-current") === "page",
     );
-    expect(current).toEqual([name]);
+    expect(current.map(String)).toEqual([String(name)]);
   });
 
   it("marks App active (not current) under /app/*", () => {
@@ -52,7 +52,7 @@ describe("SiteNav", () => {
     const app = getByRole("link", { name: "App" });
     expect(app.hasAttribute("data-active")).toBe(true);
     expect(app.getAttribute("aria-current")).toBeNull();
-    expect(getByRole("link", { name: "Home" }).hasAttribute("data-active")).toBe(false);
+    expect(getByRole("link", { name: /home/i }).hasAttribute("data-active")).toBe(false);
   });
 
   it("supports a sub-path base (BASE_PATH)", async () => {
@@ -80,8 +80,8 @@ describe("SiteNav", () => {
       const privacy = getByRole("link", { name: "Privacy" });
       expect(privacy.getAttribute("href")).toBe("/lp9-beta/privacy");
       expect(privacy.getAttribute("aria-current")).toBe("page");
-      expect(getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/lp9-beta/");
-      expect(getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBeNull();
+      expect(getByRole("link", { name: /home/i }).getAttribute("href")).toBe("/lp9-beta/");
+      expect(getByRole("link", { name: /home/i }).getAttribute("aria-current")).toBeNull();
     } finally {
       vi.unstubAllEnvs();
     }
