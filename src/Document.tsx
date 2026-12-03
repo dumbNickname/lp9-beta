@@ -2,6 +2,8 @@ import type { ParentProps } from "solid-js";
 import { HydrationScript } from "@solidjs/web";
 import { APP_NAME } from "~/constants";
 import { THEME_INIT_SCRIPT } from "~/lib/theme";
+import monaLatin from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
+import monaLatinItalic from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-italic.woff2?url";
 
 const basePath = import.meta.env.BASE_URL || "/";
 
@@ -14,6 +16,9 @@ export default function Document(props: ParentProps) {
         <base href={basePath} />
         <title>{APP_NAME}</title>
         <link rel="manifest" href={`${basePath}manifest.webmanifest`} />
+        <link rel="preload" href={monaLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href={monaLatinItalic} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="icon" type="image/svg+xml" href={`${basePath}icons/icon.svg`} />
         <link rel="icon" type="image/png" sizes="32x32" href={`${basePath}icons/favicon-32.png`} />
         <link rel="apple-touch-icon" href={`${basePath}icons/apple-touch-icon.png`} />
         <meta name="mobile-web-app-capable" content="yes" />

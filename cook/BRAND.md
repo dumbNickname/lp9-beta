@@ -51,7 +51,8 @@ the idea lives in the overlap, not in features.
   reading). The seam below is closed to the point. Short taper (not a
   pin or spade).
 - One file at every size: `cook/mark.svg`. At 16px it reads as a
-  two-colour heart with a teal centre. Check the favicon on a real tab
+  two-colour heart with a teal centre. App icons and the favicon sit
+  on a garnet night tile (`public/icons/`). Check the favicon on a real tab
   strip: saffron has the least contrast on blush milk.
 - One-colour versions: ink on canvas, canvas on ink.
 - Wordmark: "endeary", lowercase, display face at heavy weight, tight

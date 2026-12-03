@@ -360,3 +360,19 @@ editorial paper + ink.
 - **Decision:** cook runs without generated reference images; the bar
   is the brand file plus absolute critic scores.
 - **Why:** the image model returned a credential error.
+
+### D-BR.4 Accent split into primary and emphasis
+- **Decision:** `--color-accent` is the primary fill only (garnet pill;
+  near-white at night). Text and line emphasis (links, current nav
+  item, dashed drafts, today ring, ticket edge fallback) use a new
+  `--color-link` (rose ink). Warning callouts use the saffron tone.
+  Form controls get their own border token at 3:1 or more.
+- **Why:** after the brand swap the accent equalled body ink, so links
+  lost emphasis and night borders turned harsh white (step 3a review).
+
+### D-BR.5 Reskin before relayout
+- **Decision:** step 3a swaps tokens, font and icons app-wide with
+  layouts unchanged; uppercase tracked labels and the page glow go now.
+  Gradients inside app cards wait for the step 4 screen redesign.
+- **Why:** one small, reviewable diff that already looks like the
+  brand; card visuals get redesigned anyway.

@@ -28,3 +28,5 @@ Exact words. Close an item only when a still or clip proves it.
 ---
 
 <!-- Round entries follow the template in the cook skill. -->
+
+- 21:50 Step 3a reskin: tokens, Mona Sans, icons; review 72, all musts/shoulds fixed (accent split, muted disabled, no uppercase labels, no glow, 3:1 inputs). Stills: `stills/step3a/`.

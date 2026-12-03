@@ -345,3 +345,17 @@ Align the code.
   round bottom above the seam, golden saffron `#F4B000` (judge 83,
   "ship"). Saffron vivid changes app-wide; inks unchanged.
 - Manual look: the 16px favicon on a real tab strip (saffron half).
+
+## Session: redesign step 3a, tokens, font, icons
+
+- Done: brand tokens (blush milk, garnet ink, worlds rose / golden
+  saffron / teal, garnet night), Mona Sans self-hosted (width axis,
+  normal + italic, latin preloaded), display type wide and heavy, app
+  icons and favicon from the hug-heart mark on a garnet tile.
+- Independent review: 72; fixed all musts and shoulds (accent split
+  into primary and emphasis, muted disabled buttons instead of
+  opacity, no uppercase labels, no page glow, input borders at 3:1,
+  tabular figures, larger maskable mark, italic preload).
+- Checks: typecheck, lint, 533 tests, build, local two-user E2E.
+- Manual look: the favicon on a real tab strip; the installed icon on
+  a phone home screen.

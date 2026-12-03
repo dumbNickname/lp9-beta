@@ -49,8 +49,8 @@ export function systemPrefersDark(): boolean {
 
 // Browser chrome colour per theme (PRD-52): matches --color-bg.
 export const THEME_COLORS: Record<EffectiveTheme, string> = {
-  light: "#f4ebe0",
-  dark: "#3a1f19",
+  light: "#fdf6f7",
+  dark: "#1c0a0f",
 };
 
 function setThemeColorMeta(theme: EffectiveTheme): void {

@@ -32,12 +32,17 @@ page shell where pairs give hearts, wish and claim.
   Never put JSX at module level (breaks prerender).
 
 **Look and feel**
-- Warm editorial "paper + ink"; dark theme is "ember" (terracotta, not
-  grey). Colours only via semantic tokens; text ≥ 4.5:1 in both themes.
-- Serif for display and heart notes, sans for UI. SVG hearts and line
-  icons, no emoji glyphs in UI (wish emoji are user content).
-- Three colour-coded worlds: Give (rose), My wishes (amber), For partner
-  (sage). World styles inherit the world colour.
+- Brand lives in `cook/BRAND.md`: blush milk canvas, garnet ink, dark
+  theme "garnet night" (not grey). Colours only via semantic tokens;
+  text ≥ 4.5:1 in both themes. Vivid world tones and brand coral are
+  shapes only, never text.
+- One family, Mona Sans (self-hosted, width axis: wide display,
+  normal UI, italic notes). SVG hearts and line icons, no emoji glyphs
+  in UI (wish emoji are user content).
+- Three colour-coded worlds: Give (rose), My wishes (golden saffron),
+  For partner (teal). World styles inherit the world colour.
+- Mark and app icons: `public/icons/` (from `cook/mark.svg`); PNGs are
+  rendered from the SVGs in a headless browser.
 - Visual over text: one short line per idea; illustrated empty states.
 - Tasteful motion is welcome (heart burst on send, paired moment, jar,
   balance pulse); all motion off under reduced-motion. No streaks,

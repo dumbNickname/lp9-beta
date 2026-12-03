@@ -33,9 +33,9 @@
 
 - **Redesign in progress** (Cook loop): step 1 Solid 2 migration and
   step 2 brand strategy done (`cook/BRAND.md`, mark in `cook/mark.svg`,
-  `DESIGN.md` §14c amendment). Next: step 3 tokens, Mona Sans,
-  logo/favicons, landing + legal pages via cook rounds; then app
-  screens. Mark and palette now owner-approved (simple hug heart, teal
+  `DESIGN.md` §14c amendment). Step 3a (tokens, Mona Sans,
+  icons) done. Next: 3b landing, 3c legal pages via cook rounds; then
+  app screens (step 4, includes the in-card gradients). Mark and palette now owner-approved (simple hug heart, teal
   lens, golden saffron `#F4B000`).
 
 - **Migration 0016 (explicit table grants)** live on beta and

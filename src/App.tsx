@@ -4,6 +4,8 @@ import SessionProvider from "~/components/SessionProvider";
 import SiteNav from "~/components/SiteNav";
 import ThemeToggle from "~/components/ThemeToggle";
 import { PUBLIC_PATHS, Router } from "~/router";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/mona-sans/wdth-italic.css";
 import "~/styles/global.css";
 
 // The marketing header (site nav + theme) is for public pages only; /app

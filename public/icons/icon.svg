@@ -1,4 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#3a1f19"/>
-  <path fill="#ff9aac" d="M256 404c-6 0-12-2-16-6-84-70-158-133-158-217 0-51 39-91 88-91 33 0 64 17 86 45 22-28 53-45 86-45 49 0 88 40 88 91 0 84-74 147-158 217-4 4-10 6-16 6z"/>
+  <rect width="512" height="512" rx="112" fill="#1c0a0f"/>
+  <svg x="46.08" y="58.6752" width="419.84" height="419.84" viewBox="0 0 100 100">
+  <defs>
+    <path id="h" d="M 50 55.75 A 22 22 0 1 1 84.95 39.53 C 83.41 59.87 70.00 77.95 50 90 Z"/>
+    <clipPath id="l"><use href="#h" transform="translate(100 0) scale(-1 1)"/></clipPath>
+    <clipPath id="r"><use href="#h"/></clipPath>
+  </defs>
+  <use href="#h" transform="translate(100 0) scale(-1 1)" fill="#E23D5F"/>
+  <use href="#h" fill="#F4B000"/>
+  <g clip-path="url(#l)"><rect width="50" height="100" fill="#E23D5F" clip-path="url(#r)"/></g>
+  <path d="M 50 20.25 A 22 22 0 0 0 45.07 50.75 C 46.58 52.87 53.42 52.87 54.93 50.75 A 22 22 0 0 0 50 20.25 Z" fill="#1E9E86"/>
+</svg>
 </svg>

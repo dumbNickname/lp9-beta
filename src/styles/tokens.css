@@ -1,55 +1,66 @@
 /*
- * Design tokens — warm editorial, "paper + ink" (PRD-32).
+ * Design tokens: Endeary brand (cook/BRAND.md, DESIGN.md §14c).
  *
- * A shared notebook of small kind notes: paper surfaces, ink text, one
- * warm terracotta accent, a soft rose for hearts. Never pure white/black.
+ * Blush milk canvas, garnet ink, three worlds (Give rose, My wishes
+ * golden saffron, For partner teal). Each world has an ink (text-safe),
+ * a soft tint (fills) and a vivid tone (shapes only, never text).
  * Semantic names only; components never reference a hue directly.
  *
- * Light on :root; [data-theme="dark"] = warm ink-night (not grey). The
+ * Light on :root; [data-theme="dark"] = garnet night (not grey). The
  * no-flash inline script (src/lib/theme.ts) sets data-theme pre-paint.
  */
 
 :root {
-  /* Warm sand paper, ink text, burnt terracotta accent (PRD-33). */
-  --color-bg: #f4ebe0;
-  --color-bg-glow: #f9e3d3;
-  --color-surface: #fffaf3;
-  --color-fg: #2b2622;
-  --color-muted-bg: #ecdfd0;
-  --color-muted-fg: #6a5f55;
-  --color-border: #e2d3c2;
-  --color-accent: #96482e;
-  --color-accent-fg: #fffaf4;
-  --color-heart: #b03f58;
-  --color-heart-soft: #f5d9dc;
-  --color-focus: #96482e;
-  /* App "worlds" (PRD-49): Give = rose, My wishes = amber, For partner =
-     sage. Each has a text-safe ink + a soft tint. */
-  --world-give: #b03f58;
-  --world-give-soft: #f5d9dc;
+  color-scheme: light;
+  --color-bg: #fdf6f7;
+  --color-surface: #ffffff;
+  --color-fg: #2a1014;
+  --color-muted-bg: #f7e8eb;
+  --color-muted-fg: #73505a;
+  --color-border: #ecd6db;
+  /* One primary per screen: garnet pill on neutral screens. */
+  --color-accent: #2a1014;
+  --color-accent-fg: #fdf6f7;
+  --color-heart: #b4244a;
+  --color-heart-soft: #ffe1e7;
+  --color-focus: #b4244a;
+  /* Emphasis in text and lines (links, current item, dashed drafts). */
+  --color-link: #b4244a;
+  /* Form controls need >= 3:1 against their surface. */
+  --color-control-border: #9c7881;
+  /* Worlds: ink + soft tint (PRD-49), vivid for shapes only. */
+  --world-give: #b4244a;
+  --world-give-soft: #ffe1e7;
+  --world-give-vivid: #e23d5f;
   --world-mine: #8a5300;
-  --world-mine-soft: #f6e3bf;
-  --world-theirs: #3d6a4c;
-  --world-theirs-soft: #d9eadc;
+  --world-mine-soft: #ffedc2;
+  --world-mine-vivid: #f4b000;
+  --world-theirs: #0e6b59;
+  --world-theirs-soft: #d2f1e8;
+  --world-theirs-vivid: #1e9e86;
+  /* Brand coral: big landing shapes only, never text. */
+  --color-brand: #ff5a3c;
   /* QR codes need a true light quiet zone to scan, in both themes. */
   --color-qr-bg: #ffffff;
 
-  --shadow-soft: 0 1px 2px rgb(60 40 20 / 6%), 0 8px 24px -12px rgb(60 40 20 / 18%);
-  --shadow-sheet: 0 -12px 40px -10px rgb(20 10 5 / 40%);
-  --shadow-pop: var(--shadow-soft), 0 20px 40px -20px rgb(20 10 5 / 35%);
-  --color-scrim: rgb(20 10 5 / 45%);
+  --shadow-soft: 0 1px 2px rgb(42 16 20 / 6%), 0 10px 28px -14px rgb(42 16 20 / 22%);
+  --shadow-sheet: 0 -12px 40px -10px rgb(28 10 15 / 40%);
+  --shadow-pop: var(--shadow-soft), 0 20px 40px -20px rgb(28 10 15 / 35%);
+  --color-scrim: rgb(28 10 15 / 45%);
 
+  /* One family: Mona Sans; the width axis does the work (BRAND Type). */
   --font-body:
-    "Geist Sans", "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
-  --font-display:
-    "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    "Mona Sans Variable", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body);
+  --stretch-display: 115%;
+  --stretch-heading: 105%;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 4vw, 1.875rem);
-  --text-display: clamp(2.25rem, 7vw, 3.75rem);
+  --text-display: clamp(2.75rem, 11vw, 6rem);
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -58,37 +69,43 @@
   --space-6: 2.5rem;
   --space-8: 4rem;
 
-  --radius: 10px;
-  --radius-lg: 18px;
+  --radius: 12px;
+  --radius-lg: 20px;
   --border-thin: 1px solid var(--color-border);
   --measure: 40rem;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 [data-theme="dark"] {
-  /* "Ember": the accent terracotta deepened into the canvas; cream ink,
-     peach accent, pink hearts. All text pairs >= 4.5:1 (PRD-33). */
-  --color-bg: #3a1f19;
-  --color-bg-glow: #57291e;
-  --color-surface: #4a2a22;
-  --color-fg: #fbeee2;
-  --color-muted-bg: #553229;
-  --color-muted-fg: #dcbfae;
-  --color-border: #6a3f33;
-  --color-accent: #f2a07b;
-  --color-accent-fg: #2c1511;
-  --color-heart: #ff9aac;
-  --color-heart-soft: #6b3036;
-  --color-focus: #f2a07b;
-  --world-give: #ff9aac;
-  --world-give-soft: #6b3036;
-  --world-mine: #f2c46b;
-  --world-mine-soft: #5b4120;
-  --world-theirs: #a6d9b4;
-  --world-theirs-soft: #2f4a38;
+  color-scheme: dark;
+  /* Garnet night: warm, never grey. All text pairs >= 4.5:1. */
+  --color-bg: #1c0a0f;
+  --color-surface: #2b1219;
+  --color-fg: #fff1ee;
+  --color-muted-bg: #3a1a22;
+  --color-muted-fg: #d4aeb4;
+  --color-border: #4d2631;
+  --color-accent: #fff1ee;
+  --color-accent-fg: #2a1014;
+  --color-heart: #ff8fa6;
+  --color-heart-soft: #4a1a26;
+  --color-focus: #ff8fa6;
+  --color-link: #ff8fa6;
+  --color-control-border: #946a74;
+  --world-give: #ff8fa6;
+  --world-give-soft: #4a1a26;
+  --world-give-vivid: #ff8fa6;
+  --world-mine: #ffc95c;
+  --world-mine-soft: #5a3000;
+  --world-mine-vivid: #ffc95c;
+  --world-theirs: #5fd6bc;
+  --world-theirs-soft: #103a32;
+  --world-theirs-vivid: #5fd6bc;
+  --color-brand: #ff7a5c;
 
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 25%), 0 12px 32px -14px rgb(20 5 0 / 60%);
-  --shadow-sheet: 0 -12px 40px -10px rgb(10 3 0 / 55%);
-  --shadow-pop: var(--shadow-soft), 0 20px 40px -20px rgb(10 3 0 / 50%);
-  --color-scrim: rgb(10 3 0 / 55%);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 30%), 0 12px 32px -14px rgb(0 0 0 / 60%);
+  --shadow-sheet: 0 -12px 40px -10px rgb(0 0 0 / 60%);
+  --shadow-pop: var(--shadow-soft), 0 20px 40px -20px rgb(0 0 0 / 55%);
+  --color-scrim: rgb(8 2 4 / 60%);
 }
