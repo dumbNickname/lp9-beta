@@ -28,3 +28,9 @@ Thumbs.db
 .aider*
 .dev.vars
 .wrangler/
+
+# Project-local agent skills (third-party; reinstall per AGENTS.md)
+.opencode/skills/
+# Cook loop renders (text state in cook/ is committed)
+cook/stills/
+cook/compare/

@@ -250,3 +250,8 @@ Docs describe ideas, contracts and where things live, not code lines.
 - `.github/AGENTS.md` — CI/CD: beta Worker and production Pages deploy.
 - `cloudflare/AGENTS.md` — beta Worker: static host + keep-alive cron.
 - `.opencode/agent/` — Dev/QA subagent role definitions.
+- `.opencode/skills/` — project-local skills, gitignored: `cook`
+  (github.com/Leonxlnx/cook, visual iteration loop) and
+  `modern-web-guidance` (Google Chrome plugin; search guides before
+  any HTML/CSS/client JS work). Reinstall by copying them in.
+- `cook/` — Cook loop state (brief, rounds, brand); renders ignored.
