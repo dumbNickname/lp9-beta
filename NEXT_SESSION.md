@@ -31,9 +31,12 @@
 
 ## Start here (in order)
 
-- **Redesign in progress** (Cook loop): step 1 Solid 2 migration done
-  (see `WORKLOG.md`). Next: brand strategy (`cook/BRAND.md`, `DESIGN.md`
-  §14 amendment), then tokens/type/logo + landing, then app screens.
+- **Redesign in progress** (Cook loop): step 1 Solid 2 migration and
+  step 2 brand strategy done (`cook/BRAND.md`, mark in `cook/mark.svg`,
+  `DESIGN.md` §14c amendment). Next: step 3 tokens, Mona Sans,
+  logo/favicons, landing + legal pages via cook rounds; then app
+  screens. Owner: look at the brand file and the mark; say if the
+  direction is wrong before the landing is built on it.
 
 - **Migration 0016 (explicit table grants)** live on beta and
   smoke-verified via API; owner to click through the app once (incl.

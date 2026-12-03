@@ -472,9 +472,20 @@ bookkeeping*. No "performance", "score", "exchange", "karma" framing.
 Avoid dating connotations and cute/cringe tone.
 
 #### 14c. Visual identity
-- **Mirror motif** (reciprocity, partner reflection, give and receive
-  symmetry): the mark explores a mirrored / symmetric form.
+- **Mirror motif** (two people facing each other, each noticing the
+  other; nothing owed back): the mark is a mirrored, symmetric form.
 - Visual identity, palette, copy voice, OG image: next branding pass.
+- **Amended 2026-12-03 (redesign, owner gave free hand):** identity
+  lives in `cook/BRAND.md`. Mark = "quote heart" (a speech mark and its
+  mirror image forming a heart; rose and saffron halves, coral
+  overlap). Palette moves off sand/beige to blush milk + garnet ink
+  with a coral brand tone; worlds keep their roles (Give rose, My
+  wishes saffron, For partner teal, was sage). Type: one family,
+  Mona Sans (width axis: wide display, normal UI, italic notes),
+  self-hosted. Coral is shapes only, never text. Privacy mode gets
+  veiled slips and sticker backs instead of emoji (§15d). Motion idea
+  "pass and reflect". Tagline "Say the small things."
+
 
 ### 13. Data model
 

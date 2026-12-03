@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Endeary">
+  <defs>
+    <path id="q" d="M 85 39 C 86 67 70 82 50 94 C 53 80 51.5 67.1 50.5 55.1 A 22 22 0 1 1 85 39 Z"/>
+    <clipPath id="left"><use href="#q" transform="translate(100 0) scale(-1 1)"/></clipPath>
+  </defs>
+  <use href="#q" transform="translate(100 0) scale(-1 1)" fill="#E23D5F"/>
+  <use href="#q" fill="#FFB321"/>
+  <use href="#q" fill="#FF5A3C" clip-path="url(#left)"/>
+</svg>

@@ -321,3 +321,20 @@ Align the code.
 - Checks: typecheck, lint, 533 tests, build, local two-user E2E
   (pairing, hearts, tabs, deep link, unknown path).
 - Manual look: none beyond the usual click-through on beta.
+
+## Session: redesign step 2, brand strategy
+
+- Done: `cook/BRAND.md` (idea, voice, quote-heart mark, palette with
+  measured contrast, one-family type on Mona Sans, privacy-mode look,
+  "pass and reflect" motion), `cook/BRIEF.md`, `cook/SHOTS.md`,
+  `cook/ROUNDS.md`, `cook/mark.svg`; `DESIGN.md` §14c amended.
+- Findings: the image model returned a credential error, so there are
+  no generated reference images; the bar is the brand file plus
+  absolute critic scores. Screenshots can be read, so cook stills work.
+- Independent review: three rounds (66, 74, then 86 with no musts). Fixed: stock font trio
+  dropped, vivid tones and coral never text, mirror without "owed
+  back", fatter mark with a visible coral lens and shared point, no
+  burst or number ticker, stickers and slips instead of stamps and
+  tickets, veiled slip and sticker back replace emoji.
+- Manual look: the mark and palette on a real phone (blush canvas must
+  not read as beige).

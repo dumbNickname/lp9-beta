@@ -139,9 +139,9 @@ Docs describe ideas, contracts and where things live, not code lines.
   outside the repo.
 - Verify on the live site after each deploy with a browser E2E using
   two or three anonymous users; it catches what unit tests miss.
-- The agent cannot view images: assert layout via DOM and computed
-  styles (boxes, contrast, real clicks for overlays) and tell the owner
-  what to look at.
+- Screenshots can be read and judged (cook stills), but layout claims
+  still need DOM proof: boxes, computed contrast, real clicks for
+  overlays. Tell the owner what to look at on a real device.
 - Record decisions where they belong: product rules as dated
   amendments in `DESIGN.md`; agent choices in `no-human-decisions.md`;
   ideas in `IDEAS.md`; session story in `WORKLOG.md`. Other docs stay

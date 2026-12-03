@@ -341,3 +341,23 @@ editorial paper + ink.
 ### D-S2.4 Same-page hash links get `aria-current`
 - **Decision:** accepted. The router marks `#how` on `/` as current
   (same path). Harmless; revisit in the landing redesign.
+
+### D-BR.1 Brand chosen by the agent (owner gave free hand)
+- **Decision:** quote-heart mark (rose and saffron halves, coral lens),
+  blush milk + garnet ink, worlds rose / saffron / teal, Mona Sans as
+  the only family, tagline "Say the small things." Full file:
+  `cook/BRAND.md`.
+- **Why:** keeps the name, mirror motif and three worlds; leaves the
+  sand palette and the counters and eyebrows the slop ban forbids.
+- **Alternatives:** Bricolage + Figtree + Fraunces (rejected by review
+  as the stock generated-design trio); Gabarito or Schibsted display.
+
+### D-BR.2 Coral never as text
+- **Decision:** coral is shapes only; text in colour uses world inks.
+- **Why:** every coral ink that passes 4.5:1 is indistinguishable from
+  rose ink (1.1:1 apart).
+
+### D-BR.3 No image references
+- **Decision:** cook runs without generated reference images; the bar
+  is the brand file plus absolute critic scores.
+- **Why:** the image model returned a credential error.
