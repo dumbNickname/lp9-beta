@@ -1,5 +1,5 @@
 import { useLocation } from "@solidjs/router";
-import { Loading, Show } from "solid-js";
+import { Loading, Show, type ParentProps } from "solid-js";
 import SessionProvider from "~/components/SessionProvider";
 import SiteFooter from "~/components/SiteFooter";
 import SiteNav from "~/components/SiteNav";
@@ -46,15 +46,20 @@ function SiteFooterGate() {
   );
 }
 
+function Shell(props: ParentProps) {
+  const isPublic = usePublicPage();
+  return <SessionProvider active={() => !isPublic()}>{props.children}</SessionProvider>;
+}
+
 export default function App() {
   return (
     <Router>
       {(props) => (
-        <SessionProvider>
+        <Shell>
           <SiteHeader />
           <Loading>{props.children}</Loading>
           <SiteFooterGate />
-        </SessionProvider>
+        </Shell>
       )}
     </Router>
   );

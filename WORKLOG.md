@@ -374,3 +374,12 @@ Align the code.
 - Checks: typecheck, lint, 535 tests, build.
 - Manual look: slip swap on load and world scroll-in on a real phone;
   the torn edge on older Safari.
+
+## Session: anonymous sign-in only in the app
+
+- Done: public pages no longer create anonymous users; the session
+  starts on the first app view (also after client navigation).
+  Regression test added; browser check: 0 sign-ups across landing,
+  privacy, terms, then 1 on `/app`.
+- Owner direction logged in `IDEAS.md` (anonymous users are
+  temporary; expiry and reconnect to design). Footer source link: no.

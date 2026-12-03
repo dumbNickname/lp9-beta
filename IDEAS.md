@@ -10,6 +10,21 @@
 - Finish push setup (`docs/push-setup.md`).
 - Branch protection on `master` is still unset.
 
+## Anonymous users are temporary
+
+Owner direction: anonymous mode is a temporary home, not an account.
+- Public pages create no user (done); the user appears on first `/app`
+  visit. Next step: create it only at the first invite or join, keeping
+  the onboarding name on the device until then.
+- Expire unused anonymous users after a long idle time, but short
+  enough that someone who tried it for two days and left is cleaned up
+  (pick the window; ties in with `REVIEW.md` 6 cleanup).
+- Coming back after expiry: reconnect from what the device still holds
+  (keys, pair markers), or start fresh with a clear message. Open: what
+  must the device keep for that, and what does the partner see.
+- Logging in later upgrades the same anonymous user in place, so no
+  data transfer is needed.
+
 ## Parked: email + account linking
 
 Thinking so far, to pick up when Phase 6 resumes:

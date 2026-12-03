@@ -103,8 +103,7 @@
 ## Owner action items
 
 - Push: none (steps 1–4 done).
-- Landing: look at the hero slip swap and the scroll-in worlds on a real phone; decide on a source link in the footer (D-BR.8).
-- Public pages sign visitors in anonymously (`REVIEW.md` 16): fix before launch.
+- Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Branch protection on `master`; sign Supabase DPA before launch.
   Production setup: `docs/production-setup.md` (A-D done: beta on CI,
   prod project connected to `release`; next E DNS + GitHub domain

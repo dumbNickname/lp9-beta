@@ -123,10 +123,9 @@
     (pure helpers and icons already pulled out).
 15. **FIXED — `friendly*Error` mappers x4:** one table-driven helper;
     "invite already used" detected by error code, not copy.
-16. **MEDIUM — public pages sign visitors in anonymously.** The session
-    provider wraps every route, so each landing/privacy/terms visit
-    creates a real anonymous user (junk users, and the auth rate limit
-    trips under repeated visits). Start the session only on `/app`.
+16. **FIXED — public pages signed visitors in anonymously.** The
+    session now starts only when the app is shown; landing, privacy
+    and terms create no user.
 
 ## Testing / CI
 

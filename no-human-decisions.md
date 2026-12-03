@@ -394,8 +394,9 @@ editorial paper + ink.
   toggle is an icon whose label names the theme and the next one.
 - **Why:** critic rounds r01-r04 (68-86).
 
-### D-BR.8 No source link in the footer yet
+### D-BR.8 No source link in the footer
 - **Decision:** the footer says "Free and open source, AGPL-3.0" with
-  no repository link.
-- **Why:** a link ties the public site to the owner's code-host
-  account; owner decides.
+  no repository link. Owner confirmed: no link.
+- **Why:** the owner is the copyright holder; the AGPL source offer
+  binds people running modified copies of others' code. Revisit if
+  outside contributions are merged.

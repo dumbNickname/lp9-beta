@@ -22,6 +22,8 @@ page shell where pairs give hearts, wish and claim.
 - `/app` deep links rely on the 404 → shell fallback; keep it client-
   routed.
 - Supabase client is created lazily (prerender has no `VITE_*` env).
+  The anonymous session starts only when the app is shown; public
+  pages never create a user.
   All database calls live in the data layer; stores hold signals,
   refresh on focus, and ignore stale responses after a pair switch.
 - Browser storage access is always wrapped (private mode, SSR).
