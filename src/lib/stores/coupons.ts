@@ -16,6 +16,8 @@ const OWNED = { ownedWrite: true } as const;
 const [coupons, setCoupons] = createSignal<Coupon[]>([], OWNED);
 const [couponsLoading, setCouponsLoading] = createSignal(false, OWNED);
 const [couponsError, setCouponsError] = createSignal(false, OWNED);
+// True after the first successful load for the current pair.
+const [couponsLoaded, setCouponsLoaded] = createSignal(false, OWNED);
 
 let currentRel: string | null = null;
 let seq = 0;
@@ -29,6 +31,7 @@ export async function refreshCoupons(relId: string): Promise<void> {
     if (my !== seq) return;
     setCoupons(rows);
     setCouponsError(false);
+    setCouponsLoaded(true);
   } catch {
     if (my === seq) setCouponsError(true);
   } finally {
@@ -56,10 +59,11 @@ export function resetCoupons(): void {
   setCoupons([]);
   setCouponsError(false);
   setCouponsLoading(false);
+  setCouponsLoaded(false);
 }
 
 export function refreshCurrentCoupons(): void {
   if (currentRel) void refreshCoupons(currentRel);
 }
 
-export { coupons, couponsLoading, couponsError };
+export { coupons, couponsLoaded, couponsLoading, couponsError };

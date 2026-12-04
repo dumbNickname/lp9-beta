@@ -10,6 +10,7 @@ import { PRIVACY_HINT_KEY } from "~/lib/privacyHint";
 import { PRIVATE_COUPONS_KEY } from "~/lib/privateCoupons";
 import { RECOVERY_PROMPTED_PREFIX } from "~/lib/recoveryPrompted";
 import { removeLocalWhere } from "~/lib/storage";
+import { STARTER_HIDDEN_PREFIX } from "~/lib/starterPath";
 import { ACTIVE_REL_KEY } from "~/lib/stores/relationship";
 
 const [session, setSession] = createSignal<Session | null>(null);
@@ -63,7 +64,7 @@ export function resetStorageKeys(): { keys: string[]; prefixes: string[] } {
       PRIVACY_KEY,
       PRIVACY_HINT_KEY,
     ],
-    prefixes: [RECOVERY_PROMPTED_PREFIX, LAST_SEEN_PREFIX],
+    prefixes: [RECOVERY_PROMPTED_PREFIX, LAST_SEEN_PREFIX, STARTER_HIDDEN_PREFIX],
   };
 }
 

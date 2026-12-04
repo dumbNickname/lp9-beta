@@ -13,6 +13,7 @@ vi.mock("~/lib/stores/points", () => ({
   usePointsFocusRefresh: vi.fn(),
   feed: () => [],
   pointsLoading: () => false,
+  pointsLoaded: () => true,
   pointsError: () => false,
   giveHearts: vi.fn(),
   editHeartComment: vi.fn(),
@@ -31,6 +32,7 @@ vi.mock("~/lib/stores/claims", () => ({
 vi.mock("~/lib/stores/coupons", () => ({
   coupons: () => [],
   couponsLoading: () => false,
+  couponsLoaded: () => true,
   couponsError: () => false,
   refreshCoupons: vi.fn(),
   refreshCurrentCoupons: vi.fn(),

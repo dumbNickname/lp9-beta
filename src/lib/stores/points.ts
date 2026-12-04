@@ -26,6 +26,8 @@ const OWNED = { ownedWrite: true } as const;
 const [feed, setFeed] = createSignal<FeedItem[]>([], OWNED);
 const [receivedAmounts, setReceivedAmounts] = createSignal<number[]>([], OWNED);
 const [pointsLoading, setPointsLoading] = createSignal(false, OWNED);
+// True after the first successful load for the current pair.
+const [pointsLoaded, setPointsLoaded] = createSignal(false, OWNED);
 const [pointsError, setPointsError] = createSignal(false, OWNED);
 // null = not checked yet (avoid flashing the "locked" state).
 const [hasCommentKey, setHasCommentKey] = createSignal<boolean | null>(null, OWNED);
@@ -58,6 +60,7 @@ export async function refreshPoints(relId: string, userId: string): Promise<void
     setFeed(items);
     setReceivedAmounts(amounts);
     setPointsError(false);
+    setPointsLoaded(true);
   } catch {
     if (my === seq) setPointsError(true);
   } finally {
@@ -108,10 +111,11 @@ export function resetPoints(): void {
   setHasCommentKey(null);
   setPointsError(false);
   setPointsLoading(false);
+  setPointsLoaded(false);
 }
 
 export function usePointsFocusRefresh(): void {
   useFocusRefresh(() => (current ? refreshPoints(current.relId, current.userId) : undefined));
 }
 
-export { feed, pointsLoading, pointsError, hasCommentKey };
+export { feed, pointsLoading, pointsLoaded, pointsError, hasCommentKey };

@@ -59,7 +59,7 @@ describe("resetAccount", () => {
         "privacy_hint_seen",
       ]),
     );
-    expect(prefixes).toEqual(expect.arrayContaining(["recovery_prompted:", "last_seen:"]));
+    expect(prefixes).toEqual(expect.arrayContaining(["recovery_prompted:", "last_seen:", "starter_hidden:"]));
     for (const k of keys) localStorage.setItem(k, "x");
     for (const p of prefixes) localStorage.setItem(`${p}r1`, "x");
     localStorage.setItem("theme", "dark");

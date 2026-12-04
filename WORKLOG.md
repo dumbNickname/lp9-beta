@@ -402,3 +402,6 @@ Align the code.
   a readability audit per screen.
 - Next: 4b day-1 starter path, 4c prompt of the day, 4d heart send
   moment, 4e wish stickers (owner picked all four).
+- 4b: day-1 starter path on Give (D-BR.11). Stores now expose a
+  first-load flag so first-run UI does not flash for existing pairs.
+- Manual look: the path on a real phone on day 1; the breathing ring.

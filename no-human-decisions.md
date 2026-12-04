@@ -418,3 +418,12 @@ editorial paper + ink.
   app-bar buttons 44px.
 - **Why:** owner: show history once there is a story to be proud of.
   An automated audit found 12-13px text and 40px targets on main screens.
+
+### D-BR.11 Day-1 starter path
+- **Decision:** three stops in the world colours and tab icons (send a
+  heart, make a wish, say yes to the partner's wish); step 3 says
+  "once <partner> makes one" until there is one. The next stop's ring
+  breathes 3 times, then rests. Hide is permanent per pair.
+- **Why:** teaches where things live on day 1 without a checklist
+  feel. Critic 78; must-fixes (dead-end step 3, flash before load)
+  applied.

@@ -105,6 +105,10 @@ page shell where pairs give hearts, wish and claim.
   on 3 different days, note jar after 5 readable partner notes, almanac
   once both gave on 7 different days (a quiet teaser before; never a
   progress count). Thresholds live in one place in the together lib.
+- Day-1 "First steps" path tops Give until the three firsts are done
+  (my heart, my wish, a yes to a partner wish) or it is hidden (per
+  pair, cleared by reset). Shown only after the first feed and wish
+  load, so long-time pairs never see it flash.
 - Readability floor: no text under 14px (tiny badges aside), tap
   targets 44px; selects draw their own chevron, keep the native picker.
 - In-app confirm sheets only, never native dialogs.

@@ -6,7 +6,9 @@ import HeartsFeed from "~/components/HeartsFeed";
 import MyWishes from "~/components/MyWishes";
 import Garland from "~/components/Garland";
 import NoteJar from "~/components/NoteJar";
+import StarterPath from "~/components/StarterPath";
 import Together from "~/components/Together";
+import { hideStarter, starterDone, starterHidden, starterState } from "~/lib/starterPath";
 import { almanacUnlocked, garlandUnlocked, jarUnlocked, weekWarmth } from "~/lib/together";
 import PairBadge from "~/components/PairBadge";
 import RecoveryPassword from "~/components/RecoveryPassword";
@@ -22,12 +24,13 @@ import {
   selectRelationship,
   setAddingPartner,
 } from "~/lib/stores/relationship";
-import { coupons, refreshCoupons, refreshCurrentCoupons, resetCoupons } from "~/lib/stores/coupons";
+import { coupons, couponsLoaded, refreshCoupons, refreshCurrentCoupons, resetCoupons } from "~/lib/stores/coupons";
 import { claims, myEscrow, refreshClaims, resetClaims } from "~/lib/stores/claims";
 import {
   feed,
   hasCommentKey,
   mySpendable,
+  pointsLoaded,
   refreshPoints,
   resetPoints,
   usePointsFocusRefresh,
@@ -113,6 +116,16 @@ export default function Dashboard(props: Props) {
       void refreshClaims(props.relationship.id);
     }
     if (typeof window !== "undefined") window.scrollTo?.({ top: 0 });
+  };
+  const starter = createMemo(() => starterState(feed(), coupons(), props.userId));
+  // Re-read on pair switch; the tick re-reads after a hide on this pair.
+  const [hideTick, setHideTick] = createSignal(0);
+  const starterOff = () => (hideTick(), starterHidden(relId()));
+  const goStarter = (step: "give" | "mine" | "theirs") => {
+    if (step !== "give") return selectTab(step);
+    const box = document.querySelector<HTMLTextAreaElement>(".composer textarea");
+    box?.focus();
+    box?.scrollIntoView({ block: "center" });
   };
   const [editingName, setEditingName] = createSignal(false);
   const [page, setPage] = createSignal<Page | null>(readPage());
@@ -224,6 +237,17 @@ export default function Dashboard(props: Props) {
             <p class="eyebrow greeting">
               {greeting()}, {props.displayName}.
             </p>
+            <Show when={pointsLoaded() && couponsLoaded() && !starterOff() && !starterDone(starter())}>
+              <StarterPath
+                state={starter()}
+                partnerName={partnerName()}
+                onGo={goStarter}
+                onHide={() => {
+                  hideStarter(relId());
+                  setHideTick((n) => n + 1);
+                }}
+              />
+            </Show>
             <HeartComposer
               relationshipId={props.relationship.id}
               userId={props.userId}
