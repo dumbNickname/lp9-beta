@@ -140,3 +140,24 @@ export function weekWarmth(feed: Point[], today: string = localDateString()): 0 
   if (hearts < 15) return 2;
   return 3;
 }
+
+// History visuals are earned: they appear only once there is a shared
+// story to look back on, so a new pair never sees empty charts.
+export const UNLOCK = { garlandDays: 3, almanacDays: 7, jarNotes: 5 } as const;
+
+export function heartDays(feed: Point[]): number {
+  return new Set(feed.map((f) => f.event_date)).size;
+}
+
+export function garlandUnlocked(feed: Point[]): boolean {
+  return heartDays(feed) >= UNLOCK.garlandDays;
+}
+
+// Both partners have given, on at least a week of different days.
+export function almanacUnlocked(feed: Point[]): boolean {
+  return new Set(feed.map((f) => f.giver_id)).size >= 2 && heartDays(feed) >= UNLOCK.almanacDays;
+}
+
+export function jarUnlocked(feed: (Point & { comment: string | null })[], userId: string): boolean {
+  return feed.filter((f) => f.giver_id !== userId && !!f.comment).length >= UNLOCK.jarNotes;
+}

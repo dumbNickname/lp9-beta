@@ -390,3 +390,15 @@ Align the code.
   summary; full texts stay owner work (D-BR.9).
 - Review 80; all musts fixed (claims made literally true to §12).
 - Manual look: owner reads both summaries for tone and truth.
+
+## Session: redesign step 4a, earned history and readability
+
+- Done: select chevron inside the box (owner report), history widgets
+  appear only once earned (D-BR.10), readability floor (14px text, 44px
+  targets), onboarding headline matches the landing.
+- Found: almanac season dots never filled on any device (CSS
+  specificity); fixed with a regression test.
+- E2E now seeds backdated hearts to reach the history states and runs
+  a readability audit per screen.
+- Next: 4b day-1 starter path, 4c prompt of the day, 4d heart send
+  moment, 4e wish stickers (owner picked all four).

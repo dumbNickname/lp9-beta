@@ -7,7 +7,7 @@ import MyWishes from "~/components/MyWishes";
 import Garland from "~/components/Garland";
 import NoteJar from "~/components/NoteJar";
 import Together from "~/components/Together";
-import { weekWarmth } from "~/lib/together";
+import { almanacUnlocked, garlandUnlocked, jarUnlocked, weekWarmth } from "~/lib/together";
 import PairBadge from "~/components/PairBadge";
 import RecoveryPassword from "~/components/RecoveryPassword";
 import SettingsPage from "~/components/SettingsPage";
@@ -231,15 +231,24 @@ export default function Dashboard(props: Props) {
               hasKey={hasCommentKey() !== false}
               onRestoreKey={() => setRestoring(true)}
             />
-            <Show when={feed().length > 0}>
+            <Show when={garlandUnlocked(feed())}>
               <Garland feed={feed()} userId={props.userId} partnerName={partnerName()} />
             </Show>
           </div>
           <div class="world-side">
-            <Show when={feed().some((f) => f.giver_id !== props.userId && !!f.comment)}>
+            <Show when={jarUnlocked(feed(), props.userId)}>
               <NoteJar feed={feed()} userId={props.userId} partnerName={partnerName()} />
             </Show>
-            <Show when={feed().length > 0}>
+            <Show
+              when={almanacUnlocked(feed())}
+              fallback={
+                <Show when={feed().length > 0}>
+                  <p class="together-soon">
+                    <strong>Our little almanac</strong> opens once you have both sent hearts, on seven different days.
+                  </p>
+                </Show>
+              }
+            >
               <Together feed={feed()} userId={props.userId} partnerName={partnerName()} />
             </Show>
             <HeartsFeed

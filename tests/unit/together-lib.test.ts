@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { Point } from "~/lib/data/types";
 import {
+  almanacUnlocked,
   dayLevel,
+  garlandUnlocked,
   hourCounts,
+  jarUnlocked,
   lastDays,
   peakHour,
   reachedMilestone,
@@ -60,5 +63,31 @@ describe("together lib", () => {
     expect(weekWarmth([], "2026-10-02")).toBe(0);
     expect(weekWarmth([p("2026-09-20", 5)], "2026-10-02")).toBe(0);
     expect(weekWarmth([p("2026-10-01", 5), p("2026-10-02", 5)], "2026-10-02")).toBe(2);
+  });
+});
+
+describe("history unlocks", () => {
+  const pt = (giver: string, day: number, comment: string | null = null) =>
+    ({ giver_id: giver, event_date: `2026-11-${String(day).padStart(2, "0")}`, comment }) as unknown as Point & {
+      comment: string | null;
+    };
+
+  it("garland needs hearts on 3 different days", () => {
+    expect(garlandUnlocked([pt("a", 1), pt("a", 1), pt("b", 2)])).toBe(false);
+    expect(garlandUnlocked([pt("a", 1), pt("b", 2), pt("a", 3)])).toBe(true);
+  });
+
+  it("almanac needs both partners and 7 different days", () => {
+    const solo = [1, 2, 3, 4, 5, 6, 7].map((d) => pt("a", d));
+    expect(almanacUnlocked(solo)).toBe(false);
+    expect(almanacUnlocked([...solo.slice(0, 6), pt("b", 6)])).toBe(false);
+    expect(almanacUnlocked([...solo, pt("b", 7)])).toBe(true);
+  });
+
+  it("jar needs 5 readable notes from the partner", () => {
+    const mine = [1, 2, 3, 4, 5].map((d) => pt("me", d, "x"));
+    const theirs = [1, 2, 3, 4].map((d) => pt("p", d, "y"));
+    expect(jarUnlocked([...mine, ...theirs, pt("p", 5, null)], "me")).toBe(false);
+    expect(jarUnlocked([...theirs, pt("p", 5, "z")], "me")).toBe(true);
   });
 });

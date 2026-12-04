@@ -101,6 +101,12 @@ page shell where pairs give hearts, wish and claim.
   device from the decrypted feed; never split per partner (words show
   only my own notes and hide in private mode); day peeks honour private
   mode.
+- History visuals are earned, never shown empty: garland after hearts
+  on 3 different days, note jar after 5 readable partner notes, almanac
+  once both gave on 7 different days (a quiet teaser before; never a
+  progress count). Thresholds live in one place in the together lib.
+- Readability floor: no text under 14px (tiny badges aside), tap
+  targets 44px; selects draw their own chevron, keep the native picker.
 - In-app confirm sheets only, never native dialogs.
 - Layering: section heads < site header < tab bar < app bar/popovers <
   sheets < paired moment. Hints/coachmarks sit in the page flow and

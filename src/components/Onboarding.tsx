@@ -96,7 +96,7 @@ export default function Onboarding() {
         fallback={
           <>
             <h2 class="onboarding-title">
-              Notice the small things. <em>Say them.</em>
+              Notice the small things. <em>Tell them.</em>
             </h2>
             <p class="onboarding-lede">Hearts and short notes for your person.</p>
           </>

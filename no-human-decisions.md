@@ -409,3 +409,12 @@ editorial paper + ink.
   Terms: beta, free during the beta, be kind. No contact address yet.
 - **Why:** the pages were bare placeholders; real legal text and the
   controller contact are owner work (§11d, §12d).
+
+### D-BR.10 Earned history, readability floor
+- **Decision:** garland after 3 heart days, jar after 5 partner notes,
+  almanac after both gave on 7 different days (owner picked the
+  thresholds); the almanac teaser shows no count. Smallest text token
+  raised to 14px, so the two smallest sizes are now equal on purpose;
+  app-bar buttons 44px.
+- **Why:** owner: show history once there is a story to be proud of.
+  An automated audit found 12-13px text and 40px targets on main screens.

@@ -17,6 +17,8 @@
   --color-fg: #2a1014;
   --color-muted-bg: #f7e8eb;
   --color-muted-fg: #73505a;
+  /* Select chevron, drawn in --color-fg. */
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232a1014' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --color-border: #ecd6db;
   /* One primary per screen: garnet pill on neutral screens. */
   --color-accent: #2a1014;
@@ -67,7 +69,8 @@
   --stretch-display: 115%;
   --stretch-heading: 105%;
 
-  --text-xs: 0.8125rem;
+  /* Smallest text size: 14px floor for readability. */
+  --text-xs: 0.875rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
@@ -97,6 +100,7 @@
   --color-fg: #fff1ee;
   --color-muted-bg: #3a1a22;
   --color-muted-fg: #d4aeb4;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fff1ee' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --color-border: #4d2631;
   --color-accent: #fff1ee;
   --color-accent-fg: #2a1014;
