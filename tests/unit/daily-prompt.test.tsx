@@ -14,22 +14,20 @@ describe("promptOfDay", () => {
 });
 
 describe("DailyPrompt", () => {
-  it("turns over on tap, offers one reroll, hands the prompt on", () => {
+  it("turns over on tap, hands the prompt on, offers one reroll", () => {
     const onUse = vi.fn();
     render(() => (
-      <DailyPrompt relationshipId="rel-1" date="2026-12-05" partnerName="Bo" onUse={onUse} />
+      <DailyPrompt relationshipId="rel-1" date="2026-12-05" onUse={onUse} />
     ));
     const back = screen.getByRole("button", { name: /Today's prompt/ });
     expect(back.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(back);
     flush();
     expect(back.getAttribute("aria-expanded")).toBe("true");
-    const first = promptOfDay("rel-1", "2026-12-05", "couple");
+    expect(onUse).toHaveBeenLastCalledWith(promptOfDay("rel-1", "2026-12-05", "couple"));
     fireEvent.click(screen.getByRole("button", { name: "Another one" }));
     flush();
     expect(screen.queryByRole("button", { name: "Another one" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Write to Bo" }));
-    expect(onUse).toHaveBeenCalledWith(promptOfDay("rel-1", "2026-12-05", "couple", 1));
-    expect(onUse).not.toHaveBeenCalledWith(first);
+    expect(onUse).toHaveBeenLastCalledWith(promptOfDay("rel-1", "2026-12-05", "couple", 1));
   });
 });

@@ -449,3 +449,8 @@ Align the code.
   the front (`give-prompt`). 0 errors, 0 contrast/target issues.
 - Manual look: the flip on a phone (motion feel), and with reduced
   motion on.
+- Critic 74/100. Fixed: closed card is a slim strip (front no longer
+  sets its height); turning it over fills the note placeholder (no
+  extra "Write to" button); friends look recolours links and focus
+  rings teal; starter step 3 caption "waiting". Kept: Send looks
+  disabled until an amount is picked (it is disabled).

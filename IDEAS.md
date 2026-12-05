@@ -150,6 +150,8 @@ Thinking so far, to pick up when Phase 6 resumes:
 Each idea: a short line, then options. Nothing here is decided.
 
 **Daily habit (noticing)**
+- Wish card actions (Edit / Delete / Mark private) behind one menu and
+  no per-card "Waiting for X" chip when the section says it (critic).
 - "Noticed" quick chips under the composer (made food, listened, fixed
   something) that pre-fill a sentence. Options: per kind sets; hide
   after first week.

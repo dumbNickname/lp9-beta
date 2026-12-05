@@ -133,6 +133,8 @@
 /* Friends look (DESIGN §6c): stars on a teal lean. Give and For partner
    swap colours so the three worlds stay distinct. */
 [data-look="friends"] {
+  --color-link: #0e6b59;
+  --color-focus: #0e6b59;
   --color-heart: #0e6b59;
   --color-heart-soft: #d2f1e8;
   --world-give: #0e6b59;
@@ -144,6 +146,8 @@
 }
 
 [data-theme="dark"][data-look="friends"] {
+  --color-link: #5fd6bc;
+  --color-focus: #5fd6bc;
   --color-heart: #5fd6bc;
   --color-heart-soft: #103a32;
   --world-give: #5fd6bc;

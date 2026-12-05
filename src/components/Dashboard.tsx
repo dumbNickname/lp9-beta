@@ -262,11 +262,7 @@ export default function Dashboard(props: Props) {
             <DailyPrompt
               relationshipId={props.relationship.id}
               date={localDateString()}
-              partnerName={partnerName()}
-              onUse={(p) => {
-                setCue(p);
-                document.getElementById("composer-note")?.focus();
-              }}
+              onUse={setCue}
             />
             <HeartComposer
               cue={cue()}

@@ -60,7 +60,7 @@ export default function StarterPath(props: Props) {
                   <span class="starter-label" aria-hidden="true">
                     {s.label}
                     <Show when={waiting(s.key)}>
-                      <span class="starter-wait">when {props.partnerName} adds one</span>
+                      <span class="starter-wait">waiting</span>
                     </Show>
                   </span>
                 </button>

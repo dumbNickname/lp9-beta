@@ -5,11 +5,11 @@ import { promptOfDay } from "~/lib/prompts";
 interface Props {
   relationshipId: string;
   date: string;
-  partnerName: string;
   onUse: (prompt: string) => void;
 }
 
-// A face-down card; one tap turns it over to today's prompt. "Another"
+// A face-down card; one tap turns it over to today's prompt and puts
+// it in the note placeholder. "Another"
 // is allowed once a day. Motion is a flip; reduced motion just swaps.
 export default function DailyPrompt(props: Props) {
   const [open, setOpen] = createSignal(false);
@@ -27,7 +27,10 @@ export default function DailyPrompt(props: Props) {
           class="daily-face daily-back"
           aria-expanded={open() ? "true" : "false"}
           aria-controls="daily-front"
-          onClick={() => setOpen(true)}
+          onClick={() => {
+            setOpen(true);
+            props.onUse(text());
+          }}
           inert={open() || undefined}
         >
           <span class="daily-pattern" aria-hidden="true" />
@@ -40,11 +43,12 @@ export default function DailyPrompt(props: Props) {
             {text()}
           </p>
           <div class="daily-actions">
-            <button type="button" class="small" onClick={() => props.onUse(text())}>
-              Write to {props.partnerName}
-            </button>
             <Show when={skip() === 0}>
-              <button type="button" class="link-button" onClick={() => setSkip(1)}>
+              <button type="button" class="link-button" onClick={() => {
+                  setSkip(1);
+                  // Signals commit on flush; read the new prompt directly.
+                  props.onUse(promptOfDay(props.relationshipId, props.date, look(), 1));
+                }}>
                 Another one
               </button>
             </Show>

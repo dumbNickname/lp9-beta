@@ -4567,6 +4567,7 @@ button.kind-option[aria-pressed="true"] {
 }
 
 .daily-card {
+  position: relative;
   display: grid;
   transform-style: preserve-3d;
 }
@@ -4575,19 +4576,26 @@ button.kind-option[aria-pressed="true"] {
   grid-area: 1 / 1;
   backface-visibility: hidden;
   border-radius: var(--radius-lg);
-  min-block-size: 6rem;
+  min-block-size: 4.5rem;
+}
+
+/* Closed: the hidden front must not set the card height. */
+.daily-card:not(.is-open) .daily-front {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
 .daily-back {
   position: relative;
   overflow: hidden;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
   inline-size: 100%;
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   text-align: start;
   color: var(--color-bg);
   background-color: var(--world-give);
@@ -4610,7 +4618,7 @@ button.kind-option[aria-pressed="true"] {
   font-family: var(--font-display);
   font-stretch: var(--stretch-heading);
   font-weight: 700;
-  font-size: var(--text-xl);
+  font-size: var(--text-lg);
 }
 
 .daily-back-hint {

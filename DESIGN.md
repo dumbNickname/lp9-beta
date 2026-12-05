@@ -201,8 +201,8 @@ the partner missed it (because they didn't have their phone, etc.).
 - 2026-12-05 prompt of the day: a face-down card on Give turns over
   (3D flip; reduced motion swaps) to one prompt, the same for both
   partners that day (pair id + local date), worded by look (couple or
-  friends). One "Another one" a day. "Write to X" puts the prompt in
-  the note placeholder and focuses it; nothing is saved or tracked.
+  friends). One "Another one" a day. Turning it over puts the prompt
+  in the note placeholder; nothing is saved or tracked.
 
 #### 6d. Coupon fields
 - `id`
