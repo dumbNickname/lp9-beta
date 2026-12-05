@@ -457,3 +457,11 @@ editorial paper + ink.
   mix gets a Hearts/Stars switch. Landing and onboarding keep hearts.
 - **Why:** owner: the first choice guides colours, the exchanged symbol
   and wish ideas; a later change of status adapts the UI.
+
+### D-BR.15 Prompt of the day
+- **Decision:** client-side list per look (14 couple, 12 friends), hash
+  of pair id + date so both partners see the same one; face-down card
+  above the composer, flip on tap, one reroll (not remembered across
+  reloads). No server table yet (`IDEAS.md` keeps it as an option).
+- **Why:** owner asked for flipping cards as motion; zero schema cost;
+  a shared prompt gives the pair something in common.

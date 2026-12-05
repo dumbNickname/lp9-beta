@@ -3,6 +3,8 @@ import AppBar from "~/components/AppBar";
 import ForPartner from "~/components/ForPartner";
 import HeartComposer from "~/components/HeartComposer";
 import HeartsFeed from "~/components/HeartsFeed";
+import DailyPrompt from "~/components/DailyPrompt";
+import { localDateString } from "~/lib/format/date";
 import MyWishes from "~/components/MyWishes";
 import Garland from "~/components/Garland";
 import NoteJar from "~/components/NoteJar";
@@ -128,6 +130,7 @@ export default function Dashboard(props: Props) {
   const starter = createMemo(() => starterState(feed(), coupons(), props.userId));
   // Re-read on pair switch; the tick re-reads after a hide on this pair.
   const [hideTick, setHideTick] = createSignal(0);
+  const [cue, setCue] = createSignal<string>();
   const starterOff = () => (hideTick(), starterHidden(relId()));
   const goStarter = (step: "give" | "mine" | "theirs") => {
     if (step !== "give") return selectTab(step);
@@ -256,7 +259,17 @@ export default function Dashboard(props: Props) {
                 }}
               />
             </Show>
+            <DailyPrompt
+              relationshipId={props.relationship.id}
+              date={localDateString()}
+              partnerName={partnerName()}
+              onUse={(p) => {
+                setCue(p);
+                document.getElementById("composer-note")?.focus();
+              }}
+            />
             <HeartComposer
+              cue={cue()}
               relationshipId={props.relationship.id}
               userId={props.userId}
               partnerName={partnerName()}

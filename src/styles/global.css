@@ -4558,3 +4558,112 @@ button.kind-option[aria-pressed="true"] {
     background-color: Highlight;
   }
 }
+
+/* Prompt of the day: a face-down card that turns over once. Both faces
+   share one grid cell so the card keeps the taller face's height. */
+.daily {
+  margin-block: var(--space-3);
+  perspective: 900px;
+}
+
+.daily-card {
+  display: grid;
+  transform-style: preserve-3d;
+}
+
+.daily-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  min-block-size: 6rem;
+}
+
+.daily-back {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--space-1);
+  inline-size: 100%;
+  padding: var(--space-4);
+  text-align: start;
+  color: var(--color-bg);
+  background-color: var(--world-give);
+  border: 0;
+  box-shadow: var(--shadow-soft);
+}
+
+.daily-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--color-bg) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, var(--color-bg) 0 2px, transparent 3px);
+  background-size: 28px 28px, 36px 36px;
+}
+
+.daily-back-label {
+  position: relative;
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-heading);
+  font-weight: 700;
+  font-size: var(--text-xl);
+}
+
+.daily-back-hint {
+  position: relative;
+  font-size: var(--text-sm);
+}
+
+.daily-front {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-soft);
+  rotate: y 180deg;
+}
+
+.daily-card.is-open .daily-back {
+  rotate: y -180deg;
+}
+
+.daily-card.is-open .daily-front {
+  rotate: y 0deg;
+}
+
+.daily-eyebrow {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--world-give);
+}
+
+.daily-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-heading);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-start: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .daily-face {
+    transition: rotate 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+}

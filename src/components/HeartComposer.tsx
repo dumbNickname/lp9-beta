@@ -23,6 +23,8 @@ interface Props {
   partnerName: string;
   hasKey: boolean;
   onRestoreKey: () => void;
+  /** Today's prompt, when the daily card was turned over. */
+  cue?: string;
 }
 
 export default function HeartComposer(props: Props) {
@@ -107,7 +109,8 @@ export default function HeartComposer(props: Props) {
           <textarea
             rows={3}
             maxlength={COMMENT_MAX}
-            placeholder={prompt}
+            id="composer-note"
+            placeholder={props.cue ?? prompt}
             value={text()}
             onInput={(e) => {
               setText(e.currentTarget.value);

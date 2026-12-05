@@ -150,9 +150,6 @@ Thinking so far, to pick up when Phase 6 resumes:
 Each idea: a short line, then options. Nothing here is decided.
 
 **Daily habit (noticing)**
-- Prompt of the day as flip cards: one card a day ("Something they did
-  that made today easier"); tap flips to a blank note. Options: one
-  shared prompt per pair, or one each; tone by kind; reroll once.
 - "Noticed" quick chips under the composer (made food, listened, fixed
   something) that pre-fill a sentence. Options: per kind sets; hide
   after first week.

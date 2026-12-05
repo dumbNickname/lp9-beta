@@ -197,7 +197,12 @@ the partner missed it (because they didn't have their phone, etc.).
   teal lean (Give and For partner swap colours). A couple + friends mix
   shows a "Give each other: Hearts / Stars" switch that reorders the
   kinds. Changing kinds later adapts the app at once; history is not
-  rewritten. Note-prompt tone by kind comes with the daily prompt.
+  rewritten.
+- 2026-12-05 prompt of the day: a face-down card on Give turns over
+  (3D flip; reduced motion swaps) to one prompt, the same for both
+  partners that day (pair id + local date), worded by look (couple or
+  friends). One "Another one" a day. "Write to X" puts the prompt in
+  the note placeholder and focuses it; nothing is saved or tracked.
 
 #### 6d. Coupon fields
 - `id`

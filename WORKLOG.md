@@ -442,3 +442,10 @@ Align the code.
   (first pick). Regression test added. Partner notes and claims lost
   their left bars (tint / dashed border instead).
 - Manual look: a friends pair on a phone (balance, composer, tabs).
+
+## Session: prompt of the day (4c)
+
+- Flip card on Give (D-BR.15); tone by look; E2E opens it and shoots
+  the front (`give-prompt`). 0 errors, 0 contrast/target issues.
+- Manual look: the flip on a phone (motion feel), and with reduced
+  motion on.

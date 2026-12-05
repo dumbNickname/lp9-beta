@@ -84,6 +84,8 @@ page shell where pairs give hearts, wish and claim.
   look module: copy says `unit()`/`units()`, never a literal "hearts",
   and the heart icon draws a star in the friends look.
   Data calls fall back to the pre-0018 schema.
+- Prompt of the day lives in one prompts module (lists per look, picked
+  by pair id + date); the Give card only flips and hands it on.
 
 **Shell stability**
 - Loading gates apply to the first load only; later refreshes update
