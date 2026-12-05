@@ -69,6 +69,7 @@ export default function ForPartner(props: Props) {
           </Section>
         </Show>
 
+        <Show when={list().length > 0 || needsYes().length === 0}>
         <Section
           id="sec-theirlist"
           title={`${props.partnerName}'s wishes`}
@@ -94,6 +95,7 @@ export default function ForPartner(props: Props) {
             </ul>
           </Show>
         </Section>
+        </Show>
 
         <div class="coupons-more">
           <Show when={past().length > 0}>

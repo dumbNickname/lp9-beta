@@ -11,6 +11,7 @@ export default tseslint.config(
       "cloudflare/**",
       ".git/**",
       ".opencode/**",
+      "e2e-local/**",
     ],
   },
   js.configs.recommended,

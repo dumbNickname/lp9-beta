@@ -405,3 +405,22 @@ Align the code.
 - 4b: day-1 starter path on Give (D-BR.11). Stores now expose a
   first-load flag so first-run UI does not flash for existing pairs.
 - Manual look: the path on a real phone on day 1; the breathing ring.
+
+## Session: mobile walkthrough, space, relationship kinds
+
+- Brief: two phones (390px), one invites the other, whole flow (hearts,
+  ideas, custom wish, yes, claim, plan, done, settings); fix what looks
+  off; let pairs pick a mix of relationship kinds.
+- Found: the landing stylesheet's `.world` rule padded and tinted the
+  app's wish worlds, so cards were three gutters deep and titles got
+  121px; ticket stub looked broken; section heads squeezed by the
+  button; an empty calendar took half a screen; For partner said "no
+  wishes yet" next to drafts; many 22px text buttons; 10-11px badges.
+- Fixed all of the above (D-BR.13); titles now 200px wide.
+- Kinds (D-BR.12, DESIGN §6c amendment): migration 0018 adds a kinds
+  list to pairs and invites, an RPC to change them, and a two-argument
+  invite RPC; picker on the invite screen and in Settings.
+- E2E helpers now live in the gitignored `e2e-local/` (walk, audit,
+  probe, build/check scripts).
+- Manual look: invite screen picker and Settings > Pairs on a phone;
+  the wish lists on a narrow phone.

@@ -2,6 +2,7 @@ import DeviceSettings from "~/components/DeviceSettings";
 import InstallApp from "~/components/InstallApp";
 import NotificationsCard from "~/components/NotificationsCard";
 import PairBadge from "~/components/PairBadge";
+import PairKinds from "~/components/PairKinds";
 import PrivacyToggle from "~/components/PrivacyToggle";
 import ThemeToggle from "~/components/ThemeToggle";
 
@@ -53,6 +54,7 @@ export default function SettingsPage(props: Props) {
 
       <section class="card settings-panel" aria-labelledby="pairs-title">
         <h2 id="pairs-title" class="templates-title">Pairs</h2>
+        <PairKinds />
         <div class="settings-row">
           <div>
             <p class="settings-label">New pair</p>

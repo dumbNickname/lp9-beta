@@ -27,6 +27,8 @@ export interface Relationship {
   member_a: string;
   member_b: string;
   archetype: Archetype;
+  // All kinds the pair picked (migration 0018); may be missing or empty.
+  kinds?: Archetype[];
   status: RelationshipStatus;
   created_at: string;
   paired_at: string | null;

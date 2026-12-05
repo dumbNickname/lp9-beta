@@ -1,3 +1,4 @@
+import { pairKinds } from "~/lib/kinds";
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { ClaimList } from "~/components/ClaimRow";
 import ComingUp from "~/components/ComingUp";
@@ -131,7 +132,8 @@ export default function MyWishes(props: Props) {
 
         <Show when={active().length === 0 || showIdeas()}>
           <TemplatePicker
-            archetype={props.relationship.archetype}
+            archetype={pairKinds(props.relationship)[0]!}
+            kinds={pairKinds(props.relationship)}
             existingKeys={myKeys()}
             onAdd={addTemplates}
             onClose={active().length > 0 ? () => setShowIdeas(false) : undefined}

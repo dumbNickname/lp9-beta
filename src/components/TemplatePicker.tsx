@@ -7,6 +7,8 @@ const ARCHETYPES = Object.keys(TEMPLATES) as Archetype[];
 
 interface Props {
   archetype: Archetype;
+  // The pair's kinds: their idea sets come first.
+  kinds?: Archetype[];
   existingKeys: Set<string>;
   onAdd: (templates: CouponTemplate[]) => Promise<void>;
   onClose?: () => void;
@@ -21,6 +23,10 @@ export default function TemplatePicker(props: Props) {
 
   const visible = () => TEMPLATES[tab()].filter((t) => !props.existingKeys.has(t.key));
   const all = () => ARCHETYPES.flatMap((a) => TEMPLATES[a]);
+  const order = () => {
+    const first = (props.kinds ?? [props.archetype]).filter((k) => ARCHETYPES.includes(k));
+    return [...new Set([...first, ...ARCHETYPES])];
+  };
 
   const toggle = (key: string) => {
     const next = new Set(picked());
@@ -52,7 +58,7 @@ export default function TemplatePicker(props: Props) {
         and you can edit them first.
       </p>
       <div class="segmented" role="tablist" aria-label="Idea sets">
-        <For each={ARCHETYPES}>
+        <For each={order()}>
           {(a) => (
             <button
               type="button"

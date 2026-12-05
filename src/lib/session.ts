@@ -2,7 +2,7 @@ import { createSignal, onCleanup } from "solid-js";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "~/lib/supabase";
 import { clearKeys } from "~/lib/crypto/keystore";
-import { ARCHETYPE_HINT_KEY } from "~/lib/archetypeHint";
+import { KINDS_HINT_KEY } from "~/lib/kinds";
 import { LAST_SEEN_PREFIX } from "~/lib/lastSeen";
 import { PENDING_INVITE_KEY } from "~/lib/pairing/pendingInvite";
 import { PRIVACY_KEY } from "~/lib/privacy";
@@ -58,7 +58,7 @@ export function resetStorageKeys(): { keys: string[]; prefixes: string[] } {
   return {
     keys: [
       PENDING_INVITE_KEY,
-      ARCHETYPE_HINT_KEY,
+      KINDS_HINT_KEY,
       PRIVATE_COUPONS_KEY,
       ACTIVE_REL_KEY,
       PRIVACY_KEY,

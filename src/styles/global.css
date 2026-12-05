@@ -272,6 +272,13 @@ button.small {
   opacity: 0.8;
 }
 
+/* Stand-alone text buttons (not inside a sentence): 44px tap height. */
+button.link-button:not(p *) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
 /* --- Surfaces ---------------------------------------------------------- */
 
 .card {
@@ -375,6 +382,22 @@ button.small {
 
 .app-main {
   padding-block-start: var(--space-4);
+}
+
+/* Phones: one gutter, not stacked ones, so wish titles get the width. */
+@media (max-width: 30rem) {
+  main.app-main {
+    padding-inline: var(--space-3);
+  }
+
+  .app-main .appbar {
+    margin-inline: calc(var(--space-3) * -1);
+    padding-inline: var(--space-3);
+  }
+
+  .app-main .card {
+    padding: var(--space-3);
+  }
 }
 
 .dashboard-head {
@@ -1399,6 +1422,11 @@ button.is-danger {
   border-block-start: var(--border-thin);
 }
 
+.settings-row > button {
+  flex: none;
+  white-space: nowrap;
+}
+
 .settings-label {
   margin: 0;
   font-weight: 600;
@@ -1441,7 +1469,7 @@ button.is-danger {
   border-radius: 999px;
   background-color: var(--color-heart);
   color: var(--color-accent-fg);
-  font-size: 0.65rem;
+  font-size: var(--text-sm);
 }
 
 .note--new {
@@ -1453,13 +1481,14 @@ button.is-danger {
 .tab-badge {
   display: inline-grid;
   place-items: center;
-  min-inline-size: 1.25rem;
-  block-size: 1.25rem;
-  padding-inline: 0.3rem;
+  min-inline-size: 1.4rem;
+  block-size: 1.4rem;
+  padding-inline: 0.35rem;
   border-radius: 999px;
   background-color: var(--color-heart);
   color: var(--color-accent-fg);
-  font-size: 0.7rem;
+  font-size: var(--text-sm);
+  line-height: 1;
   font-weight: 700;
 }
 
@@ -1867,7 +1896,6 @@ a.pair-menu-item {
   margin-block-end: var(--space-3);
   padding: var(--space-2) var(--space-3);
   background-color: color-mix(in srgb, var(--w-soft) 92%, var(--color-bg));
-  border-inline-start: 4px solid var(--w);
   border-radius: var(--radius);
 }
 
@@ -1885,6 +1913,7 @@ a.pair-menu-item {
 
 .wsection-title {
   flex: 1;
+  min-inline-size: 0;
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -1958,11 +1987,10 @@ a.pair-menu-item {
   position: relative;
   padding: 0;
   overflow: hidden;
-  border-inline-start: 4px solid var(--w, var(--color-link));
 }
 
 .ticket .coupon-main {
-  grid-template-columns: auto minmax(0, 1fr) 5rem;
+  grid-template-columns: auto minmax(0, 1fr) 4.25rem;
   gap: 0;
   align-items: stretch;
 }
@@ -2044,8 +2072,11 @@ a.pair-menu-item {
   }
 }
 
-.ticket.coupon--draft {
-  border-inline-start-style: dashed;
+.coupon-actions .link-button,
+.claim-actions .link-button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
 }
 
 /* Mobile: claims in progress + Coming up first on the wish worlds. */
@@ -2284,6 +2315,17 @@ a.pair-menu-item {
   display: flex;
   gap: var(--space-4);
   font-size: var(--text-sm);
+}
+
+.settings-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+
+.price-stepper button {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
 }
 
 .app-reset-details summary {
@@ -4381,5 +4423,95 @@ button.starter-go {
   100% {
     opacity: 0;
     scale: 1.45;
+  }
+}
+
+/* --- Relationship kinds picker ---------------------------------------- */
+
+.kind-picker {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.kind-legend {
+  margin-block-end: var(--space-2);
+  font-weight: 700;
+}
+
+.kind-options {
+  display: grid;
+  gap: var(--space-2);
+}
+
+button.kind-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: var(--space-2) var(--space-3);
+  text-align: start;
+  color: var(--color-fg);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-weight: 400;
+}
+
+button.kind-option[aria-pressed="true"] {
+  border-color: var(--color-link);
+  background-color: color-mix(in srgb, var(--color-link) 8%, var(--color-surface));
+}
+
+.kind-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 2px solid var(--color-muted-fg);
+  border-radius: 0.5rem;
+}
+
+[aria-pressed="true"] > .kind-check {
+  border-color: var(--color-link);
+  background-color: var(--color-link);
+}
+
+[aria-pressed="true"] > .kind-check::after {
+  content: "";
+  inline-size: 0.45rem;
+  block-size: 0.8rem;
+  margin-block-start: -0.15rem;
+  border: solid var(--color-surface);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.kind-text {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.kind-label {
+  font-weight: 700;
+}
+
+.kind-hint,
+.kind-note {
+  font-size: var(--text-sm);
+  color: var(--color-muted-fg);
+}
+
+.kind-note {
+  margin-block: var(--space-2) 0;
+}
+
+@media (forced-colors: active) {
+  [aria-pressed="true"] > .kind-check {
+    background-color: Highlight;
   }
 }

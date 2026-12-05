@@ -77,13 +77,13 @@ export default function Home() {
 
       <section id="how" class="how" tabindex="-1" aria-labelledby="how-title">
         <h2 id="how-title" class="how-title">How it works</h2>
-        <ol class="worlds">
-          <li class="world world--give">
+        <ol class="lworlds">
+          <li class="lworld lworld--give">
             <div class="world-copy">
               <h3>Notice. Say it.</h3>
               <p>Something small and kind happened. Send one to five hearts and a line about what you loved.</p>
             </div>
-            <div class="world-art" aria-hidden="true">
+            <div class="lworld-art" aria-hidden="true">
               <span class="art-hearts">
                 <HeartIcon filled />
                 <HeartIcon filled />
@@ -94,12 +94,12 @@ export default function Home() {
               </span>
             </div>
           </li>
-          <li class="world world--mine">
+          <li class="lworld lworld--mine">
             <div class="world-copy">
               <h3>Wish out loud.</h3>
               <p>Add treats you would love. Your person says yes or gently passes.</p>
             </div>
-            <div class="world-art" aria-hidden="true">
+            <div class="lworld-art" aria-hidden="true">
               <span class="sticker">
                 <span class="sticker-title">Slow breakfast</span>
                 <span class="sticker-cost">
@@ -114,12 +114,12 @@ export default function Home() {
               </span>
             </div>
           </li>
-          <li class="world world--theirs">
+          <li class="lworld lworld--theirs">
             <div class="world-copy">
               <h3>Make it happen.</h3>
               <p>Spend hearts on one of those wishes. They plan it, you both tick it off.</p>
             </div>
-            <div class="world-art" aria-hidden="true">
+            <div class="lworld-art" aria-hidden="true">
               <span class="sticker sticker--claimed">
                 <span class="sticker-title">Slow breakfast</span>
                 <span class="sticker-cost">

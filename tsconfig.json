@@ -1,5 +1,5 @@
 {
-  "exclude": ["node_modules", "supabase/functions", "cloudflare", "dist"],
+  "exclude": ["node_modules", "supabase/functions", "cloudflare", "dist", "e2e-local"],
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",

@@ -18,24 +18,15 @@ afterEach(() => {
 });
 
 describe("Onboarding selectors", () => {
-  it("renders a language select and archetype radio chips", async () => {
+  it("renders a language select and no kind chips (kinds live on the invite)", async () => {
     const Onboarding = (await import("~/components/Onboarding")).default;
-    const { getByLabelText, getByRole } = render(() => <Onboarding />);
+    const { getByLabelText, queryByRole } = render(() => <Onboarding />);
 
     const locale = getByLabelText(/language/i) as HTMLSelectElement;
     expect(locale.tagName).toBe("SELECT");
     expect([...locale.options].map((o) => o.value)).toEqual(["en", "pl", "de"]);
 
-    const group = getByRole("radiogroup", { name: /describes you best/i });
-    const radios = [...group.querySelectorAll('[role="radio"]')];
-    expect(radios.map((r) => r.textContent)).toEqual([
-      "New together",
-      "Long-term",
-      "Close friends",
-    ]);
-    expect(radios[0]).toHaveAttribute("aria-checked", "true");
-    fireEvent.click(radios[2]!);
-    expect(radios[2]).toHaveAttribute("aria-checked", "true");
+    expect(queryByRole("radiogroup")).toBeNull();
   });
 
   it("submits the selected locale", async () => {

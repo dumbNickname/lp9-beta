@@ -427,3 +427,25 @@ editorial paper + ink.
 - **Why:** teaches where things live on day 1 without a checklist
   feel. Critic 78; must-fixes (dead-end step 3, flash before load)
   applied.
+
+### D-BR.12 Relationship kinds: where and how many
+- **Decision:** kinds are picked on the invite screen (per pair), any
+  mix of the three, at least one; either partner edits them in
+  Settings; onboarding no longer asks. The invite carries the kinds to
+  the pair on redeem. The client falls back to the old schema until
+  the migration is live.
+- **Why:** owner: "I might want a mix, so first choice should not
+  limit choices later". The owner left "where" and "mix" open, so the
+  recommended defaults were used.
+
+### D-BR.13 Mobile space
+- **Decision:** phones get one 16px gutter (page) and 16px card
+  padding; the wish worlds no longer sit in a tinted, padded panel;
+  section heads and claim rows lose the left colour bars; the empty
+  "Coming up" calendar is hidden until something is planned; For
+  partner shows its empty state only when there are no drafts either;
+  stand-alone text buttons, badges and the price stepper meet 44px /
+  14px.
+- **Why:** walkthrough on a 390px phone: wish titles had 121px and
+  wrapped to 4-7 lines. Cause: the landing's `.world` rule leaked into
+  the app (now `lworld*`, guarded by a test). Titles now get 200px.

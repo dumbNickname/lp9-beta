@@ -34,7 +34,7 @@
 - **Redesign in progress** (Cook loop): step 1 Solid 2 migration and
   step 2 brand strategy done (`cook/BRAND.md`, mark in `cook/mark.svg`,
   `DESIGN.md` §14c amendment). Step 3a (tokens, Mona Sans,
-  icons) 3b (landing, site header/footer, `site.css`) and 3c (interim legal pages) done. 4a (earned history, readability) and 4b (starter path) done. Next: 4c prompt of the day, 4d send moment, 4e wish stickers, plus the open 3b shoulds in `cook/ROUNDS.md`; then
+  icons) 3b (landing, site header/footer, `site.css`) and 3c (interim legal pages) done. 4a (earned history, readability) and 4b (starter path) done. Mobile space pass and relationship kinds (mix, picked on the invite, editable in Settings; migration 0018) done. Next: 4c prompt of the day, 4d send moment, 4e wish stickers, plus the open 3b shoulds in `cook/ROUNDS.md`; then
   app screens (step 4, includes the in-card gradients). Mark and palette now owner-approved (simple hug heart, teal
   lens, golden saffron `#F4B000`).
 

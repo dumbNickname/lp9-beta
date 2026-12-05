@@ -191,10 +191,11 @@ describe("PRD-21 QA: inviter pair-detect migration + key never on server", () =>
     fireEvent.click(getByRole("button", { name: "Create invite" }));
     await waitFor(() => expect(mockCreatePairInvite).toHaveBeenCalled());
 
-    // createPairInvite received a single archetype string, no key material.
+    // createPairInvite received only a list of kind strings, no key material.
     for (const call of mockCreatePairInvite.mock.calls) {
       expect(call.length).toBe(1);
-      expect(typeof call[0]).toBe("string");
+      expect(Array.isArray(call[0])).toBe(true);
+      for (const k of call[0] as unknown[]) expect(typeof k).toBe("string");
       expect(JSON.stringify(call)).not.toMatch(/key|AQID|[A-Za-z0-9+/]{20,}/);
     }
   });

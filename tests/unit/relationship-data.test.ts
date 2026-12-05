@@ -76,11 +76,28 @@ describe("data/relationship", () => {
   it("createPairInvite calls the RPC with archetype and returns code", async () => {
     mockRpc.mockResolvedValue({ data: "ABCD1234", error: null });
     const { createPairInvite } = await import("~/lib/data/relationship");
-    const code = await createPairInvite("established_couple");
+    const code = await createPairInvite(["established_couple", "close_friends"]);
     expect(mockRpc).toHaveBeenCalledWith("create_pair_invite", {
       p_archetype: "established_couple",
+      p_kinds: ["established_couple", "close_friends"],
     });
     expect(code).toBe("ABCD1234");
+  });
+
+  it("createPairInvite falls back to the one-argument RPC on an old schema", async () => {
+    mockRpc
+      .mockResolvedValueOnce({ data: null, error: { code: "PGRST202", message: "not found" } })
+      .mockResolvedValueOnce({ data: "OLD12345", error: null });
+    const { createPairInvite } = await import("~/lib/data/relationship");
+    expect(await createPairInvite(["close_friends"])).toBe("OLD12345");
+    expect(mockRpc).toHaveBeenLastCalledWith("create_pair_invite", { p_archetype: "close_friends" });
+  });
+
+  it("setRelationshipKinds calls the RPC", async () => {
+    mockRpc.mockResolvedValue({ data: null, error: null });
+    const { setRelationshipKinds } = await import("~/lib/data/relationship");
+    await setRelationshipKinds("rel-1", ["close_friends"]);
+    expect(mockRpc).toHaveBeenCalledWith("set_relationship_kinds", { p_rel_id: "rel-1", p_kinds: ["close_friends"] });
   });
 
   it("redeemPairCode calls the RPC with code and returns relationship id", async () => {

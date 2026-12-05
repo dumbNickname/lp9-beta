@@ -175,7 +175,7 @@ describe("PairFlow — invite path", () => {
     fireEvent.click(getByRole("button", { name: "Create invite" }));
 
     await findByText(/waiting for your partner/i);
-    expect(mockCreatePairInvite).toHaveBeenCalledWith("getting_to_know");
+    expect(mockCreatePairInvite).toHaveBeenCalledWith(["getting_to_know"]);
     // Temp key stored under invite:<code>.
     await waitFor(() =>
       expect(mockPutKey).toHaveBeenCalledWith("invite:WXYZ7890", "fake-crypto-key"),

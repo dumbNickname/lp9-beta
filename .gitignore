@@ -29,6 +29,8 @@ Thumbs.db
 
 # Project-local agent skills (third-party; reinstall per AGENTS.md)
 .opencode/skills/
+# Local browser E2E helpers (create real anonymous users; see AGENTS.md)
+e2e-local/
 # Cook loop renders (text state in cook/ is committed)
 cook/stills/
 cook/compare/

@@ -51,7 +51,8 @@ page shell where pairs give hearts, wish and claim.
   icon theme toggle) and a site footer; `/app` has its own app bar and
   neither. Phones hide Privacy/Terms in the header (they stay in the
   footer). Public-site styles live in their own stylesheet after the
-  global one. Privacy and terms share one legal layout: interim "In
+  global one, and must not reuse app class names (a test guards it;
+  landing worlds are `lworld*`). Privacy and terms share one legal layout: interim "In
   short" facts that must stay literally true to DESIGN §12, until the
   full texts land.
 - Landing motion is "pass and reflect": hero slips cross once on load;
@@ -76,6 +77,10 @@ page shell where pairs give hearts, wish and claim.
 - Both sides see a full-screen "paired" moment (with a one-tap
   notifications ask that opens the browser prompt), then the optional
   recovery-password prompt. Permission is never requested on load.
+- Relationship kinds (§6c): picked on the invite screen (any mix, at
+  least one, remembered per device for the next invite), edited by
+  either partner in Settings > Pairs; the first pick is the archetype.
+  Data calls fall back to the pre-0018 schema.
 
 **Shell stability**
 - Loading gates apply to the first load only; later refreshes update
@@ -109,8 +114,10 @@ page shell where pairs give hearts, wish and claim.
   (my heart, my wish, a yes to a partner wish) or it is hidden (per
   pair, cleared by reset). Shown only after the first feed and wish
   load, so long-time pairs never see it flash.
-- Readability floor: no text under 14px (tiny badges aside), tap
-  targets 44px; selects draw their own chevron, keep the native picker.
+- Phones: one 16px gutter and 16px card padding; no tinted panels or
+  left colour bars around lists; empty calendars stay hidden.
+- Readability floor: no text under 14px (badges included), tap
+  targets 44px (stand-alone text buttons too); selects draw their own chevron, keep the native picker.
 - In-app confirm sheets only, never native dialogs.
 - Layering: section heads < site header < tab bar < app bar/popovers <
   sheets < paired moment. Hints/coachmarks sit in the page flow and

@@ -200,8 +200,9 @@ Docs describe ideas, contracts and where things live, not code lines.
 - Local E2E: don't use the dev server (it reloads mid-run). Build, run
   the post-build step, serve the output with a simple static server (or
   `wrangler dev` with the beta Worker config), drive two browser contexts with
-  playwright-core and the cached Chromium. Helpers live in a temp dir
-  and vanish on restart; recreate as needed.
+  playwright-core and the cached Chromium. Helpers live in the
+  gitignored `e2e-local/` (two-phone walkthrough, readability audit,
+  DOM probe, build/check/walk scripts); it has its own node_modules.
 - Builds can exceed the tool timeout: clear the output dir first (a
   failed build leaves the old bundle), run detached with a log and an
   exit-code marker, confirm new code is in the bundle.

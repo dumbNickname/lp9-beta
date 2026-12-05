@@ -38,3 +38,9 @@ Exact words. Close an item only when a still or clip proves it.
 - 22:45 Step 3c legal pages: shared layout, world-tinted "In short" slip. Review 80; fixed four over-claims (key copy with recovery, full plaintext scope, session on app open, app data not hosting in Frankfurt). Stills: `stills/step3c/`.
 - Step 4a (unlocks, select, readability): audit script flags text <14px, AA contrast, targets <44px per screen. Before: give 26 small texts, 104 small targets; after: 1 (tiny badge) and only chart dots. Found and fixed: season dots never filled (specificity). Review 84, no musts.
 - Step 4b (starter path): critic 78. Fixed: step 3 waiting line, gate on first load, ring 3 cycles, 'Hide first steps' label, aria-current on the button. Check-on-fill contrast measured 6.3+ light, 8+ dark.
+
+## Walkthrough round (mobile space + kinds)
+
+- Two-phone walk at 390px with `e2e-local/walk.mjs`; stills in
+  `cook/stills/walk1..5`. Wish title width 121px -> 200px; no overflow;
+  remaining audit flags: "Edit my name" inline link, one 18px icon.

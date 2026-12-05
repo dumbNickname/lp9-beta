@@ -10,7 +10,13 @@ import type {
 
 export { friendlyPairError, isUsedInvite } from "./pairErrors";
 
-const COLUMNS = "id, member_a, member_b, archetype, status, created_at, paired_at";
+const BASE_COLUMNS = "id, member_a, member_b, archetype, status, created_at, paired_at";
+const COLUMNS = `${BASE_COLUMNS}, kinds`;
+
+// Schema older than this build (migration not applied yet): retry without.
+// Remembered per page load so an old schema costs one failed request.
+let noKindsColumn = false;
+const isMissing = (e: { code?: string } | null) => e?.code === "42703" || e?.code === "PGRST202" || e?.code === "PGRST204";
 const WRAP_COLUMNS = "wrapped_key_blob, wrap_salt, wrap_iterations, wrap_algo";
 
 // SELECT the caller's relationships. RLS restricts rows to those the
@@ -20,14 +26,20 @@ export async function getMyRelationships(): Promise<Relationship[]> {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const { data, error } = await supabase
-    .from("relationships")
-    .select(COLUMNS)
-    .or(`member_a.eq.${user.id},member_b.eq.${user.id}`)
-    .order("created_at", { ascending: false });
+  const query = (cols: string) =>
+    supabase
+      .from("relationships")
+      .select(cols)
+      .or(`member_a.eq.${user.id},member_b.eq.${user.id}`)
+      .order("created_at", { ascending: false });
+  let { data, error } = await query(noKindsColumn ? BASE_COLUMNS : COLUMNS);
+  if (!noKindsColumn && isMissing(error)) {
+    noKindsColumn = true;
+    ({ data, error } = await query(BASE_COLUMNS));
+  }
 
   if (error) throw error;
-  return (data ?? []) as Relationship[];
+  return (data ?? []) as unknown as Relationship[];
 }
 
 // Newest active relationship, if any (list is ordered created_at desc).
@@ -38,12 +50,26 @@ export async function getMyActiveRelationship(): Promise<Relationship | null> {
 }
 
 // Inviter: create a pairing invite, returns the opaque code.
-export async function createPairInvite(archetype: Archetype): Promise<string> {
-  const { data, error } = await supabase.rpc("create_pair_invite", {
-    p_archetype: archetype,
+// The first kind is the archetype (default idea set).
+export async function createPairInvite(kinds: Archetype[]): Promise<string> {
+  let { data, error } = await supabase.rpc("create_pair_invite", {
+    p_archetype: kinds[0],
+    p_kinds: kinds,
   });
+  if (isMissing(error)) {
+    ({ data, error } = await supabase.rpc("create_pair_invite", { p_archetype: kinds[0] }));
+  }
   if (error) throw error;
   return data as string;
+}
+
+// Either partner changes the pair's kinds; order kept, first = archetype.
+export async function setRelationshipKinds(relId: string, kinds: Archetype[]): Promise<void> {
+  const { error } = await supabase.rpc("set_relationship_kinds", {
+    p_rel_id: relId,
+    p_kinds: kinds,
+  });
+  if (error) throw error;
 }
 
 // Redeemer: consume a code, returns the new relationship id.

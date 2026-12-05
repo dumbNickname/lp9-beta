@@ -33,6 +33,7 @@ const ALLOWED_COLUMNS = new Set([
   "member_a",
   "member_b",
   "archetype",
+  "kinds",
   "status",
   "created_at",
   "paired_at",
@@ -89,16 +90,17 @@ describe("PRD-21 QA: RPC wrapper arg shapes + throw-on-error", () => {
   it("createPairInvite -> rpc('create_pair_invite', { p_archetype }) and returns the code", async () => {
     mockRpc.mockResolvedValue({ data: "CODE-1", error: null });
     const { createPairInvite } = await import("~/lib/data/relationship");
-    const code = await createPairInvite("close_friends");
+    const code = await createPairInvite(["close_friends"]);
 
     expect(mockRpc).toHaveBeenCalledTimes(1);
     expect(mockRpc).toHaveBeenCalledWith("create_pair_invite", {
       p_archetype: "close_friends",
+      p_kinds: ["close_friends"],
     });
     expect(code).toBe("CODE-1");
-    // Arg object must carry archetype ONLY — never a key.
+    // Arg object carries the kinds only — never a key.
     const arg = mockRpc.mock.calls[0]![1] as Record<string, unknown>;
-    expect(Object.keys(arg)).toEqual(["p_archetype"]);
+    expect(Object.keys(arg)).toEqual(["p_archetype", "p_kinds"]);
   });
 
   it("redeemPairCode -> rpc('redeem_pair_code', { p_code }) and returns the relationship id", async () => {
@@ -127,7 +129,7 @@ describe("PRD-21 QA: RPC wrapper arg shapes + throw-on-error", () => {
     const rel = await import("~/lib/data/relationship");
 
     mockRpc.mockResolvedValue({ data: null, error: new Error("invalid code") });
-    await expect(rel.createPairInvite("getting_to_know")).rejects.toThrow(
+    await expect(rel.createPairInvite(["getting_to_know"])).rejects.toThrow(
       "invalid code",
     );
     await expect(rel.redeemPairCode("x")).rejects.toThrow("invalid code");
@@ -137,7 +139,7 @@ describe("PRD-21 QA: RPC wrapper arg shapes + throw-on-error", () => {
   it("never sends an AES key or base64 payload to any RPC arg", async () => {
     mockRpc.mockResolvedValue({ data: "ok", error: null });
     const rel = await import("~/lib/data/relationship");
-    await rel.createPairInvite("getting_to_know");
+    await rel.createPairInvite(["getting_to_know"]);
     await rel.redeemPairCode("CODE-1");
     await rel.revokePairInvite("CODE-1");
 

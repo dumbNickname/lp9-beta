@@ -408,7 +408,7 @@ main.home {
   text-wrap: balance;
 }
 
-.worlds {
+.lworlds {
   display: grid;
   gap: var(--space-4);
   margin: 0;
@@ -416,7 +416,7 @@ main.home {
   list-style: none;
 }
 
-.world {
+.lworld {
   --w: var(--world-give);
   --w-soft: var(--world-give-soft);
   --w-vivid: var(--world-give-vivid);
@@ -427,19 +427,19 @@ main.home {
   background-color: var(--w-soft);
 }
 
-.world--mine {
+.lworld--mine {
   --w: var(--world-mine);
   --w-soft: var(--world-mine-soft);
   --w-vivid: var(--world-mine-vivid);
 }
 
-.world--theirs {
+.lworld--theirs {
   --w: var(--world-theirs);
   --w-soft: var(--world-theirs-soft);
   --w-vivid: var(--world-theirs-vivid);
 }
 
-.world h3 {
+.lworld h3 {
   margin: 0 0 var(--space-2);
   font-size: clamp(1.75rem, 6vw, 3.25rem);
   font-stretch: 112%;
@@ -449,7 +449,7 @@ main.home {
   color: var(--w);
 }
 
-.world p {
+.lworld p {
   max-inline-size: 32ch;
   margin: 0;
   font-size: clamp(1rem, 2vw, 1.125rem);
@@ -457,7 +457,7 @@ main.home {
   color: var(--color-fg);
 }
 
-.world-art {
+.lworld-art {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -563,7 +563,7 @@ main.home {
 }
 
 @media (min-width: 48rem) {
-  .world {
+  .lworld {
     grid-template-columns: 1fr 1fr;
     align-items: center;
     padding: var(--space-6);
@@ -571,20 +571,20 @@ main.home {
   }
 
   /* Mirror: the art swaps sides on the middle world. */
-  .world:nth-child(even) .world-art {
+  .lworld:nth-child(even) .lworld-art {
     order: -1;
   }
 }
 
 @supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
   @media (prefers-reduced-motion: no-preference) {
-    .world {
+    .lworld {
       animation: world-in-start linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
 
-    .world:nth-child(even) {
+    .lworld:nth-child(even) {
       animation-name: world-in-end;
     }
   }

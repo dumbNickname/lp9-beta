@@ -40,7 +40,9 @@ import {
 } from "~/lib/pairing/pendingInvite";
 import { profile } from "~/lib/stores/profile";
 import type { PairInvitePeek } from "~/lib/data/types";
-import { readArchetypeHint } from "~/lib/archetypeHint";
+import KindPicker from "~/components/KindPicker";
+import { readKindsHint, writeKindsHint } from "~/lib/kinds";
+import type { Archetype } from "~/lib/data/types";
 
 const POLL_MS = 3000;
 type View = "landing" | "invite" | "join" | "confirm";
@@ -130,12 +132,14 @@ export default function PairFlow() {
     pollTimer = timer;
   };
 
+  const [kinds, setKinds] = createSignal<Archetype[]>(readKindsHint());
+
   const beginInvite = async () => {
     setInviteError("");
     setInviteBusy(true);
     try {
-      const archetype = readArchetypeHint();
-      const code = await createPairInvite(archetype);
+      writeKindsHint(kinds());
+      const code = await createPairInvite(kinds());
       const key = await generateKey();
       const keyBase64 = bytesToBase64(await exportKeyRaw(key));
       await putKey(tempKeyId(code), key);
@@ -325,6 +329,12 @@ export default function PairFlow() {
                 <p class="pair-flow-lede">
                   You'll get a QR code to show and a link to send.
                 </p>
+                <KindPicker
+                  legend="You two are"
+                  value={kinds()}
+                  onChange={setKinds}
+                  disabled={inviteBusy()}
+                />
                 <Show when={inviteError()}>
                   <p class="error" role="alert">{inviteError()}</p>
                 </Show>

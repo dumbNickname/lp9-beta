@@ -38,7 +38,9 @@ export default function ComingUp(props: Props) {
   const weekday = (d: string) => weekdayFmt.format(parseLocalDate(d));
   const dayNum = (d: string) => Number(d.slice(8));
 
+  // Nothing planned yet: no empty calendar (it ate half a phone screen).
   return (
+    <Show when={accepted().length > 0}>
     <section class="card coming-up" aria-labelledby="coming-title">
       <div class="coming-head">
         <h3 id="coming-title" class="templates-title">Coming up</h3>
@@ -109,5 +111,6 @@ export default function ComingUp(props: Props) {
         </ul>
       </Show>
     </section>
+    </Show>
   );
 }

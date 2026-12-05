@@ -188,6 +188,13 @@ the partner missed it (because they didn't have their phone, etc.).
 - Implementation: hardcoded JSON in the repo (no CMS). Localizable.
 - **No "family" archetype** — out of scope; product is about partners /
   friends shaping a one-to-one relationship.
+- **Amendment 2026-12-05 (kinds are a mix, per pair):** the inviter
+  picks one or more kinds on the invite screen (not at onboarding);
+  either partner changes them in Settings. Stored as a list on the
+  pair; the first pick stays the archetype (default idea set). The
+  idea picker shows the pair's sets first. Later the kinds also steer
+  note-prompt tone, a colour lean and the symbol (heart/star); those
+  need a design pass first (`IDEAS.md`).
 
 #### 6d. Coupon fields
 - `id`

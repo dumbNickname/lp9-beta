@@ -7,13 +7,6 @@ import { pendingJoin, setJoinConfirmed } from "~/lib/pairing/pendingJoin";
 import { saveProfile, refreshProfile } from "~/lib/stores/profile";
 import Callout from "~/components/Callout";
 import { createFetched } from "~/lib/createFetched";
-import { writeArchetypeHint } from "~/lib/archetypeHint";
-
-const ARCHETYPES = [
-  { value: "getting_to_know", label: "New together" },
-  { value: "established_couple", label: "Long-term" },
-  { value: "close_friends", label: "Close friends" },
-] as const;
 
 const LOCALES = [
   { value: "en", label: "English" },
@@ -24,7 +17,6 @@ const LOCALES = [
 export default function Onboarding() {
   const [name, setName] = createSignal("");
   const [locale, setLocale] = createSignal<"en" | "pl" | "de">("en");
-  const [archetype, setArchetype] = createSignal<string>("getting_to_know");
   const [submitting, setSubmitting] = createSignal(false);
   const [error, setError] = createSignal("");
 
@@ -57,7 +49,6 @@ export default function Onboarding() {
     setSubmitting(true);
     try {
       await saveProfile({ display_name: trimmed, locale: locale() });
-      writeArchetypeHint(archetype());
       // The button said "Join <name>", so the confirm step can go ahead.
       if (joining() && inviterName()) setJoinConfirmed(true);
       await refreshProfile();
@@ -123,27 +114,6 @@ export default function Onboarding() {
           aria-label="Display name"
         />
       </label>
-
-      <Show when={!joining()}>
-        <fieldset class="chips-field">
-          <legend>You two are</legend>
-          <div class="chips" role="radiogroup" aria-label="What describes you best?">
-            <For each={ARCHETYPES}>
-              {(a) => (
-                <button
-                  type="button"
-                  role="radio"
-                  class="chip-option"
-                  aria-checked={archetype() === a.value ? "true" : "false"}
-                  onClick={() => setArchetype(a.value)}
-                >
-                  {a.label}
-                </button>
-              )}
-            </For>
-          </div>
-        </fieldset>
-      </Show>
 
       <Show when={error()}>
         <p class="error" role="alert">{error()}</p>
