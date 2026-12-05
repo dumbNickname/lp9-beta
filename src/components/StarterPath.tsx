@@ -17,7 +17,7 @@ export default function StarterPath(props: Props) {
     [
       { key: "give", label: "Send a heart", icon: () => <HeartIcon filled /> },
       { key: "mine", label: "Make a wish", icon: () => <SparkIcon /> },
-      { key: "theirs", label: `Say yes to ${props.partnerName}'s wish`, icon: () => <GiftIcon /> },
+      { key: "theirs", label: "Say yes to a wish", icon: () => <GiftIcon /> },
     ] as const;
   const waiting = (k: StarterStep) => k === "theirs" && !props.state.theirs && !props.state.theirsReady;
   const next = () => steps().find((s) => !props.state[s.key])?.key;
@@ -47,7 +47,7 @@ export default function StarterPath(props: Props) {
                   class="starter-go"
                   onClick={() => props.onGo(s.key)}
                   aria-current={next() === s.key ? "step" : undefined}
-                  aria-label={`${s.label}${done() ? ", done" : waiting(s.key) ? `, once ${props.partnerName} makes one` : ""}`}
+                  aria-label={`${s.label}${done() ? ", done" : waiting(s.key) ? `, when ${props.partnerName} adds one` : ""}`}
                 >
                   <span class="starter-dot" aria-hidden="true">
                     <Show when={done()} fallback={s.icon()}>
@@ -59,7 +59,7 @@ export default function StarterPath(props: Props) {
                   <span class="starter-label" aria-hidden="true">
                     {s.label}
                     <Show when={waiting(s.key)}>
-                      <span class="starter-wait">once {props.partnerName} makes one</span>
+                      <span class="starter-wait">when {props.partnerName} adds one</span>
                     </Show>
                   </span>
                 </button>

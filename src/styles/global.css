@@ -392,6 +392,7 @@ button.link-button:not(p *) {
 
   .app-main .appbar {
     margin-inline: calc(var(--space-3) * -1);
+    margin-block-end: var(--space-3);
     padding-inline: var(--space-3);
   }
 
@@ -1154,11 +1155,19 @@ button.link-button:not(p *) {
   font-size: var(--text-md);
 }
 
+.claim-lead {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-muted-fg);
+}
+
 .claim-title strong {
+  display: block;
   font-family: var(--font-display);
   font-stretch: var(--stretch-heading);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-lg);
+  line-height: 1.2;
 }
 
 .claim-status {
@@ -1247,10 +1256,29 @@ button.link-button:not(p *) {
 
 .plan {
   display: grid;
-  grid-template-columns: 6.5rem auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-2);
+  column-gap: var(--space-2);
   font-size: var(--text-sm);
+}
+
+.plan-date {
+  grid-column: 1 / -1;
+}
+
+.plan-who {
+  grid-column: 2;
+}
+
+@media (min-width: 30rem) {
+  .plan {
+    grid-template-columns: 6.5rem auto minmax(0, 1fr) auto;
+  }
+
+  .plan-date,
+  .plan-who {
+    grid-column: auto;
+  }
 }
 
 .plan-date {
@@ -1798,8 +1826,8 @@ a.pair-menu-item {
 
 .tabbar-tab .tab-badge {
   position: absolute;
-  inset-block-start: 2px;
-  inset-inline-end: calc(50% - 1.6rem);
+  inset-block-start: 0;
+  inset-inline-end: calc(50% - 2.1rem);
 }
 
 .tabbar-tab--give[aria-selected="true"] {
@@ -1893,6 +1921,7 @@ a.pair-menu-item {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  flex-wrap: wrap;
   margin-block-end: var(--space-3);
   padding: var(--space-2) var(--space-3);
   background-color: color-mix(in srgb, var(--w-soft) 92%, var(--color-bg));
@@ -1912,7 +1941,7 @@ a.pair-menu-item {
 }
 
 .wsection-title {
-  flex: 1;
+  flex: 1 1 11rem;
   min-inline-size: 0;
   display: flex;
   align-items: center;
@@ -2243,12 +2272,13 @@ a.pair-menu-item {
 }
 
 .plan {
-  padding-inline-start: var(--space-2);
-  border-inline-start: 3px solid var(--world-theirs);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background-color: color-mix(in srgb, var(--world-theirs-soft) 70%, transparent);
 }
 
 .plan--mine {
-  border-inline-start-color: var(--world-mine);
+  background-color: color-mix(in srgb, var(--world-mine-soft) 70%, transparent);
 }
 
 /* Coupon state chips with a leading glyph so state reads at a glance. */

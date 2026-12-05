@@ -52,7 +52,7 @@ describe("StarterPath", () => {
     expect(wishBtn.getAttribute("aria-current")).toBe("step");
     fireEvent.click(wishBtn);
     expect(onGo).toHaveBeenCalledWith("mine");
-    fireEvent.click(getByRole("button", { name: "Say yes to Bo's wish, once Bo makes one" }));
+    fireEvent.click(getByRole("button", { name: "Say yes to a wish, when Bo adds one" }));
     expect(onGo).toHaveBeenCalledWith("theirs");
     fireEvent.click(getByRole("button", { name: "Hide first steps" }));
     expect(onHide).toHaveBeenCalled();

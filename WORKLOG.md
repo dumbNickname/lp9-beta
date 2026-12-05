@@ -424,3 +424,9 @@ Align the code.
   probe, build/check scripts).
 - Manual look: invite screen picker and Settings > Pairs on a phone;
   the wish lists on a narrow phone.
+- Critic round: 72/100. Fixed: Coming up row (title got 60px, now
+  stacks), claim cards (lead-in as eyebrow, bold title), section heads
+  wrap the button under long titles, starter step copy shorter, tab
+  badge clear of the icon, gap under the app bar; migration 0019 closes
+  a null-archetype hole in the new invite RPC.
+- Live beta: kinds mix reaches the pair (migration applied), 0 errors.

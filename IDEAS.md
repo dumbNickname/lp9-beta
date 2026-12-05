@@ -145,6 +145,89 @@ Thinking so far, to pick up when Phase 6 resumes:
   chips that prefill the comment.
 - **Unpair / archive relationship** server-side (only local reset exists).
 - **Haptics** (`navigator.vibrate(10)`) on heart select, on Android only.
+## Idea pool (owner: "as many as possible"; keep, drop or redesign)
+
+Each idea: a short line, then options. Nothing here is decided.
+
+**Daily habit (noticing)**
+- Prompt of the day as flip cards: one card a day ("Something they did
+  that made today easier"); tap flips to a blank note. Options: one
+  shared prompt per pair, or one each; tone by kind; reroll once.
+- "Noticed" quick chips under the composer (made food, listened, fixed
+  something) that pre-fill a sentence. Options: per kind sets; hide
+  after first week.
+- Evening nudge (push, opt-in): "Anything you noticed today?" at a
+  chosen hour. Options: off by default; skip on days a heart was sent.
+- Weekly look back card on Sunday: three notes from this week, flip to
+  read. Options: only partner notes; only once both gave.
+- Photo hearts: attach one small encrypted photo. Options: size cap;
+  never in push; drop if storage costs bite.
+- Voice note hearts (encrypted, 20 s). Options: later; heavy on storage.
+
+**Wishes (coupons)**
+- Wish stickers: pick a sticker/illustration per wish instead of emoji.
+  Options: 12 drawn stickers; colour from the world.
+- Seasonal idea packs (winter evenings, summer trips). Options: server
+  side list so packs change without a release.
+- "Surprise me" wish: partner picks what it is. Options: price range
+  only; reveal on accept.
+- Wish wishlist from partner ideas: tap "I'd love this" on a partner's
+  idea to ask them to add it for you.
+- Recurring wishes ("a coffee date every month"). Options: re-arm after
+  done; cap per month.
+- Gift a wish without hearts on birthdays (both agree). Options: one
+  per year per occasion.
+- Wish expiry ("before summer ends"). Options: soft label only.
+
+**Moments and motion**
+- Send moment: the heart flies to the partner's avatar, card folds
+  into an envelope. Options: 600 ms, reduced-motion = fade.
+- Unfold animation the first time a note is read.
+- Done moment: "How was it?" card, one tap sends hearts back.
+- Anniversary of pairing: a quiet card with the first note.
+- Paper texture and stamp marks on delivered wishes.
+
+**Relationship kinds (now a mix)**
+- Prompt tone by kind (romantic vs friendly wording).
+- Colour lean by kind (friends lean teal; couples rose/saffron), needs
+  a design pass with the three worlds.
+- Symbol by kind: heart for couples, star for friends. Options: user
+  pick in Settings; balance pill follows.
+- Idea sets per mix: blend sets when several kinds are picked.
+- Show the inviter's kinds on the join screen (peek returns only the
+  archetype today).
+
+**Server-side (Supabase, Edge Functions, cron)**
+- Daily prompt served from a table (owner edits without a release),
+  same prompt for both partners that day.
+- Push digest: one gentle push a day max, content-free.
+- Lazy jobs to cron: auto-refund, reminders, invite cleanup.
+- Encrypted backup export (JSON + key file) and import.
+- Account linking (email / passkey) so anonymous users survive
+  device loss (see "Anonymous users are temporary").
+- Abuse limits per pair (rate limits on invites, hearts per minute).
+- Anonymous usage counters (no content): pairs active per week, to
+  learn what is used. Options: opt-in only; drop if it feels creepy.
+
+**Pairs and people**
+- Long names: initials avatar plus first word in tight spots; full name
+  in headers. Options: optional nickname per pair.
+- Partner nickname set by me, only I see it.
+- Pair photo / colour in the switcher for people with several pairs.
+- "Pause" a pair (travel, break) without archiving.
+
+**Accessibility and reach**
+- Polish and German copy (locale is already stored).
+- Large text mode check (200% zoom) as an E2E pass.
+- Screen reader walkthrough of the whole flow.
+- Offline compose queue: write hearts offline, send when back.
+
+**Drop candidates (worth asking)**
+- Week warmth tint: subtle, maybe nobody notices.
+- Stamp card next to the almanac: two history widgets may be one too
+  many.
+- Coming-up calendar on phones: a simple list may do.
+
 ## Design
 
 - **Colour by relationship kind** (owner, early thought): friendship

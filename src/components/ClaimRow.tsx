@@ -83,9 +83,11 @@ export default function ClaimRow(props: Props) {
         <span class="coupon-emoji" aria-hidden="true">{props.coupon?.emoji || "♡"}</span>
         <div class="claim-body">
           <p class="claim-title">
-            <Show when={!mine()} fallback={<>You claimed </>}>
-              {props.partnerName} would love{" "}
-            </Show>
+            <span class="claim-lead">
+              <Show when={!mine()} fallback={<>You claimed</>}>
+                {props.partnerName} would love
+              </Show>
+            </span>{" "}
             <strong>{props.coupon?.title ?? "a coupon"}</strong>
           </p>
           <p class="claim-status">
