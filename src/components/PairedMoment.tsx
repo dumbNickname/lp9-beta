@@ -8,6 +8,7 @@ import { createFetched } from "~/lib/createFetched";
 import { getDisplayName } from "~/lib/data/profile";
 import type { Relationship } from "~/lib/data/types";
 import { otherMember } from "~/lib/relationship";
+import { units } from "~/lib/look";
 
 interface Props {
   myName: string;
@@ -53,7 +54,7 @@ export default function PairedMoment(props: Props) {
             <span class="paired-step-icon paired-step-icon--give" aria-hidden="true">
               <HeartIcon filled />
             </span>
-            <span>Notice &amp; give hearts</span>
+            <span>Notice &amp; give {units()}</span>
           </li>
           <li>
             <span class="paired-step-icon paired-step-icon--mine" aria-hidden="true">
@@ -65,7 +66,7 @@ export default function PairedMoment(props: Props) {
             <span class="paired-step-icon paired-step-icon--theirs" aria-hidden="true">
               <TicketIcon />
             </span>
-            <span>Spend hearts on them</span>
+            <span>Spend {units()} on them</span>
           </li>
         </ol>
         <PairedPushAsk partnerName={partnerName()} />

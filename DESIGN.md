@@ -192,9 +192,12 @@ the partner missed it (because they didn't have their phone, etc.).
   picks one or more kinds on the invite screen (not at onboarding);
   either partner changes them in Settings. Stored as a list on the
   pair; the first pick stays the archetype (default idea set). The
-  idea picker shows the pair's sets first. Later the kinds also steer
-  note-prompt tone, a colour lean and the symbol (heart/star); those
-  need a design pass first (`IDEAS.md`).
+  idea picker shows the pair's sets first. The first kind sets the
+  look: couples give hearts (rose Give world); friends give stars on a
+  teal lean (Give and For partner swap colours). A couple + friends mix
+  shows a "Give each other: Hearts / Stars" switch that reorders the
+  kinds. Changing kinds later adapts the app at once; history is not
+  rewritten. Note-prompt tone by kind comes with the daily prompt.
 
 #### 6d. Coupon fields
 - `id`

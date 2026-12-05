@@ -1,6 +1,7 @@
 import { createSignal, Show } from "solid-js";
 import { PRICE_MAX, PRICE_MIN, TEXT_MAX, TITLE_MAX, friendlyCouponError } from "~/lib/data/coupons";
 import type { CouponInput } from "~/lib/data/types";
+import { units } from "~/lib/look";
 
 interface Props {
   partnerName: string;
@@ -74,12 +75,12 @@ export default function CouponForm(props: Props) {
         </label>
       </div>
 
-      <div class="price-stepper" role="group" aria-label="Price in hearts">
+      <div class="price-stepper" role="group" aria-label={`Price in ${units()}`}>
         <span class="price-label">Price</span>
         <button
           type="button"
           class="quiet small"
-          aria-label="Fewer hearts"
+          aria-label={`Fewer ${units()}`}
           onClick={() => setPrice((p) => clampPrice(p - 1))}
           disabled={busy() || price() <= PRICE_MIN}
         >
@@ -98,13 +99,13 @@ export default function CouponForm(props: Props) {
         <button
           type="button"
           class="quiet small"
-          aria-label="More hearts"
+          aria-label={`More ${units()}`}
           onClick={() => setPrice((p) => clampPrice(p + 1))}
           disabled={busy() || price() >= PRICE_MAX}
         >
           +
         </button>
-        <span class="price-unit">hearts</span>
+        <span class="price-unit">{units()}</span>
       </div>
 
       <label>

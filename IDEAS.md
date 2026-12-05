@@ -189,10 +189,6 @@ Each idea: a short line, then options. Nothing here is decided.
 
 **Relationship kinds (now a mix)**
 - Prompt tone by kind (romantic vs friendly wording).
-- Colour lean by kind (friends lean teal; couples rose/saffron), needs
-  a design pass with the three worlds.
-- Symbol by kind: heart for couples, star for friends. Options: user
-  pick in Settings; balance pill follows.
 - Idea sets per mix: blend sets when several kinds are picked.
 - Show the inviter's kinds on the join screen (peek returns only the
   archetype today).
@@ -230,11 +226,6 @@ Each idea: a short line, then options. Nothing here is decided.
 
 ## Design
 
-- **Colour by relationship kind** (owner, early thought): friendship
-  pairs lean on the green (teal) family; love / dating / long
-  relationships on rose and saffron mixes, teal only as a stand-out
-  accent (buttons). Today worlds are coloured by role (Give / My wishes
-  / For partner); needs a design pass on how kind and world combine.
 - Subtle paper grain texture on `--color-bg` (SVG noise, very low
   opacity, respects reduced-motion/data-saver).
 - Pairing screens have cards now (PRD-47); still missing an

@@ -79,7 +79,10 @@ page shell where pairs give hearts, wish and claim.
   recovery-password prompt. Permission is never requested on load.
 - Relationship kinds (§6c): picked on the invite screen (any mix, at
   least one, remembered per device for the next invite), edited by
-  either partner in Settings > Pairs; the first pick is the archetype.
+  either partner in Settings > Pairs; the first pick is the archetype
+  and sets the look (hearts, or stars on teal for friends) through one
+  look module: copy says `unit()`/`units()`, never a literal "hearts",
+  and the heart icon draws a star in the friends look.
   Data calls fall back to the pre-0018 schema.
 
 **Shell stability**

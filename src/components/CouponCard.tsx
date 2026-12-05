@@ -7,6 +7,7 @@ import { LockIcon } from "~/components/Icons";
 import { askReveal } from "~/components/PrivacyToggle";
 import { isVeiled } from "~/lib/privacy";
 import { isCouponPrivate, toggleCouponPrivate } from "~/lib/privateCoupons";
+import { unit, units } from "~/lib/look";
 
 export interface CouponActions {
   onEdit?: () => void;
@@ -74,14 +75,14 @@ export default function CouponCard(props: Props) {
     const confirmations = {
       retire: {
         title: "Retire this coupon?",
-        body: "It can't be claimed any more. Any open claim is cancelled and its hearts returned.",
+        body: `It can't be claimed any more. Any open claim is cancelled and its ${units()} returned.`,
         confirmLabel: "Retire",
         tone: "danger" as const,
       },
       delete: { title: "Delete this coupon?", confirmLabel: "Delete", tone: "danger" as const },
       claim: {
         title: `Claim "${props.coupon.title}"?`,
-        body: `${props.coupon.price} hearts are set aside until it happens — and returned if it doesn't happen.`,
+        body: `${props.coupon.price} ${units()} are set aside until it happens — and returned if it doesn't happen.`,
         confirmLabel: `Claim for ${props.coupon.price}`,
       },
     };
@@ -152,7 +153,7 @@ export default function CouponCard(props: Props) {
               <p class="coupon-bounds">"{props.coupon.decline_note}"</p>
             </Show>
           </div>
-          <span class="coupon-price ticket-stub" aria-label={`${props.coupon.price} hearts`}>
+          <span class="coupon-price ticket-stub" aria-label={`${props.coupon.price} ${unit(props.coupon.price)}`}>
             <span class="ticket-stub-num">{props.coupon.price}</span>
             <HeartIcon filled />
           </span>
@@ -174,7 +175,7 @@ export default function CouponCard(props: Props) {
           <Show when={(props.short ?? 0) > 0 && !props.claimed}>
             <StampCard price={props.coupon.price} short={props.short ?? 0} />
             <span class="coupon-short">
-              {props.short} more {props.short === 1 ? "heart" : "hearts"} to go
+              {props.short} more {unit(props.short)} to go
             </span>
           </Show>
           </span>

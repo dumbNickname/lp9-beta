@@ -13,10 +13,11 @@ const VALID = KINDS.map((k) => k.value) as string[];
 
 export const kindLabel = (k: Archetype) => KINDS.find((x) => x.value === k)?.label ?? k;
 
-// Ordered, deduped, valid; the archetype first when nothing else is known.
+// Deduped and valid, archetype (the first pick, which sets the look)
+// first: the server stores the list itself sorted.
 export function pairKinds(rel: Pick<Relationship, "archetype" | "kinds">): Archetype[] {
   const list = (rel.kinds ?? []).filter((k) => VALID.includes(k));
-  return list.length ? [...new Set(list)] : [rel.archetype];
+  return [...new Set([rel.archetype, ...list])];
 }
 
 // Last picks on this device, preselected on the next invite. Stored as a

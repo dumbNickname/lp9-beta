@@ -129,3 +129,27 @@
   --shadow-pop: var(--shadow-soft), 0 20px 40px -20px rgb(0 0 0 / 55%);
   --color-scrim: rgb(8 2 4 / 60%);
 }
+
+/* Friends look (DESIGN §6c): stars on a teal lean. Give and For partner
+   swap colours so the three worlds stay distinct. */
+[data-look="friends"] {
+  --color-heart: #0e6b59;
+  --color-heart-soft: #d2f1e8;
+  --world-give: #0e6b59;
+  --world-give-soft: #d2f1e8;
+  --world-give-vivid: #1e9e86;
+  --world-theirs: #b4244a;
+  --world-theirs-soft: #ffe1e7;
+  --world-theirs-vivid: #e23d5f;
+}
+
+[data-theme="dark"][data-look="friends"] {
+  --color-heart: #5fd6bc;
+  --color-heart-soft: #103a32;
+  --world-give: #5fd6bc;
+  --world-give-soft: #103a32;
+  --world-give-vivid: #5fd6bc;
+  --world-theirs: #ff8fa6;
+  --world-theirs-soft: #4a1a26;
+  --world-theirs-vivid: #ff8fa6;
+}

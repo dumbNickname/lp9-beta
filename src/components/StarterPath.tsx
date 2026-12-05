@@ -2,6 +2,7 @@ import { For, Show } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { GiftIcon, SparkIcon } from "~/components/Icons";
 import type { StarterState, StarterStep } from "~/lib/starterPath";
+import { unit } from "~/lib/look";
 
 interface Props {
   state: StarterState;
@@ -15,7 +16,7 @@ interface Props {
 export default function StarterPath(props: Props) {
   const steps = () =>
     [
-      { key: "give", label: "Send a heart", icon: () => <HeartIcon filled /> },
+      { key: "give", label: `Send a ${unit(1)}`, icon: () => <HeartIcon filled /> },
       { key: "mine", label: "Make a wish", icon: () => <SparkIcon /> },
       { key: "theirs", label: "Say yes to a wish", icon: () => <GiftIcon /> },
     ] as const;

@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, onSettled, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, onCleanup, onSettled, Show } from "solid-js";
 import AppBar from "~/components/AppBar";
 import ForPartner from "~/components/ForPartner";
 import HeartComposer from "~/components/HeartComposer";
@@ -35,6 +35,8 @@ import {
   resetPoints,
   usePointsFocusRefresh,
 } from "~/lib/stores/points";
+import { lookFor, setLook, units } from "~/lib/look";
+import { pairKinds } from "~/lib/kinds";
 
 interface Props {
   relationship: Relationship;
@@ -84,6 +86,12 @@ export default function Dashboard(props: Props) {
 
   // Keyed by id: a refreshed relationship object must not refetch everything.
   const relId = createMemo(() => props.relationship.id);
+  createEffect(
+    () => lookFor(pairKinds(props.relationship)),
+    (next) => setLook(next),
+  );
+  onCleanup(() => setLook("couple"));
+
   createEffect(
     () => [relId(), props.userId] as const,
     ([relId, userId]) => {
@@ -268,7 +276,7 @@ export default function Dashboard(props: Props) {
               fallback={
                 <Show when={feed().length > 0}>
                   <p class="together-soon">
-                    <strong>Our little almanac</strong> opens once you have both sent hearts, on seven different days.
+                    <strong>Our little almanac</strong> opens once you have both sent {units()}, on seven different days.
                   </p>
                 </Show>
               }

@@ -1,4 +1,5 @@
 import type { Claim } from "~/lib/data/types";
+import { units } from "~/lib/look";
 
 const DAY_MS = 86_400_000;
 
@@ -15,13 +16,13 @@ export function claimStatusText(c: Claim, mine: boolean, partner: string): strin
     case "delivered":
       return "Done";
     case "declined":
-      return mine ? `${partner} can't right now — hearts returned` : "You passed — hearts returned";
+      return mine ? `${partner} can't right now — ${units()} returned` : `You passed — ${units()} returned`;
     case "withdrawn":
-      return "Withdrawn — hearts returned";
+      return `Withdrawn — ${units()} returned`;
     case "cancelled":
-      return "Cancelled — hearts returned";
+      return `Cancelled — ${units()} returned`;
     case "auto_refunded":
-      return "No answer in 14 days — hearts returned";
+      return `No answer in 14 days — ${units()} returned`;
   }
 }
 

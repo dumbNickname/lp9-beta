@@ -430,3 +430,15 @@ Align the code.
   badge clear of the icon, gap under the app bar; migration 0019 closes
   a null-archetype hole in the new invite RPC.
 - Live beta: kinds mix reaches the pair (migration applied), 0 errors.
+
+## Session: look by relationship kind
+
+- Owner: the first kind guides colours, the exchanged symbol and wish
+  ideas; changing kinds later adapts the UI. Built (D-BR.14): friends
+  give stars on teal, couples hearts; mix switch; all app copy through
+  one unit helper. E2E runs a friends pair (`KIND=friends`).
+- Found in E2E: the server stores kinds sorted, so a mix with Close
+  friends turned into stars; the client now leads with the archetype
+  (first pick). Regression test added. Partner notes and claims lost
+  their left bars (tint / dashed border instead).
+- Manual look: a friends pair on a phone (balance, composer, tabs).

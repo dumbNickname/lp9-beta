@@ -1,6 +1,7 @@
 import { For } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import type { HeartAmount } from "~/lib/data/types";
+import { unit } from "~/lib/look";
 
 const AMOUNTS: HeartAmount[] = [1, 2, 3, 4, 5];
 
@@ -33,7 +34,7 @@ export default function HeartPicker(props: Props) {
   };
 
   return (
-    <div class="heart-picker" role="radiogroup" aria-label="How many hearts">
+    <div class="heart-picker" role="radiogroup" aria-label={`How many ${unit(2)}`}>
       <For each={AMOUNTS}>
         {(n) => (
           <button
@@ -42,7 +43,7 @@ export default function HeartPicker(props: Props) {
             role="radio"
             class={["heart-picker-option", { "is-on": (props.value ?? 0) >= n }]}
             aria-checked={props.value === n ? "true" : "false"}
-            aria-label={`${n} ${n === 1 ? "heart" : "hearts"}`}
+            aria-label={`${n} ${unit(n)}`}
             tabindex={(props.value ?? 1) === n ? 0 : -1}
             disabled={props.disabled}
             onClick={() => select(n)}

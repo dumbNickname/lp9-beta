@@ -449,3 +449,11 @@ editorial paper + ink.
 - **Why:** walkthrough on a 390px phone: wish titles had 121px and
   wrapped to 4-7 lines. Cause: the landing's `.world` rule leaked into
   the app (now `lworld*`, guarded by a test). Titles now get 200px.
+
+### D-BR.14 Friends look
+- **Decision:** first kind decides; friends: star glyph (same box as the
+  heart), teal heart colour, Give teal and For partner rose (swapped,
+  so worlds stay distinct); My wishes stays saffron. A couple+friends
+  mix gets a Hearts/Stars switch. Landing and onboarding keep hearts.
+- **Why:** owner: the first choice guides colours, the exchanged symbol
+  and wish ideas; a later change of status adapts the UI.

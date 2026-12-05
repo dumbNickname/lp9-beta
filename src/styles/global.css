@@ -543,7 +543,7 @@ button.link-button:not(p *) {
 }
 
 .note--theirs {
-  border-inline-start: 3px solid var(--color-heart);
+  background-color: color-mix(in srgb, var(--color-heart-soft) 45%, var(--color-surface));
   box-shadow: var(--shadow-soft);
 }
 
@@ -1121,7 +1121,6 @@ button.link-button:not(p *) {
 .claim {
   background-color: var(--color-surface);
   border: var(--border-thin);
-  border-inline-start: 3px solid var(--color-link);
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-4);
   box-shadow: var(--shadow-soft);
@@ -1129,7 +1128,8 @@ button.link-button:not(p *) {
 }
 
 .claim--pending {
-  border-inline-start-style: dashed;
+  border-style: dashed;
+  border-color: var(--color-muted-fg);
 }
 
 .claim--delivered,
@@ -4538,6 +4538,19 @@ button.kind-option[aria-pressed="true"] {
 
 .kind-note {
   margin-block: var(--space-2) 0;
+}
+
+.kind-look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.kind-look-label {
+  font-weight: 600;
+  margin-inline-end: var(--space-1);
 }
 
 @media (forced-colors: active) {

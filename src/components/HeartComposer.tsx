@@ -6,6 +6,7 @@ import { friendlyPointsError } from "~/lib/data/points";
 import type { HeartAmount } from "~/lib/data/types";
 import { addDays, localDateString } from "~/lib/format/date";
 import { giveHearts } from "~/lib/stores/points";
+import { unit, units } from "~/lib/look";
 
 const BACKDATE_DAYS = 30;
 
@@ -50,7 +51,7 @@ export default function HeartComposer(props: Props) {
     e.preventDefault();
     const a = amount();
     if (!a) {
-      setError("Choose how many hearts first.");
+      setError(`Choose how many ${units()} first.`);
       return;
     }
     setError("");
@@ -93,7 +94,7 @@ export default function HeartComposer(props: Props) {
         fallback={
           <p class="composer-locked">
             Comments are end-to-end encrypted and this device doesn't have the
-            key yet. You can still send hearts, or{" "}
+            key yet. You can still send {units()}, or{" "}
             <button type="button" class="link-button" onClick={() => props.onRestoreKey()}>
               unlock with your recovery password
             </button>
@@ -157,7 +158,7 @@ export default function HeartComposer(props: Props) {
             {busy()
               ? "Sending..."
               : amount()
-                ? `Send ${amount()} ${amount() === 1 ? "heart" : "hearts"}`
+                ? `Send ${amount()} ${unit(amount() ?? 2)}`
                 : "Send"}
           </button>
           <Show when={burst()} keyed>

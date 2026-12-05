@@ -5,6 +5,7 @@ import PrivacyToggle from "~/components/PrivacyToggle";
 import { HelpIcon } from "~/components/Icons";
 import { privateMode } from "~/lib/privacy";
 import { markPrivacyHintSeen, readPrivacyHintSeen } from "~/lib/privacyHint";
+import { unit } from "~/lib/look";
 
 interface Props {
   myName: string;
@@ -114,7 +115,7 @@ export default function AppBar(props: Props) {
           class={["balance-pill", { "is-up": bump() > 0 }]}
           aria-expanded={menu() === "balance" ? "true" : "false"}
           aria-controls="appbar-balance"
-          aria-label={`${props.balance} ${props.balance === 1 ? "heart" : "hearts"} to spend. What is this?`}
+          aria-label={`${props.balance} ${unit(props.balance)} to spend. What is this?`}
           onClick={() => toggle("balance")}
         >
           <span class="balance-heart" aria-hidden="true">
@@ -125,7 +126,7 @@ export default function AppBar(props: Props) {
           </span>
           <span class="balance-num">{props.balance}</span>
           <span class="balance-label" aria-hidden="true">
-            {props.balance === 1 ? "heart" : "hearts"} to spend
+            {unit(props.balance)} to spend
           </span>
           <Show when={props.escrow > 0}>
             <span class="balance-escrow" aria-hidden="true">

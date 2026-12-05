@@ -10,6 +10,7 @@ import type { CouponTemplate } from "~/data/coupon-templates";
 import type { Coupon, CouponInput, Relationship } from "~/lib/data/types";
 import { addCoupon, coupons, editCoupon, removeCoupon, retire } from "~/lib/stores/coupons";
 import { claim, claims, isOpen, openClaimFor } from "~/lib/stores/claims";
+import { units } from "~/lib/look";
 
 interface Props {
   relationship: Relationship;
@@ -146,7 +147,7 @@ export default function MyWishes(props: Props) {
             title="Ready to claim"
             count={ready().length}
             icon={<span>✦</span>}
-            hint="You have enough hearts for these."
+            hint={`You have enough ${units()} for these.`}
             action={<AddButton />}
           >
             <ul class="coupon-list">

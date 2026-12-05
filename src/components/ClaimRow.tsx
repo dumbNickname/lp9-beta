@@ -4,6 +4,7 @@ import type { Claim, Coupon } from "~/lib/data/types";
 import { canNudge, claimStatusText } from "~/lib/claims";
 import { addDays, localDateString, scheduleLabel, urgencyOf } from "~/lib/format/date";
 import { accept, cancel, declineC, deliver, nudge, withdraw } from "~/lib/stores/claims";
+import { units } from "~/lib/look";
 
 interface Props {
   claim: Claim;
@@ -199,7 +200,7 @@ export default function ClaimRow(props: Props) {
           </label>
           <div class="claim-actions">
             <button type="submit" class="small" disabled={busy()}>
-              {mode() === "accept" ? "Say yes" : mode() === "decline" ? "Pass, return hearts" : "Cancel, return hearts"}
+              {mode() === "accept" ? "Say yes" : mode() === "decline" ? `Pass, return ${units()}` : `Cancel, return ${units()}`}
             </button>
             <button type="button" class="quiet small" onClick={() => setMode("idle")} disabled={busy()}>
               Back

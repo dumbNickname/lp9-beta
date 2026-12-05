@@ -5,6 +5,7 @@ import { createFetched } from "~/lib/createFetched";
 import { getKey } from "~/lib/crypto/keystore";
 import { getRelationshipWrap } from "~/lib/data/relationship";
 import { resetAccount } from "~/lib/session";
+import { units } from "~/lib/look";
 
 interface Props {
   relationshipId: string | null;
@@ -57,7 +58,7 @@ export default function DeviceSettings(props: Props) {
         <div class="card settings-panel">
           <h2 id="device-title" class="templates-title">This device</h2>
           <p class="settings-note">
-            You're using the app without an account. Your hearts and coupons are
+            You're using the app without an account. Your {units()} and coupons are
             stored on our server, but only this browser can get to them — clearing
             it or switching devices means starting over. Notes are end-to-end
             encrypted; the key lives here.

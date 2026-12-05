@@ -2,6 +2,7 @@ import type { JSX } from "@solidjs/web";
 import { For } from "solid-js";
 import HeartIcon from "~/components/HeartIcon";
 import { EyeIcon, GiftIcon, LockIcon, SparkIcon } from "~/components/Icons";
+import { units } from "~/lib/look";
 
 interface Props {
   partnerName: string;
@@ -25,8 +26,8 @@ export default function GuidePage(props: Props) {
     {
       world: "give",
       icon: <HeartIcon filled />,
-      title: "Notice. Give hearts.",
-      hint: `Caught ${props.partnerName} being lovely? 1–5 hearts and a line.`,
+      title: `Notice. Give ${units()}.`,
+      hint: `Caught ${props.partnerName} being lovely? 1–5 ${units()} and a line.`,
       demo: () => (
         <span class="guide-demo-hearts">
           <For each={[1, 2, 3, 4, 5]}>
@@ -59,8 +60,8 @@ export default function GuidePage(props: Props) {
     {
       world: "theirs",
       icon: <GiftIcon />,
-      title: "Spend hearts. Make it happen.",
-      hint: "Enough hearts? Claim it. They plan it and mark it done.",
+      title: `Spend ${units()}. Make it happen.`,
+      hint: `Enough ${units()}? Claim it. They plan it and mark it done.`,
       demo: () => (
         <span class="guide-demo-flow">
           <span class="guide-demo-chip">Claim</span>

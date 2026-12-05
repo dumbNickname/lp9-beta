@@ -7,6 +7,7 @@ import { GiftIcon } from "~/components/Icons";
 import type { Coupon, Relationship } from "~/lib/data/types";
 import { approve, coupons, decline, retire } from "~/lib/stores/coupons";
 import { claims, isOpen, openClaimFor } from "~/lib/stores/claims";
+import { units } from "~/lib/look";
 
 interface Props {
   relationship: Relationship;
@@ -49,7 +50,7 @@ export default function ForPartner(props: Props) {
             title="To give"
             count={toGive().length}
             icon={<span>♥</span>}
-            hint={`${props.partnerName} spent hearts on these — plan them, then mark them done.`}
+            hint={`${props.partnerName} spent ${units()} on these — plan them, then mark them done.`}
           >
             <ClaimList claims={toGive()} coupons={couponMap()} userId={props.userId} partnerName={props.partnerName} />
           </Section>
