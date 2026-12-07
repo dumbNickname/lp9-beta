@@ -266,6 +266,10 @@ there.)
   Product call: block undo once spent, or allow and show it.
 - CI: add a Playwright smoke against the built site (no DB) to catch
   blank-page regressions.
+- Node 26 (LTS, EOL 2029): its built-in `localStorage` breaks the jsdom
+  storage tests. Fix the test setup, then move CI from 24 to 26. Also
+  bump the GitHub actions (`checkout`, `setup-node`, Pages) to current
+  majors.
 - Edit/undo window expiry isn't live-tested (needs time travel). Add a
   SQL test harness (pgTAP on a preview branch) someday.
 - `listReceivedAmounts` pulls every row; fine for 2 users, but move to a

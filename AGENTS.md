@@ -172,7 +172,7 @@ Docs describe ideas, contracts and where things live, not code lines.
 
 ## Environment gotchas
 
-- Node ≥ 22.13 (pnpm 11); CI pins 22. This machine has two Nodes: a
+- Node ≥ 22.13 (pnpm 11); CI pins 24. This machine has two Nodes: a
   preinstalled one (22.8, too old) that plain shells pick up, and an
   nvm Node (24 and 26; default 26) that carries pnpm. Every shell must load nvm
   before pnpm/node; if `node -v` shows 22.8 or pnpm is "not found",

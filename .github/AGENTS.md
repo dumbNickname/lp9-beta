@@ -20,7 +20,8 @@ Owns the GitHub workflows (one deploy workflow).
   `PROD_*` names and the job fails if they are missing or equal beta.
 - Both builds at base `/`; post-build adds SPA fallback, `robots.txt`
   disallow and the manifest name.
-- Node 22 (pnpm 11 needs >= 22.13). Do not lower.
+- Node 24 (pnpm 11 needs >= 22.13; Node 26 breaks jsdom storage
+  tests until the test setup is fixed). Do not lower.
 
 ## Work Guidance
 
