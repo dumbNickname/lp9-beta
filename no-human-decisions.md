@@ -465,3 +465,17 @@ editorial paper + ink.
   reloads). No server table yet (`IDEAS.md` keeps it as an option).
 - **Why:** owner asked for flipping cards as motion; zero schema cost;
   a shared prompt gives the pair something in common.
+
+## PRD-58 — App loading screen
+
+### D-58.1 Look remembered for the loader
+- **Decision:** the device stores the pair's last look; the head script
+  applies it only when a pair is active, so the loader is teal for a
+  friends pair from the first frame. Cleared by Reset account.
+- **Why:** owner saw a rose flash before the friends colours loaded.
+
+### D-58.2 Gitleaks CLI in CI
+- **Decision:** CI runs the pinned gitleaks binary (version and
+  checksum shared with the installer) instead of the gitleaks Action.
+- **Why:** the Action failed a push with a spurious "missing license";
+  the CLI has no license check and drops a Node 20 action.

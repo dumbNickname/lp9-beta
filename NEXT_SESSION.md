@@ -45,11 +45,11 @@
   set a recovery password in the app once to confirm it still saves.
 
 0. **PRD-57 production** is live on `endeary.com` (HTTPS, prod Supabase
-   migrated, `notify` deployed). Left: keep-alive log check (owner,
-   Cloudflare), two-user E2E on both sites, then mark PRD-57 merged.
-   Next PRD: weekly prod backup (D-57.11) before real users.
-   PRD-58 loading screen is dev-done on beta; ships with the next
-   `release` push.
+   migrated, `notify` deployed, two-user E2E passed). Left: keep-alive
+   log check (owner, Cloudflare: `keepalive prod: ok`), then mark
+   PRD-57 merged. Next PRD: weekly prod backup (D-57.11) before real
+   users. PRD-58 loading screen is live on both sites; owner checks
+   heartbeat feel and dark skeleton contrast on a phone.
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /
    clock / words), milestone ribbon, wish stamps, week warmth on the
    live site and picks which stay (D-UX.7–10). Remove the rest.

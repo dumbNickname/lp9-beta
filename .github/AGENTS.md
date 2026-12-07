@@ -12,6 +12,9 @@ Owns the GitHub workflows (one deploy workflow).
 
 - Every run: gitleaks -> install (frozen lockfile) -> typecheck -> lint
   -> test (no `.env` needed).
+- Gitleaks runs as the pinned CLI (same version and checksum as the
+  installer script; bump both together), scanning full history. Not
+  the gitleaks Action: it fails at random on a license check.
 - Push to `master` (and PRs, build only): beta build with name
   "Endeary beta" and deploy to the Cloudflare Worker via the beta
   deploy script. Without the Cloudflare token it builds and warns.

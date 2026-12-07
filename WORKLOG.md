@@ -27,7 +27,15 @@ redirect to `.com`.
   Owner saw rose flash on a friends pair: the last look is now stored
   per device and set by the head script.
 - **Prod stuck on loading:** anonymous sign-ins were off in the prod
-  Supabase project (422 `anonymous_provider_disabled`); owner enables.
+  Supabase project (422 `anonymous_provider_disabled`); owner enabled
+  them. Setup guide's first-release check now names the symptom.
+- **Prod two-user E2E passed** (onboard, invite link, join, 2 hearts
+  with a note arrive, balance shows).
+- **CI:** the gitleaks Action failed with a spurious "missing license";
+  replaced by the pinned CLI with checksum. Local hook has no scanner
+  on ARM (installer is x86_64 only); scan by hand before pushing.
+- **Released** `master` to `release`: loader, friends look and Node 24
+  CI on `endeary.com`.
 - **Owner:** keep-alive log in Cloudflare; heartbeat feel and skeleton
   contrast on a real phone.
 

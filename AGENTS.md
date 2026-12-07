@@ -191,6 +191,10 @@ Docs describe ideas, contracts and where things live, not code lines.
   their secrets live in the dashboard.
 - Prerender runs without `VITE_*` env: never read them at module load.
 - Git remote is `origin`; `git rebase --continue` needs `GIT_EDITOR=true`.
+- Gitleaks installer is x86_64 only; this machine is ARM, so the
+  pre-commit hook has no scanner. Before pushing, scan with the ARM
+  build of the pinned version (from the release, checksum-checked) in
+  `/tmp/opencode`.
 - Gitleaks: low-entropy fakes don't trip it; high-entropy fixtures need
   an inline allow marker; publishable-looking test strings trip it.
 - Tests: no `indexedDB` in jsdom (use fake-indexeddb, fresh per test);

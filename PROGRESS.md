@@ -134,13 +134,13 @@ its own end-to-end PRD per `DESIGN.md` §16a.
 
 | #  | Title                                                 | PRD                                            | Status |
 |----|-------------------------------------------------------|------------------------------------------------|--------|
-| 57 | Production at endeary.com + beta on a Worker          | `prds/PRD-57-production-environment.md`        | dev-done (live on endeary.com; keep-alive + two-user E2E pending) |
+| 57 | Production at endeary.com + beta on a Worker          | `prds/PRD-57-production-environment.md`        | dev-done (live, prod E2E passed; keep-alive check pending) |
 
 ### Polish
 
 | #  | Title                                                 | PRD                                            | Status |
 |----|-------------------------------------------------------|------------------------------------------------|--------|
-| 58 | App loading screen (beating mark + skeleton)          | `prds/PRD-58-app-loading-screen.md`            | dev-done    |
+| 58 | App loading screen (beating mark + skeleton)          | `prds/PRD-58-app-loading-screen.md`            | dev-done (live on both) |
 
 ### Phase 5 — Coupon claim/escrow flow
 

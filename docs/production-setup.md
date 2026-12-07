@@ -219,7 +219,9 @@ select vault.create_secret('https://<prod-ref>.supabase.co/functions/v1/notify',
    `dumbnickname.github.io/lp9-beta/` address redirects to production,
    not to the new beta.
 4. Open `https://endeary.com`: title "Endeary", app at `/app`.
-   `https://www.endeary.com` redirects to it.
+   `https://www.endeary.com` redirects to it. `/app` must reach the
+   name screen; stuck on the loader means anonymous sign-ins are off
+   (Part D).
 5. Push the next beta commit (or re-run the beta job) so the keep-alive
    cron learns the prod project; Logs then show `keepalive prod: ok`.
 6. Tell the agent: it runs a two-user check on the live site and marks
