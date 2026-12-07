@@ -18,7 +18,14 @@ redirect to `.com`.
   one domain, so it cannot serve a `.pl` redirect.
 - **Decided (owner):** `endeary.pl` stays parked; GitHub Pages redirect
   plan written in `IDEAS.md`. Docs now use the `origin` remote.
-- **Owner:** GitHub domain verification, Parts F-H.
+- **Then:** owner finished F-H; production live on `endeary.com` with
+  HTTPS enforced, prod Supabase migrated, `notify` deployed. CI moved
+  to Node 24.
+- **PRD-58 loading screen** (owner picks: beating mark for everyone,
+  dashboard skeleton for paired devices, no text, heartbeat). Checked
+  in a local browser at 360/1280, both themes, reduced motion.
+- **Owner:** keep-alive log in Cloudflare; heartbeat feel and skeleton
+  contrast on a real phone.
 
 ## Session: design + UX pass
 

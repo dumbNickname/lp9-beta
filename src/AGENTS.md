@@ -91,6 +91,9 @@ page shell where pairs give hearts, wish and claim.
 - Loading gates apply to the first load only; later refreshes update
   in place. The dashboard remounts only when the pair id changes.
   Otherwise refreshes wipe drafts, scroll and one-shot inputs.
+- First load shows one loader across all gates, pure CSS so the static
+  HTML is right: beating mark, or a dashboard skeleton when the head
+  script flags a paired device (`data-returning`). No visible text.
 
 **Privacy mode** (§15c)
 - Off by default, remembered per device. One eye switch in the app bar

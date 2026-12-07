@@ -257,6 +257,9 @@ Docs describe ideas, contracts and where things live, not code lines.
 - `.opencode/agent/` — Dev/QA subagent role definitions.
 - `.opencode/skills/` — project-local skills, gitignored: `cook`
   (github.com/Leonxlnx/cook, visual iteration loop) and
-  `modern-web-guidance` (Google Chrome plugin; search guides before
-  any HTML/CSS/client JS work). Reinstall by copying them in.
+  `modern-web-guidance` (github.com/GoogleChrome/modern-web-guidance,
+  `skills/modern-web-guidance`; search guides before any HTML/CSS/
+  client JS work; its `npx ...@latest` calls are swapped for
+  `pnpm dlx` so the release-age policy applies). Reinstall by copying
+  them in.
 - `cook/` — Cook loop state (brief, rounds, brand); renders ignored.

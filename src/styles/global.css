@@ -686,6 +686,203 @@ button.link-button:not(p *) {
   font-size: var(--text-xs);
 }
 
+/* --- App loading screen (PRD-58) ---------------------------------------
+   Both parts are always in the markup; the head script sets
+   html[data-returning] on paired devices to swap the lone mark for the
+   dashboard skeleton before first paint. Motion only without reduced
+   motion. */
+
+.app-loading-solo {
+  display: grid;
+  place-items: center;
+  min-block-size: 60vh;
+}
+
+.app-loading-skeleton,
+:root[data-returning] .app-loading-solo {
+  display: none;
+}
+
+:root[data-returning] .app-loading-skeleton {
+  display: block;
+}
+
+.app-loading-beat {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Soft glow ring behind the mark. */
+.app-loading-beat::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-heart) 28%, transparent), transparent);
+  opacity: 0.6;
+}
+
+.app-loading-beat .app-loading-mark {
+  position: relative;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+}
+
+.app-loading-beat--small .app-loading-mark {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.app-loading-shape {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--color-muted-bg);
+  --app-loading-dir: 1;
+}
+
+.app-loading-shape:dir(rtl) {
+  --app-loading-dir: -1;
+}
+
+/* Shimmer band: moved with transform only (compositor). */
+.app-loading-shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-surface) 55%, transparent),
+    transparent
+  );
+  transform: translateX(calc(-100% * var(--app-loading-dir)));
+  opacity: 0;
+}
+
+.app-loading-card--tall .app-loading-beat {
+  z-index: 1;
+}
+
+/* Forced colours drop backgrounds: keep the shapes as outlines. */
+@media (forced-colors: active) {
+  .app-loading-shape {
+    border: 1px solid CanvasText;
+  }
+}
+
+.app-loading-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas:
+    "pair dot1 dot2"
+    "wallet wallet wallet";
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+.app-loading-pair {
+  grid-area: pair;
+  inline-size: min(12rem, 60%);
+  block-size: 2rem;
+  border-radius: 999px;
+}
+
+.app-loading-dot {
+  grid-area: dot1;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+}
+
+.app-loading-dot:last-child {
+  grid-area: dot2;
+}
+
+.app-loading-wallet {
+  grid-area: wallet;
+  block-size: 2.75rem;
+  border-radius: 999px;
+  background-color: var(--color-heart-soft);
+}
+
+.app-loading-cols,
+.app-loading-col {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.app-loading-card {
+  block-size: 7rem;
+  border-radius: var(--radius-lg);
+}
+
+.app-loading-card--tall {
+  display: grid;
+  place-items: center;
+  block-size: 13rem;
+}
+
+@media (min-width: 40rem) {
+  .app-loading-bar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    grid-template-areas: "pair wallet dot1 dot2";
+  }
+
+  .app-loading-wallet {
+    inline-size: 6rem;
+    block-size: 2.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .app-loading-cols {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-loading-beat .app-loading-mark,
+  .app-loading-beat::before {
+    animation: app-loading-beat 1.4s ease-in-out infinite;
+  }
+
+  .app-loading-beat::before {
+    animation-name: app-loading-glow;
+  }
+
+  .app-loading-shape::after {
+    opacity: 1;
+    animation: app-loading-shimmer 1.6s linear infinite;
+  }
+}
+
+/* Two quick beats, then rest. */
+@keyframes app-loading-beat {
+  0%, 42%, 100% { transform: scale(1); }
+  10% { transform: scale(1.14); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.1); }
+}
+
+@keyframes app-loading-glow {
+  0%, 100% { transform: scale(0.85); opacity: 0.35; }
+  10% { transform: scale(1.05); opacity: 0.75; }
+  30% { transform: scale(1.12); opacity: 0.6; }
+  55% { transform: scale(1.2); opacity: 0.35; }
+}
+
+@keyframes app-loading-shimmer {
+  from { transform: translateX(calc(-100% * var(--app-loading-dir))); }
+  to { transform: translateX(calc(100% * var(--app-loading-dir))); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

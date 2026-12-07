@@ -1,7 +1,7 @@
 import type { ParentProps } from "solid-js";
 import { HydrationScript } from "@solidjs/web";
 import { APP_NAME } from "~/constants";
-import { THEME_INIT_SCRIPT } from "~/lib/theme";
+import { HEAD_INIT_SCRIPT } from "~/lib/theme";
 import monaLatin from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
 import monaLatinItalic from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-italic.woff2?url";
 
@@ -27,9 +27,10 @@ export default function Document(props: ParentProps) {
         <meta name="apple-mobile-web-app-title" content={APP_NAME} />
         {/* Not indexed until launch (PRD-57, D-57.8). */}
         <meta name="robots" content="noindex, nofollow" />
-        {/* No-flash theme init: set data-theme before first paint. */}
+        {/* No-flash init before first paint: data-theme, and data-returning
+            for the /app loader skeleton (PRD-58). */}
         {/* eslint-disable-next-line solid/no-innerhtml */}
-        <script innerHTML={THEME_INIT_SCRIPT} />
+        <script innerHTML={HEAD_INIT_SCRIPT} />
         <HydrationScript />
       </head>
       <body>

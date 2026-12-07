@@ -266,6 +266,9 @@ there.)
   Product call: block undo once spent, or allow and show it.
 - CI: add a Playwright smoke against the built site (no DB) to catch
   blank-page regressions.
+- Local `pnpm build` fails without `VITE_SUPABASE_*`: prerendering `/`
+  returns 500 because the session provider touches the Supabase client.
+  CI has the values; fix so prerender needs no env (root rule).
 - Node 26 (LTS, EOL 2029): its built-in `localStorage` breaks the jsdom
   storage tests. Fix the test setup, then move CI from 24 to 26. Also
   bump the GitHub actions (`checkout`, `setup-node`, Pages) to current

@@ -93,3 +93,22 @@ export const THEME_INIT_SCRIPT = `
   }
 })();
 `.trim();
+
+// Same key as ACTIVE_REL_KEY in the relationship store (a test keeps them
+// equal); not imported so the head script stays free of store modules.
+export const RETURNING_STORAGE_KEY = "active_relationship";
+
+// Inline head script (PRD-58): flag a device that has an active pair so
+// the /app loader shows the dashboard skeleton, not the lone mark, from
+// the first paint. CSS reads html[data-returning]. Never throws.
+export const RETURNING_INIT_SCRIPT = `
+(function () {
+  try {
+    var r = document.documentElement;
+    if (localStorage.getItem(${JSON.stringify(RETURNING_STORAGE_KEY)})) r.dataset.returning = "";
+    else delete r.dataset.returning;
+  } catch (e) {}
+})();
+`.trim();
+
+export const HEAD_INIT_SCRIPT = `${THEME_INIT_SCRIPT}\n${RETURNING_INIT_SCRIPT}`;

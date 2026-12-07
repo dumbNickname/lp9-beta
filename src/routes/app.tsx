@@ -25,6 +25,7 @@ import PairFlow from "~/components/PairFlow";
 import RecoveryPassword from "~/components/RecoveryPassword";
 import ConfirmHost from "~/components/ConfirmSheet";
 import Dashboard from "~/components/Dashboard";
+import AppLoading from "~/components/AppLoading";
 import DeviceSettings from "~/components/DeviceSettings";
 import { markRecoveryPrompted, wasRecoveryPrompted } from "~/lib/recoveryPrompted";
 
@@ -72,14 +73,26 @@ export default function AppShell() {
     setRecoveryDone(true);
   };
 
+  // True while any first-load gate below is pending (mirrors them exactly).
+  // One loader instance spans all gates, so the heartbeat never restarts,
+  // and the "This device" footer stays hidden under it.
+  const firstLoading = () =>
+    sessionLoading() ||
+    !user() ||
+    !fetchStarted() ||
+    profileLoading() ||
+    (!!profile()?.display_name && relationshipLoading());
 
   return (
     <main class="app-main">
       <h1 class="visually-hidden">{APP_NAME}</h1>
-      <Show when={!sessionLoading() && user() && fetchStarted()} fallback={<p>Loading...</p>}>
-        <Show when={!profileLoading()} fallback={<p>Loading...</p>}>
+      <Show when={firstLoading()}>
+        <AppLoading />
+      </Show>
+      <Show when={!sessionLoading() && user() && fetchStarted()}>
+        <Show when={!profileLoading()}>
           <Show when={profile()?.display_name} fallback={<Onboarding />}>
-            <Show when={!relationshipLoading()} fallback={<p>Loading...</p>}>
+            <Show when={!relationshipLoading()}>
               <Show when={relationship() && !addingPartner()} fallback={
                 <>
                   <Show when={relationship()}>
@@ -125,7 +138,7 @@ export default function AppShell() {
           </Show>
         </Show>
       </Show>
-      <Show when={!relationship()}>
+      <Show when={!relationship() && !firstLoading()}>
         <footer class="app-reset">
           <details class="app-reset-details">
             <summary>This device</summary>

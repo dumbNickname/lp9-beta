@@ -44,11 +44,12 @@
   Security audit done (0017 live); findings in `REVIEW.md`. Owner:
   set a recovery password in the app once to confirm it still saves.
 
-0. **PRD-57 production environment** is built (dev-done). Owner works
-   through `docs/production-setup.md` (Cloudflare, Supabase, GitHub,
-   OVH DNS); then the agent pushes `release`, E2E-checks both sites and
-   the keep-alive logs, and marks PRD-57 merged. Next PRD: weekly prod
-   backup (D-57.11) before real users.
+0. **PRD-57 production** is live on `endeary.com` (HTTPS, prod Supabase
+   migrated, `notify` deployed). Left: keep-alive log check (owner,
+   Cloudflare), two-user E2E on both sites, then mark PRD-57 merged.
+   Next PRD: weekly prod backup (D-57.11) before real users.
+   PRD-58 loading screen is dev-done on beta; ships with the next
+   `release` push.
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /
    clock / words), milestone ribbon, wish stamps, week warmth on the
    live site and picks which stay (D-UX.7–10). Remove the rest.
@@ -107,9 +108,7 @@
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.
 - Branch protection on `master`; sign Supabase DPA before launch.
   Production setup: `docs/production-setup.md` (A-D done: beta on CI,
-  prod project connected to `release`; E DNS records done and checked,
-  next GitHub domain verification (E6-7), F prod push keys, G prod
-  secrets, H first release). `endeary.pl` parked (`IDEAS.md`).
+  all parts done; production live). `endeary.pl` parked (`IDEAS.md`).
 
 ## Read order on resume
 
