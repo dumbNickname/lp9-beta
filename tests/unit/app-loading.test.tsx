@@ -1,7 +1,14 @@
 import { render, screen } from "@solidjs/testing-library";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import AppLoading from "~/components/AppLoading";
-import { HEAD_INIT_SCRIPT, RETURNING_INIT_SCRIPT, RETURNING_STORAGE_KEY } from "~/lib/theme";
+import { LOOK_KEY } from "~/lib/look";
+import { resetStorageKeys } from "~/lib/session";
+import {
+  HEAD_INIT_SCRIPT,
+  LOOK_STORAGE_KEY,
+  RETURNING_INIT_SCRIPT,
+  RETURNING_STORAGE_KEY,
+} from "~/lib/theme";
 import { ACTIVE_REL_KEY } from "~/lib/stores/relationship";
 
 const root = document.documentElement;
@@ -11,6 +18,7 @@ afterEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
   delete root.dataset.returning;
+  delete root.dataset.look;
 });
 
 describe("AppLoading (PRD-58)", () => {
@@ -54,6 +62,21 @@ describe("returning-device head script (PRD-58)", () => {
     root.dataset.returning = "";
     runScript(RETURNING_INIT_SCRIPT);
     expect(root.hasAttribute("data-returning")).toBe(false);
+  });
+
+  it("paints a paired friends device in its look", () => {
+    expect(LOOK_STORAGE_KEY).toBe(LOOK_KEY);
+    expect(resetStorageKeys().keys).toContain(LOOK_KEY);
+    localStorage.setItem(ACTIVE_REL_KEY, "rel-1");
+    localStorage.setItem(LOOK_KEY, "friends");
+    runScript(HEAD_INIT_SCRIPT);
+    expect(root.dataset.look).toBe("friends");
+  });
+
+  it("ignores a stored look without an active pair", () => {
+    localStorage.setItem(LOOK_KEY, "friends");
+    runScript(HEAD_INIT_SCRIPT);
+    expect(root.hasAttribute("data-look")).toBe(false);
   });
 
   it("survives throwing storage", () => {

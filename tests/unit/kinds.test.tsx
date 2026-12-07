@@ -57,6 +57,7 @@ describe("look by kind", () => {
     setLook("friends");
     flush();
     expect(document.documentElement.dataset.look).toBe("friends");
+    expect(localStorage.getItem("pair_look")).toBe("friends");
     expect(unit(1)).toBe("star");
     expect(units()).toBe("stars");
     setLook("couple");

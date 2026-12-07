@@ -4,6 +4,7 @@ import { supabase } from "~/lib/supabase";
 import { clearKeys } from "~/lib/crypto/keystore";
 import { KINDS_HINT_KEY } from "~/lib/kinds";
 import { LAST_SEEN_PREFIX } from "~/lib/lastSeen";
+import { LOOK_KEY } from "~/lib/look";
 import { PENDING_INVITE_KEY } from "~/lib/pairing/pendingInvite";
 import { PRIVACY_KEY } from "~/lib/privacy";
 import { PRIVACY_HINT_KEY } from "~/lib/privacyHint";
@@ -63,6 +64,7 @@ export function resetStorageKeys(): { keys: string[]; prefixes: string[] } {
       ACTIVE_REL_KEY,
       PRIVACY_KEY,
       PRIVACY_HINT_KEY,
+      LOOK_KEY,
     ],
     prefixes: [RECOVERY_PROMPTED_PREFIX, LAST_SEEN_PREFIX, STARTER_HIDDEN_PREFIX],
   };

@@ -24,6 +24,10 @@ redirect to `.com`.
 - **PRD-58 loading screen** (owner picks: beating mark for everyone,
   dashboard skeleton for paired devices, no text, heartbeat). Checked
   in a local browser at 360/1280, both themes, reduced motion.
+  Owner saw rose flash on a friends pair: the last look is now stored
+  per device and set by the head script.
+- **Prod stuck on loading:** anonymous sign-ins were off in the prod
+  Supabase project (422 `anonymous_provider_disabled`); owner enables.
 - **Owner:** keep-alive log in Cloudflare; heartbeat feel and skeleton
   contrast on a real phone.
 

@@ -266,6 +266,8 @@ there.)
   Product call: block undo once spent, or allow and show it.
 - CI: add a Playwright smoke against the built site (no DB) to catch
   blank-page regressions.
+- A failed anonymous sign-in leaves `/app` on the loader forever; show a
+  short "Can't connect, try again" state instead.
 - Local `pnpm build` fails without `VITE_SUPABASE_*`: prerendering `/`
   returns 500 because the session provider touches the Supabase client.
   CI has the values; fix so prerender needs no env (root rule).

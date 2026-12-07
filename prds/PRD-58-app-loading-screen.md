@@ -82,6 +82,9 @@ None.
 
 ## Dev notes
 
+- Look before paint: `setLook` stores the look (`pair_look`, cleared by
+  Reset account); the head script sets `data-look="friends"` on a
+  paired device, so glow and shimmer are teal from the first frame.
 - `AppLoading` renders a visually hidden `role="status"` "Loading", the
   lone beating mark and the dashboard skeleton (both `aria-hidden`).
   CSS shows the skeleton only under `html[data-returning]`.

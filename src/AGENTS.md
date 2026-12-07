@@ -94,6 +94,8 @@ page shell where pairs give hearts, wish and claim.
 - First load shows one loader across all gates, pure CSS so the static
   HTML is right: beating mark, or a dashboard skeleton when the head
   script flags a paired device (`data-returning`). No visible text.
+  The look is remembered per device and applied by the same script, so
+  a friends pair never flashes rose.
 
 **Privacy mode** (§15c)
 - Off by default, remembered per device. One eye switch in the app bar

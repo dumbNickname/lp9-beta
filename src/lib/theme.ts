@@ -97,16 +97,22 @@ export const THEME_INIT_SCRIPT = `
 // Same key as ACTIVE_REL_KEY in the relationship store (a test keeps them
 // equal); not imported so the head script stays free of store modules.
 export const RETURNING_STORAGE_KEY = "active_relationship";
+// Same as LOOK_KEY in the look module (a test keeps them equal).
+export const LOOK_STORAGE_KEY = "pair_look";
 
 // Inline head script (PRD-58): flag a device that has an active pair so
 // the /app loader shows the dashboard skeleton, not the lone mark, from
-// the first paint. CSS reads html[data-returning]. Never throws.
+// the first paint. CSS reads html[data-returning]. A paired device also
+// gets its last look (friends = teal) so the loader never flashes rose.
+// Never throws.
 export const RETURNING_INIT_SCRIPT = `
 (function () {
   try {
     var r = document.documentElement;
-    if (localStorage.getItem(${JSON.stringify(RETURNING_STORAGE_KEY)})) r.dataset.returning = "";
-    else delete r.dataset.returning;
+    if (localStorage.getItem(${JSON.stringify(RETURNING_STORAGE_KEY)})) {
+      r.dataset.returning = "";
+      if (localStorage.getItem(${JSON.stringify(LOOK_STORAGE_KEY)}) === "friends") r.dataset.look = "friends";
+    } else delete r.dataset.returning;
   } catch (e) {}
 })();
 `.trim();
