@@ -25,6 +25,24 @@ Owner direction: anonymous mode is a temporary home, not an account.
 - Logging in later upgrades the same anonymous user in place, so no
   data transfer is needed.
 
+## Parked: endeary.pl redirect
+
+`endeary.pl` stays on OVH parking until the Polish version. DNS alone
+cannot redirect over HTTPS (OVH redirection has no certificate), and the
+free OVH hosting takes only its own domain. When needed, via GitHub Pages:
+- New public repo (e.g. `endeary-pl`): `index.html` and `404.html` that
+  send `location.pathname + search + hash` to `https://endeary.com` with
+  `location.replace`, plus `<meta http-equiv="refresh">` and
+  `<link rel="canonical">` as no-JS fallback. Pages source: branch root.
+- Verify `endeary.pl` on the GitHub profile (Pages, TXT challenge).
+- `endeary.pl` zone at OVH: delete the parking A records and the
+  `1|...`/`3|welcome` TXT markers; add the same four A, four AAAA and
+  `www` CNAME as `endeary.com` (see `docs/production-setup.md` Part E).
+- Repo Pages custom domain `endeary.pl`, then Enforce HTTPS.
+- Result: instant redirect, not a true 301. For a real 301: move the
+  `.pl` nameservers to a free Cloudflare zone (copy MX/SPF, move DNSSEC)
+  and add a Redirect Rule.
+
 ## Parked: email + account linking
 
 Thinking so far, to pick up when Phase 6 resumes:

@@ -103,7 +103,7 @@ Settings → Triggers shows one daily cron. Trigger it once; Logs show
 3. Authentication → URL Configuration → Site URL:
    `https://endeary.com` → Save. Redirect URLs stay empty.
 4. The branch `release` must exist on GitHub first, or Supabase reports
-   "Branch not found". Create it once: `git push beta master:release`
+   "Branch not found". Create it once: `git push origin master:release`
    (this also starts a production build that fails at "Check prod
    values" until Part G; harmless, nothing deploys).
 5. Project Settings (gear, bottom of sidebar) → Integrations →
@@ -144,6 +144,15 @@ OVH Manager → Web Cloud → Domain names → `endeary.com` → **DNS zone**.
    `dumbnickname.github.io.` (with the trailing dot).
 5. Until the first prod deploy the domain shows a GitHub 404; harmless.
    Ask the agent to check the records once saved.
+   - The agent can do 1-4 with the `ovhcloud` CLI if its API key allows
+     DELETE on the zone; take a JSON backup of the zone first
+     (outside the repo).
+   - The free OVH hosting bundled with the domain stays attached to
+     `endeary.com` (OVH refuses to detach it) and keeps the mailbox
+     plan; harmless. In its "My websites" (Multisite) list the A/AAAA
+     status shows not OK: never click a fix that rewrites the zone, and
+     never reset the zone or add an OVH redirection for this domain.
+   - `endeary.pl` stays parked; redirect plan in `IDEAS.md`.
 6. **Verify the domain on GitHub** (stops anyone else claiming it on
    Pages): your GitHub **profile** settings (not the repo) → Pages →
    Add a domain → `endeary.com`. Add the shown TXT record
@@ -200,7 +209,7 @@ select vault.create_secret('https://<prod-ref>.supabase.co/functions/v1/notify',
 ## Part H — First production release
 
 1. Re-run the failed production build from D4 (or, if `master` has
-   moved, ask the agent to `git push beta master:release`).
+   moved, ask the agent to `git push origin master:release`).
 2. GitHub Actions → Deploy → jobs **production-build** and
    **production-deploy** green. The build fails on purpose if the prod
    values are missing or equal the beta ones.
@@ -218,7 +227,7 @@ select vault.create_secret('https://<prod-ref>.supabase.co/functions/v1/notify',
 
 ## Shipping later
 
-Every release: `git push beta master:release` (fast-forward). Code and
+Every release: `git push origin master:release` (fast-forward). Code and
 migrations go to production together. Beta keeps following `master`.
 
 ## Check the keep-alive

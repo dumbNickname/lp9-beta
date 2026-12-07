@@ -4,6 +4,22 @@ Log of autonomous work sessions: owner brief, findings, decisions, what
 to look at. Product rules live in `DESIGN.md`; open agent choices in
 `no-human-decisions.md`.
 
+## Session: production DNS (PRD-57 Part E)
+
+**Brief:** point `endeary.com` at GitHub Pages via the `ovhcloud` CLI,
+back up the old zone and log every step outside the repo; `.pl` to
+redirect to `.com`.
+- **Done:** apex A/AAAA to GitHub Pages, `www` CNAME to the Pages host,
+  old OVH hosting records and markers removed; mail records kept;
+  checked on the OVH nameserver and a public resolver.
+- **Found:** the CLI API key could create records but not delete them,
+  so deletes were done by hand in the OVH Manager. The free OVH hosting
+  bundled with the domain refuses to detach `endeary.com` and takes only
+  one domain, so it cannot serve a `.pl` redirect.
+- **Decided (owner):** `endeary.pl` stays parked; GitHub Pages redirect
+  plan written in `IDEAS.md`. Docs now use the `origin` remote.
+- **Owner:** GitHub domain verification, Parts F-H.
+
 ## Session: design + UX pass
 
 **Brief:** fix the looping invite-link experience; review privacy mode;

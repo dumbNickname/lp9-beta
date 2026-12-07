@@ -174,10 +174,12 @@ Docs describe ideas, contracts and where things live, not code lines.
 
 - Node ≥ 22.13 (pnpm 11); CI pins 22. This machine has two Nodes: a
   preinstalled one (22.8, too old) that plain shells pick up, and an
-  nvm Node (default 24) that carries pnpm. Every shell must load nvm
+  nvm Node (24 and 26; default 26) that carries pnpm. Every shell must load nvm
   before pnpm/node; if `node -v` shows 22.8 or pnpm is "not found",
   nvm was not loaded. pnpm lives per nvm Node version: switching
-  versions means reinstalling pnpm.
+  versions means reinstalling pnpm. Run tests on Node 24
+  (`nvm use 24`): Node 26's built-in `localStorage` breaks jsdom
+  storage tests.
 - pnpm policies: minimum release age (pin mature versions) and strict
   build scripts (esbuild must be allowed).
 - Supabase CLI needs both the shim and its sibling binary (installer
@@ -188,7 +190,7 @@ Docs describe ideas, contracts and where things live, not code lines.
 - Edge Functions deploy only when declared in the Supabase config;
   their secrets live in the dashboard.
 - Prerender runs without `VITE_*` env: never read them at module load.
-- Git remote is `beta`; `git rebase --continue` needs `GIT_EDITOR=true`.
+- Git remote is `origin`; `git rebase --continue` needs `GIT_EDITOR=true`.
 - Gitleaks: low-entropy fakes don't trip it; high-entropy fixtures need
   an inline allow marker; publishable-looking test strings trip it.
 - Tests: no `indexedDB` in jsdom (use fake-indexeddb, fresh per test);

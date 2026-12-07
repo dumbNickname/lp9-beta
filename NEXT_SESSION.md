@@ -107,8 +107,9 @@
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.
 - Branch protection on `master`; sign Supabase DPA before launch.
   Production setup: `docs/production-setup.md` (A-D done: beta on CI,
-  prod project connected to `release`; next E DNS + GitHub domain
-  verification, F prod push keys, G prod secrets, H first release).
+  prod project connected to `release`; E DNS records done and checked,
+  next GitHub domain verification (E6-7), F prod push keys, G prod
+  secrets, H first release). `endeary.pl` parked (`IDEAS.md`).
 
 ## Read order on resume
 
