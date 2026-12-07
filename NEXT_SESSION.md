@@ -107,8 +107,8 @@
 - Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.
 - Branch protection on `master`; sign Supabase DPA before launch.
-  Production setup: `docs/production-setup.md` (A-D done: beta on CI,
-  all parts done; production live). `endeary.pl` parked (`IDEAS.md`).
+  Production setup: `docs/production-setup.md` (all parts done; production
+  live). `endeary.pl` parked (`IDEAS.md`).
 
 ## Read order on resume
 
