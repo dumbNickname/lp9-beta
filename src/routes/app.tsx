@@ -1,7 +1,8 @@
 import { Show, createEffect, createSignal, onSettled } from "solid-js";
 import { APP_NAME } from "~/constants";
 import { loading as sessionLoading, user } from "~/lib/session";
-import { syncVault, vaultStatus } from "~/lib/stores/vault";
+import { dropRetiredKeys } from "~/lib/retiredKeys";
+import { syncVault } from "~/lib/stores/vault";
 import {
   profile,
   profileLoading,
@@ -23,20 +24,19 @@ import { captureInviteFromUrl, pendingJoin } from "~/lib/pairing/pendingJoin";
 import PairedMoment from "~/components/PairedMoment";
 import Onboarding from "~/components/Onboarding";
 import PairFlow from "~/components/PairFlow";
-import RecoveryPassword from "~/components/RecoveryPassword";
 import ConfirmHost from "~/components/ConfirmSheet";
 import Dashboard from "~/components/Dashboard";
 import AppLoading from "~/components/AppLoading";
 import AccountCard from "~/components/AccountCard";
 import AuthNoticeBar from "~/components/AuthNoticeBar";
 import DeviceSettings from "~/components/DeviceSettings";
-import { markRecoveryPrompted, wasRecoveryPrompted } from "~/lib/recoveryPrompted";
 
 export default function AppShell() {
   // Grab a `#pair=` invite before anything else can drop it (onboarding,
   // remounts). PairFlow reads it from the pendingJoin signal.
   onSettled(() => {
     captureInviteFromUrl();
+    dropRetiredKeys();
   });
   // Already paired and opening someone's invite: go straight to the
   // new-pair flow, which lands on the confirm step.
@@ -66,18 +66,6 @@ export default function AppShell() {
   );
   useProfileFocusRefresh();
   useRelationshipFocusRefresh();
-
-  // Whether the recovery overlay is currently dismissed for the active
-  // relationship. Recomputed when the active relationship changes.
-  const [recoveryDone, setRecoveryDone] = createSignal(() => {
-    const rel = relationship();
-    return rel ? wasRecoveryPrompted(rel.id) : true;
-  });
-
-  const dismissRecovery = (relId: string) => {
-    markRecoveryPrompted(relId);
-    setRecoveryDone(true);
-  };
 
   // True while any first-load gate below is pending (mirrors them exactly).
   // One loader instance spans all gates, so the heartbeat never restarts,
@@ -123,15 +111,6 @@ export default function AppShell() {
                     onDone={() => setJustPaired(null)}
                   />
                 </Show>
-                {/* Once the passkey vault holds the keys it replaces this (D-60.8). */}
-                <Show when={vaultStatus() !== "ready" && !recoveryDone() && justPaired() !== relationship()?.id}>
-                  <RecoveryPassword
-                    mode="set"
-                    relationshipId={relationship()!.id}
-                    onDone={() => dismissRecovery(relationship()!.id)}
-                    onSkip={() => dismissRecovery(relationship()!.id)}
-                  />
-                </Show>
                 {/* Keyed by id, not object: refreshes return new objects and
                     must not remount the dashboard (lost drafts/scroll). */}
                 <Show when={relationship()?.id} keyed>
@@ -156,7 +135,7 @@ export default function AppShell() {
             <Show when={profile()?.display_name}>
               <AccountCard />
             </Show>
-            <DeviceSettings relationshipId={null} />
+            <DeviceSettings />
           </details>
         </footer>
       </Show>

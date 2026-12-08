@@ -1,11 +1,9 @@
 import { supabase } from "~/lib/supabase";
-import { byteaToBytes, bytesToBytea } from "./bytea";
 import { InviteError, inviteErrorCode, friendlyPeekError, PEEK_FALLBACK } from "./pairErrors";
 import type {
   Archetype,
   PairInvitePeek,
   Relationship,
-  RelationshipWrap,
 } from "./types";
 
 export { friendlyPairError, isUsedInvite } from "./pairErrors";
@@ -17,7 +15,6 @@ const COLUMNS = `${BASE_COLUMNS}, kinds`;
 // Remembered per page load so an old schema costs one failed request.
 let noKindsColumn = false;
 const isMissing = (e: { code?: string } | null) => e?.code === "42703" || e?.code === "PGRST202" || e?.code === "PGRST204";
-const WRAP_COLUMNS = "wrapped_key_blob, wrap_salt, wrap_iterations, wrap_algo";
 
 // SELECT the caller's relationships. RLS restricts rows to those the
 // caller is a member of, but PostgREST returns 400 on a bare filterless
@@ -101,57 +98,6 @@ export async function peekPairCode(code: string): Promise<PairInvitePeek> {
 export async function revokePairInvite(code: string): Promise<void> {
   const { error } = await supabase.rpc("revoke_pair_invite", {
     p_code: code,
-  });
-  if (error) throw error;
-}
-
-// Fetch the password-wrapped key columns for a relationship. RLS restricts
-// rows to members, but PostgREST returns 400 on a bare filterless select
-// (see AGENTS.md), so we add an explicit id filter. Returns null when no
-// recovery password has been set yet.
-export async function getRelationshipWrap(
-  relId: string,
-): Promise<RelationshipWrap | null> {
-  const { data, error } = await supabase
-    .from("relationships")
-    .select(WRAP_COLUMNS)
-    .eq("id", relId)
-    .maybeSingle();
-
-  if (error) throw error;
-  if (
-    !data ||
-    data.wrapped_key_blob == null ||
-    data.wrap_salt == null ||
-    data.wrap_iterations == null ||
-    data.wrap_algo == null
-  ) {
-    return null;
-  }
-
-  return {
-    wrapped_key_blob: byteaToBytes(data.wrapped_key_blob),
-    wrap_salt: byteaToBytes(data.wrap_salt),
-    wrap_iterations: data.wrap_iterations as number,
-    wrap_algo: data.wrap_algo as string,
-  };
-}
-
-// Write (first-set or change) the password-wrapped key blob + PBKDF2 params
-// via the RPC. Bytea args go over the wire as `\x`-prefixed hex text.
-export async function setRecoveryPassword(
-  relId: string,
-  wrappedBlob: Uint8Array,
-  salt: Uint8Array,
-  iterations: number,
-  algo: string,
-): Promise<void> {
-  const { error } = await supabase.rpc("set_recovery_password", {
-    p_rel_id: relId,
-    p_wrapped_blob: bytesToBytea(wrappedBlob),
-    p_salt: bytesToBytea(salt),
-    p_iterations: iterations,
-    p_algo: algo,
   });
   if (error) throw error;
 }

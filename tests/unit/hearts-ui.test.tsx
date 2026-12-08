@@ -10,6 +10,12 @@ vi.mock("~/lib/supabase", () => ({
   getSupabase: vi.fn(),
 }));
 
+const anon = vi.hoisted(() => ({ v: false }));
+vi.mock("~/lib/session", async (orig) => ({
+  ...(await orig<typeof import("~/lib/session")>()),
+  isAnonymous: () => anon.v,
+}));
+
 vi.mock("~/lib/stores/points", async (orig) => ({
   ...(await orig<typeof import("~/lib/stores/points")>()),
   giveHearts: (...a: unknown[]) => giveHearts(...a),
@@ -25,7 +31,7 @@ describe("HeartComposer", () => {
     relationshipId: "r1",
     userId: "u1",
     partnerName: "Bob",
-    onRestoreKey: vi.fn(),
+    onUnlock: vi.fn(),
   };
 
   it("send disabled until hearts chosen; sends amount + comment + today", async () => {
@@ -74,15 +80,23 @@ describe("HeartComposer", () => {
     expect(input.min).toBe(addDays(localDateString(), -30));
   });
 
-  it("no key: comment disabled, restore offered, hearts-only send passes empty text", async () => {
+  it("no key, anonymous: no unlock link (nothing could unlock it)", async () => {
+    anon.v = true;
     const HeartComposer = (await import("~/components/HeartComposer")).default;
-    const onRestoreKey = vi.fn();
+    const { queryByRole } = render(() => <HeartComposer {...base} hasKey={false} />);
+    expect(queryByRole("button", { name: /unlock notes/i })).toBeNull();
+    anon.v = false;
+  });
+
+  it("no key: comment disabled, unlock offered, hearts-only send passes empty text", async () => {
+    const HeartComposer = (await import("~/components/HeartComposer")).default;
+    const onUnlock = vi.fn();
     const { getByRole, container } = render(() => (
-      <HeartComposer {...base} hasKey={false} onRestoreKey={onRestoreKey} />
+      <HeartComposer {...base} hasKey={false} onUnlock={onUnlock} />
     ));
     expect(container.querySelector("textarea")).toBeNull();
-    fireEvent.click(getByRole("button", { name: /unlock with your recovery password/i }));
-    expect(onRestoreKey).toHaveBeenCalled();
+    fireEvent.click(getByRole("button", { name: /unlock notes/i }));
+    expect(onUnlock).toHaveBeenCalled();
     fireEvent.click(getByRole("radio", { name: "1 heart" }));
     fireEvent.click(getByRole("button", { name: "Send 1 heart" }));
     await waitFor(() => expect(giveHearts).toHaveBeenCalled());
@@ -117,7 +131,7 @@ describe("HeartNote", () => {
     partnerName: "Bob",
     onEdit: vi.fn(() => Promise.resolve()),
     onUndo: vi.fn(() => Promise.resolve()),
-    onRestoreKey: vi.fn(),
+    onUnlock: vi.fn(),
   };
 
   it("received note: shows comment + hearts, no edit/undo", async () => {

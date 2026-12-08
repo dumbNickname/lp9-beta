@@ -29,9 +29,8 @@ const DONE = {
 };
 
 interface Props {
-  // home: in the Give flow (set-up is dismissible); settings: always;
-  // pair: next to locked notes, unlock only.
-  place: "home" | "settings" | "pair";
+  // home: in the Give flow (set-up is dismissible); settings: always.
+  place: "home" | "settings";
 }
 
 // Passkey vault card (PRD-60): set up, unlock on a new device, or add

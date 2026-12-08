@@ -50,7 +50,6 @@ describe("PRD-23 forbidden-phrasing scan (src/, case-insensitive)", () => {
   it("finds every scannable source file", () => {
     // Guard against a broken walk silently passing the scan.
     expect(FILES.length).toBeGreaterThan(10);
-    expect(FILES.some((f) => f.endsWith("RecoveryWarning.tsx"))).toBe(true);
     expect(FILES.some((f) => f.endsWith("Onboarding.tsx"))).toBe(true);
   });
 
@@ -68,24 +67,6 @@ describe("PRD-23 forbidden-phrasing scan (src/, case-insensitive)", () => {
       );
     });
   }
-
-  it("the only 'only on your device' occurrence in RecoveryWarning is a code comment, not shipped copy", () => {
-    // Sanity check on the strip logic: the docstring quotes the phrase, but
-    // it must NOT survive comment-stripping (i.e. it isn't in shipped copy).
-    const file = join(SRC, "components", "RecoveryWarning.tsx");
-    const raw = readFileSync(file, "utf8").toLowerCase();
-    const shipped = stripComments(readFileSync(file, "utf8")).toLowerCase();
-    expect(raw).toContain("only on your device"); // present in the comment
-    expect(shipped).not.toContain("only on your device"); // absent from copy
-  });
-
-  it("RecoveryWarning's device claim is about the KEY on paired devices (plural), not data on one device", () => {
-    const shipped = stripComments(
-      readFileSync(join(SRC, "components", "RecoveryWarning.tsx"), "utf8"),
-    ).toLowerCase();
-    // The honest §12b statement: the key lives only on paired devices.
-    expect(shipped).toContain("only on your paired devices");
-  });
 });
 
 describe("PRD-23 .callout CSS: semantic tokens + logical properties only", () => {

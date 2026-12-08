@@ -1,4 +1,5 @@
 import { createSignal, For, Show } from "solid-js";
+import { isAnonymous } from "~/lib/session";
 import HeartIcon from "~/components/HeartIcon";
 import HeartPicker from "~/components/HeartPicker";
 import { COMMENT_MAX } from "~/lib/crypto/comments";
@@ -22,7 +23,7 @@ interface Props {
   userId: string;
   partnerName: string;
   hasKey: boolean;
-  onRestoreKey: () => void;
+  onUnlock: () => void;
   /** Today's prompt, when the daily card was turned over. */
   cue?: string;
 }
@@ -96,11 +97,14 @@ export default function HeartComposer(props: Props) {
         fallback={
           <p class="composer-locked">
             Comments are end-to-end encrypted and this device doesn't have the
-            key yet. You can still send {units()}, or{" "}
-            <button type="button" class="link-button" onClick={() => props.onRestoreKey()}>
-              unlock with your recovery password
-            </button>
-            .
+            key yet. You can still send {units()}
+            <Show when={!isAnonymous()} fallback=".">
+              , or{" "}
+              <button type="button" class="link-button" onClick={() => props.onUnlock()}>
+                unlock notes
+              </button>
+              .
+            </Show>
           </p>
         }
       >

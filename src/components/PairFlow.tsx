@@ -87,8 +87,6 @@ export default function PairFlow() {
 
   // When a relationship appears, migrate the temp key onto the real id,
   // clean up, and refresh the store so AppGate switches to the dashboard.
-  // The "set recovery password" prompt lives in the app shell (D-22.3),
-  // not here, so pairing enters the app immediately.
   const onPaired = async (relationshipId: string, code: string) => {
     stopPolling();
     // The store may already have adopted it on a focus refresh.

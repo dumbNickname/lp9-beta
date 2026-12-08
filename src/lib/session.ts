@@ -9,11 +9,10 @@ import { PENDING_INVITE_KEY } from "~/lib/pairing/pendingInvite";
 import { PRIVACY_KEY } from "~/lib/privacy";
 import { PRIVACY_HINT_KEY } from "~/lib/privacyHint";
 import { PRIVATE_COUPONS_KEY } from "~/lib/privateCoupons";
-import { RECOVERY_PROMPTED_PREFIX } from "~/lib/recoveryPrompted";
 import { readLocal, removeLocal, removeLocalWhere, writeLocal } from "~/lib/storage";
 import { STARTER_HIDDEN_PREFIX } from "~/lib/starterPath";
 import { ACTIVE_REL_KEY } from "~/lib/stores/relationship";
-import { VAULT_PROMPT_HIDDEN_KEY } from "~/lib/vaultPrompt";
+import { KEEP_PROMPT_HIDDEN_KEY, VAULT_PROMPT_HIDDEN_KEY } from "~/lib/vaultPrompt";
 import { KEY_REQUEST_KEY } from "~/lib/keyRequestKey";
 
 const [session, setSession] = createSignal<Session | null>(null);
@@ -177,9 +176,10 @@ export function resetStorageKeys(): { keys: string[]; prefixes: string[] } {
       DEVICE_USER_KEY,
       AUTH_INTENT_KEY,
       VAULT_PROMPT_HIDDEN_KEY,
+      KEEP_PROMPT_HIDDEN_KEY,
       KEY_REQUEST_KEY,
     ],
-    prefixes: [RECOVERY_PROMPTED_PREFIX, LAST_SEEN_PREFIX, STARTER_HIDDEN_PREFIX],
+    prefixes: [LAST_SEEN_PREFIX, STARTER_HIDDEN_PREFIX],
   };
 }
 

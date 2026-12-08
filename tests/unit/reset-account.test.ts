@@ -31,10 +31,9 @@ afterEach(() => {
 });
 
 describe("resetAccount", () => {
-  it("clears keys, pairing/recovery localStorage markers, and signs out", async () => {
+  it("clears keys, pairing localStorage markers, and signs out", async () => {
     localStorage.setItem("pair_invite_pending", "x");
     localStorage.setItem("archetype_hint", "close_friends");
-    localStorage.setItem("recovery_prompted:r1", "1");
     localStorage.setItem("theme", "dark"); // unrelated — must survive
 
     const { resetAccount } = await import("~/lib/session");
@@ -46,7 +45,16 @@ describe("resetAccount", () => {
     expect(signOut).toHaveBeenCalledWith({ scope: "local" });
     expect(localStorage.getItem("pair_invite_pending")).toBeNull();
     expect(localStorage.getItem("archetype_hint")).toBeNull();
-    expect(localStorage.getItem("recovery_prompted:r1")).toBeNull();
+    expect(localStorage.getItem("theme")).toBe("dark");
+  });
+
+  it("dropRetiredKeys removes old recovery_prompted markers only (PRD-62)", async () => {
+    localStorage.setItem("recovery_prompted:r1", "1");
+    localStorage.setItem("recovery_prompted:r2", "1");
+    localStorage.setItem("theme", "dark");
+    const { dropRetiredKeys } = await import("~/lib/retiredKeys");
+    dropRetiredKeys();
+    expect(localStorage.length).toBe(1);
     expect(localStorage.getItem("theme")).toBe("dark");
   });
 
@@ -63,7 +71,8 @@ describe("resetAccount", () => {
         "privacy_hint_seen",
       ]),
     );
-    expect(prefixes).toEqual(expect.arrayContaining(["recovery_prompted:", "last_seen:", "starter_hidden:"]));
+    expect(prefixes).toEqual(expect.arrayContaining(["last_seen:", "starter_hidden:"]));
+    expect(prefixes).not.toContain("recovery_prompted:"); // retired (PRD-62)
     for (const k of keys) localStorage.setItem(k, "x");
     for (const p of prefixes) localStorage.setItem(`${p}r1`, "x");
     localStorage.setItem("theme", "dark");

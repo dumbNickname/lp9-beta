@@ -13,7 +13,6 @@ const HOME = import.meta.env.BASE_URL || "/";
 interface Props {
   myName: string;
   partnerName: string | null;
-  relationshipId: string;
   onBack: () => void;
   onNewPair: () => void;
 }
@@ -73,7 +72,7 @@ export default function SettingsPage(props: Props) {
         </div>
       </section>
 
-      <DeviceSettings relationshipId={props.relationshipId} />
+      <DeviceSettings />
 
       <section class="card settings-panel" aria-labelledby="about-title">
         <h2 id="about-title" class="templates-title">About</h2>

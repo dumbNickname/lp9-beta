@@ -1,4 +1,5 @@
 import { createEffect, createMemo, createSignal, Show } from "solid-js";
+import { isAnonymous } from "~/lib/session";
 import { HeartRow } from "~/components/HeartIcon";
 import { COMMENT_MAX } from "~/lib/crypto/comments";
 import { friendlyPointsError } from "~/lib/data/points";
@@ -20,7 +21,7 @@ interface Props {
   partnerName: string;
   onEdit: (text: string) => Promise<void>;
   onUndo: () => Promise<void>;
-  onRestoreKey: () => void;
+  onUnlock: () => void;
   isNew?: boolean;
 }
 
@@ -132,10 +133,13 @@ export default function HeartNote(props: Props) {
               when={!props.item.locked}
               fallback={
                 <p class="note-placeholder">
-                  Comment locked on this device.{" "}
-                  <button type="button" class="link-button" onClick={() => props.onRestoreKey()}>
-                    Unlock
-                  </button>
+                  Comment locked on this device.
+                  <Show when={!isAnonymous()}>
+                    {" "}
+                    <button type="button" class="link-button" onClick={() => props.onUnlock()}>
+                      Unlock
+                    </button>
+                  </Show>
                 </p>
               }
             >

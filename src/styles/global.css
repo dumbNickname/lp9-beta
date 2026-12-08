@@ -629,7 +629,7 @@ button.link-button:not(p *) {
   }
 }
 
-/* --- Pairing / recovery (existing) ------------------------------------- */
+/* --- Pairing (existing) ------------------------------------------------ */
 
 .pair-flow-actions {
   display: flex;
@@ -971,6 +971,13 @@ button.link-button:not(p *) {
 .pair-sub {
   margin: 0;
   font-size: var(--text-xs);
+}
+
+/* Actions, not words in a sentence: full tap height. */
+.pair-sub .link-button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
 }
 
 .pair-edit {
@@ -3222,93 +3229,6 @@ button.veil--coupon {
   background-color: transparent;
   min-block-size: 4.5rem;
   padding: var(--space-3);
-}
-
-/* --- Recovery prompt (visual) ------------------------------------------ */
-
-.recovery-password {
-  text-align: center;
-}
-
-.recovery-password--set {
-  background-color: var(--color-surface);
-  border: var(--border-thin);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
-  padding: var(--space-4);
-  margin-block: var(--space-3) var(--space-4);
-  animation: fade-up 320ms var(--ease);
-}
-
-.recovery-password label,
-.recovery-password .error {
-  text-align: start;
-}
-
-.recovery-password .pair-flow-actions {
-  justify-content: center;
-}
-
-.recovery-art {
-  display: grid;
-  place-items: center;
-  inline-size: 3.5rem;
-  block-size: 3.5rem;
-  margin: 0 auto var(--space-3);
-  border-radius: 50%;
-  background-color: var(--world-mine-soft);
-  color: var(--world-mine);
-  font-size: 1.6rem;
-}
-
-.recovery-facts {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--space-3);
-  display: grid;
-  gap: var(--space-2);
-  text-align: start;
-}
-
-.recovery-facts li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--color-fg);
-}
-
-.recovery-fact-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  inline-size: 1.9rem;
-  block-size: 1.9rem;
-  border-radius: 50%;
-  font-weight: 700;
-}
-
-.recovery-fact-icon--ok {
-  background-color: var(--world-theirs-soft);
-  color: var(--world-theirs);
-}
-
-.recovery-fact-icon--warn {
-  background-color: var(--world-mine-soft);
-  color: var(--world-mine);
-}
-
-.recovery-more {
-  text-align: start;
-  margin-block-end: var(--space-3);
-  font-size: var(--text-sm);
-}
-
-.recovery-more summary {
-  cursor: pointer;
-  color: var(--color-link);
-  font-weight: 500;
-  margin-block-end: var(--space-2);
 }
 
 /* --- Composer: send + heart burst -------------------------------------- */

@@ -2,7 +2,6 @@ import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const getKey = vi.fn();
-const getRelationshipWrap = vi.fn();
 const resetAccount = vi.fn(() => Promise.resolve());
 let anonymous = true;
 
@@ -11,10 +10,6 @@ vi.mock("~/lib/supabase", () => ({
   getSupabase: vi.fn(),
 }));
 vi.mock("~/lib/crypto/keystore", () => ({ getKey: (id: string) => getKey(id), putKey: vi.fn() }));
-vi.mock("~/lib/data/relationship", () => ({
-  getRelationshipWrap: (id: string) => getRelationshipWrap(id),
-  setRecoveryPassword: vi.fn(),
-}));
 vi.mock("~/lib/session", () => ({
   resetAccount: () => resetAccount(),
   isAnonymous: () => anonymous,
@@ -88,50 +83,39 @@ describe("lastSeen", () => {
 });
 
 describe("DeviceSettings", () => {
-  it("shows recovery status and resets after confirm", async () => {
+  it("no recovery password row; resets after confirm (PRD-62)", async () => {
     // Earlier tests reset modules; the portal needs the same Solid instance
     // as the renderer, so take render/screen from the current registry.
     const { fireEvent, render, screen, waitFor, within } = await import("@solidjs/testing-library");
     getKey.mockResolvedValue({});
-    getRelationshipWrap.mockResolvedValue(null);
     const { default: ConfirmHost } = await import("~/components/ConfirmSheet");
     const DeviceSettings = (await import("~/components/DeviceSettings")).default;
     const reload = vi.fn();
     Object.defineProperty(window, "location", { value: { ...window.location, reload }, configurable: true });
     const { getByRole, findByText } = render(() => (
       <>
-        <DeviceSettings relationshipId="r1" />
+        <DeviceSettings />
         <ConfirmHost />
       </>
     ));
-    expect(await findByText(/Not set/)).toBeInTheDocument();
-    expect(getByRole("button", { name: "Set" })).toBeInTheDocument();
+    expect(await findByText(/without an account/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/recovery password/i);
     fireEvent.click(getByRole("button", { name: "Reset device" }));
     fireEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Reset device" }));
     await waitFor(() => expect(resetAccount).toHaveBeenCalled());
-  });
-
-  it("offers unlock when password set but key missing", async () => {
-    getKey.mockResolvedValue(null);
-    getRelationshipWrap.mockResolvedValue({ wrapped_key_blob: new Uint8Array() });
-    const DeviceSettings = (await import("~/components/DeviceSettings")).default;
-    const { findByRole, findByText } = render(() => <DeviceSettings relationshipId="r1" />);
-    expect(await findByText(/Set — you can unlock/)).toBeInTheDocument();
-    expect(await findByRole("button", { name: "Unlock notes" })).toBeInTheDocument();
   });
 
   it("signed in: offers sign out instead of reset (D-59.5)", async () => {
     anonymous = false;
     const { fireEvent, render, screen, waitFor, within } = await import("@solidjs/testing-library");
     getKey.mockResolvedValue({});
-    getRelationshipWrap.mockResolvedValue(null);
     const { default: ConfirmHost } = await import("~/components/ConfirmSheet");
     const DeviceSettings = (await import("~/components/DeviceSettings")).default;
     const reload = vi.fn();
     Object.defineProperty(window, "location", { value: { ...window.location, reload }, configurable: true });
     const { container } = render(() => (
       <>
-        <DeviceSettings relationshipId="r1" />
+        <DeviceSettings />
         <ConfirmHost />
       </>
     ));

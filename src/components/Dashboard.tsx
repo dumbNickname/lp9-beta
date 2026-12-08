@@ -13,12 +13,12 @@ import Together from "~/components/Together";
 import { hideStarter, starterDone, starterHidden, starterState } from "~/lib/starterPath";
 import { almanacUnlocked, garlandUnlocked, jarUnlocked, weekWarmth } from "~/lib/together";
 import PairBadge from "~/components/PairBadge";
-import RecoveryPassword from "~/components/RecoveryPassword";
+import KeepCard from "~/components/KeepCard";
 import SettingsPage from "~/components/SettingsPage";
 import VaultCard from "~/components/VaultCard";
 import ApproveRequest from "~/components/ApproveRequest";
 import UnlockRequest from "~/components/UnlockRequest";
-import { keysTick, vaultStatus } from "~/lib/stores/vault";
+import { keysTick } from "~/lib/stores/vault";
 import GuidePage from "~/components/GuidePage";
 import TabBar, { type Page, type Tab, readPage, readTab, writeTab } from "~/components/TabBar";
 import { createFetched } from "~/lib/createFetched";
@@ -82,7 +82,11 @@ export default function Dashboard(props: Props) {
   const pairs = () =>
     relationships().map((r) => ({ id: r.id, partnerName: pairNames()?.get(r.id) ?? "…" }));
 
-  const [restoring, setRestoring] = createSignal(false);
+  // Locked notes point at the unlock cards at the top of Give.
+  const showUnlock = () => {
+    if (tab() !== "give") selectTab("give");
+    queueMicrotask(() => document.getElementById("unlock-notes")?.scrollIntoView({ block: "start", behavior: "smooth" }));
+  };
 
   // Mounted fresh per relationship (keyed in routes/app.tsx): clear the
   // previous pair's module-level store data before fetching (PRD-43).
@@ -216,7 +220,6 @@ export default function Dashboard(props: Props) {
         <SettingsPage
           myName={props.displayName}
           partnerName={partnerNameRes() ?? null}
-          relationshipId={props.relationship.id}
           onBack={closePage}
           onNewPair={() => setAddingPartner(true)}
         />
@@ -244,25 +247,6 @@ export default function Dashboard(props: Props) {
       {/* Another device asks this one for note keys (PRD-61): any tab. */}
       <ApproveRequest relationshipId={props.relationship.id} partnerName={partnerNameRes() ?? null} />
 
-      {/* Locked notes on a signed-in device: the passkey opens them. */}
-      <Show when={restoring() && vaultStatus() === "locked"}>
-        <VaultCard place="pair" />
-      </Show>
-      <Show when={restoring()}>
-        <div class="card">
-          <RecoveryPassword
-            mode="restore"
-            relationshipId={props.relationship.id}
-            onDone={() => {
-              setRestoring(false);
-              void refreshPoints(props.relationship.id, props.userId);
-            }}
-          />
-          <button type="button" class="quiet small" onClick={() => setRestoring(false)}>
-            Cancel
-          </button>
-        </div>
-      </Show>
 
       <Show when={!settings() && tab() === "give"}>
         <div id="panel-give" role="tabpanel" aria-labelledby="tab-give" class="world world--give">
@@ -270,12 +254,15 @@ export default function Dashboard(props: Props) {
             <p class="eyebrow greeting">
               {greeting()}, {props.displayName}.
             </p>
-            <VaultCard place="home" />
-            <UnlockRequest
-              relationshipId={props.relationship.id}
-              partnerName={partnerNameRes() ?? null}
-              pairLocked={hasCommentKey() === false}
-            />
+            <div id="unlock-notes" class="unlock-slot">
+              <KeepCard onSignIn={() => openPage("settings")} />
+              <VaultCard place="home" />
+              <UnlockRequest
+                relationshipId={props.relationship.id}
+                partnerName={partnerNameRes() ?? null}
+                pairLocked={hasCommentKey() === false}
+              />
+            </div>
             <Show when={pointsLoaded() && couponsLoaded() && !starterOff() && !starterDone(starter())}>
               <StarterPath
                 state={starter()}
@@ -298,7 +285,7 @@ export default function Dashboard(props: Props) {
               userId={props.userId}
               partnerName={partnerName()}
               hasKey={hasCommentKey() !== false}
-              onRestoreKey={() => setRestoring(true)}
+              onUnlock={showUnlock}
             />
             <Show when={garlandUnlocked(feed())}>
               <Garland feed={feed()} userId={props.userId} partnerName={partnerName()} />
@@ -324,7 +311,7 @@ export default function Dashboard(props: Props) {
               relationshipId={props.relationship.id}
               userId={props.userId}
               partnerName={partnerName()}
-              onRestoreKey={() => setRestoring(true)}
+              onUnlock={showUnlock}
               onOpenGuide={() => openPage("guide")}
             />
           </div>

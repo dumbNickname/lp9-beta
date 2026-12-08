@@ -418,6 +418,10 @@ the partner missed it (because they didn't have their phone, etc.).
   code covers both keys, so no one (the server included) can swap one
   unseen. Received pair keys must open a note the partner wrote; a
   partner hands over only the shared pair key.
+- **Amended 2026-12-08 (PRD-62, built):** the recovery password below
+  is removed (RPC and columns dropped, no migration path). Anonymous
+  users have no recovery: a lost device means lost notes; the app asks
+  them to sign in instead. The rest of this section is history.
 - **Decision:** **Recovery enabled via user-set password.** Applies to
   both anonymous and logged-in users — login does NOT help with key
   recovery (the key was never on the server).

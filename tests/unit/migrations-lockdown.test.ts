@@ -105,14 +105,6 @@ describe("explicit table grants (0016)", () => {
 });
 
 describe("security audit follow-ups (0017)", () => {
-  it("set_recovery_password validates blob, salt, iterations and algo", () => {
-    const at = all.lastIndexOf("create or replace function public.set_recovery_password(");
-    const fn = all.slice(at, all.indexOf("$$;", at));
-    expect(fn).toContain("octet_length(p_wrapped_blob) not between 28 and 256");
-    expect(fn).toContain("octet_length(p_salt) not between 16 and 64");
-    expect(fn).toContain("p_iterations not between 100000 and 5000000");
-    expect(fn).toContain("p_algo is distinct from 'pbkdf2-sha256'");
-  });
   it("future functions get no PUBLIC execute (global default, not per schema)", () => {
     expect(all).toContain("alter default privileges for role postgres revoke execute on functions from public;");
   });
@@ -262,6 +254,16 @@ describe("unlock by approval (0021, PRD-61)", () => {
     ]) {
       expect(all).toContain(`revoke execute on function public.${sig} from public, anon`);
       expect(all).toContain(`grant execute on function public.${sig} to authenticated`);
+    }
+  });
+});
+
+describe("recovery password retired (0022, PRD-62)", () => {
+  const sql = readFileSync(resolve(dir, "0022_retire_recovery_password.sql"), "utf8").toLowerCase();
+  it("drops the RPC and the four wrap columns", () => {
+    expect(sql).toContain("drop function if exists public.set_recovery_password(uuid, bytea, bytea, int, text)");
+    for (const c of ["wrapped_key_blob", "wrap_salt", "wrap_iterations", "wrap_algo"]) {
+      expect(sql).toContain(`drop column if exists ${c}`);
     }
   });
 });

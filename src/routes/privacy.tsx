@@ -5,7 +5,7 @@ const BASE = import.meta.env.BASE_URL || "/";
 const POINTS = [
   {
     title: "Your notes are end-to-end encrypted.",
-    body: "Note text is encrypted on your device. The key is shared only between the two of you. We never see it unlocked: with a recovery password we keep only a locked copy that your password opens.",
+    body: "Note text is encrypted on your device. The key is shared only between the two of you. We never see it unlocked: if you sign in and save a passkey, we keep only a locked copy that your passkey opens.",
   },
   {
     title: "Some things are not encrypted.",

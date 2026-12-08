@@ -11,7 +11,7 @@ import {
 
 // Inviter's tab was in the background while the partner joined, so the
 // PairFlow poll never moved the key; a store refresh must do it, or the
-// inviter is asked for a recovery password that doesn't exist yet.
+// inviter's notes stay locked on the new pair.
 beforeEach(async () => {
   const { IDBFactory } = await import("fake-indexeddb");
   globalThis.indexedDB = new IDBFactory();

@@ -75,8 +75,10 @@ page shell where pairs give hearts, wish and claim.
   pair first: the waiting-screen poll or any later refresh. Background
   tabs freeze the poll, so the refresh path is required.
 - Both sides see a full-screen "paired" moment (with a one-tap
-  notifications ask that opens the browser prompt), then the optional
-  recovery-password prompt. Permission is never requested on load.
+  notifications ask that opens the browser prompt). Permission is never
+  requested on load. There is no recovery password (PRD-62): Give's top
+  slot carries the keep-your-account card (anonymous) or the passkey
+  and approval cards (signed in); locked notes link there.
 - Relationship kinds (§6c): picked on the invite screen (any mix, at
   least one, remembered per device for the next invite), edited by
   either partner in Settings > Pairs; the first pick is the archetype
@@ -110,7 +112,7 @@ page shell where pairs give hearts, wish and claim.
   redirect this device started.
 - Google's logo keeps its brand colours (the one exception to tokens).
 - Passkey vault (PRD-60, §12b): signed-in only. The vault store's
-  sync runs on every pair refresh, user change and recovery restore;
+  sync runs on every pair refresh and user change;
   it pulls missing pair keys and pushes missing wraps, and stops before
   any write once a newer run or another user takes over. The vault key
   shares the keystore (slot per user) so the device wipe clears it.

@@ -39,7 +39,7 @@ users one place to see and remove their passkeys and signed-in devices
 
 ## Data model impact
 
-- Migration `0023_retire_recovery_password.sql`: drop the RPC and the
+- Migration `0022_retire_recovery_password.sql`: drop the RPC and the
   four columns.
 - RPCs (security definer, empty search path, own rows only):
   `vault_remove_passkey(credential_id)`; `my_sessions()` (id, user
@@ -71,3 +71,20 @@ can't be listed or removed.
 ## Decisions
 
 - **D-62.1** Remove completely, no migration path (owner, 2026-12-08).
+- **D-62.2** Two steps (agent, owner asked for the old parts gone
+  first): the removal ships first, the devices list after.
+- **D-62.3** The pairing follow-up for anonymous users is a small
+  "Keep this on any device" card at the top of Give (Sign in opens
+  Settings, "Not now" hides it per device), not a sheet after the
+  paired moment. Signed-in users get the passkey card there already.
+- **D-62.4** Locked notes link to that top slot ("unlock notes") only
+  when signed in; anonymous users have no way to unlock, so no link.
+
+## Dev notes
+
+- Step 1 (removal): component, warning, crypto helper, data calls,
+  prompted markers (dropped on load by a retired-keys helper outside
+  the session module, which many tests mock), Settings row, privacy
+  fact, CSS, and their tests. Migration 0022 drops the RPC and the
+  four columns.
+

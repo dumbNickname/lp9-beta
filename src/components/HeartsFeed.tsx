@@ -15,7 +15,7 @@ interface Props {
   relationshipId: string;
   userId: string;
   partnerName: string;
-  onRestoreKey: () => void;
+  onUnlock: () => void;
   onOpenGuide?: () => void;
 }
 
@@ -71,7 +71,7 @@ export default function HeartsFeed(props: Props) {
                   editHeartComment(props.relationshipId, props.userId, item.id, text)
                 }
                 onUndo={() => undoHearts(props.relationshipId, props.userId, item.id)}
-                onRestoreKey={props.onRestoreKey}
+                onUnlock={props.onUnlock}
               />
             )}
           </For>

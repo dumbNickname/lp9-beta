@@ -62,6 +62,10 @@ one PRD at a time, test, and get independent code and security reviews.
   is being asked for (who, which scope); "verified by
   opening a note" must name whose note. Solid 2: `onCleanup` inside
   `onSettled` throws; return the cleanup instead.
+- **PRD-62 step 1:** recovery password removed everywhere (prompt,
+  Settings row, restore, copy, crypto, data calls, markers dropped on
+  load; migration 0022 drops the RPC and columns). Anonymous users get
+  a "Keep this on any device" card on Give. Devices list next.
 - **Real-device walk (PRD-60 + PRD-61), beta, signed in:** see the
   owner checklist given in chat on 2026-12-08; record results here.
 

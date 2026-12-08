@@ -6,8 +6,9 @@
 ## Where we are
 
 - **Built and live** (anonymous mode, single project, GH Pages + Supabase):
-  - pairing (QR / invite link / confirm), E2E-encrypted notes,
-    password-wrapped key recovery;
+  - pairing (QR / invite link / confirm), E2E-encrypted notes; keys
+    follow a signed-in user by passkey or approval (no recovery
+    password since PRD-62);
   - hearts: composer, timeline, edit 24 h / undo 5 min, balance;
   - wishes (coupons): add / approve / gently decline / retire, starter
     ideas, per-device private flag;
@@ -53,9 +54,10 @@
    (Google + email code, passkey vault, own-device / partner approval,
    recovery password removed). Build in order; status in `PROGRESS.md`.
    PRD-59 (sign-in), PRD-60 (passkey key vault, migration 0020) and
-   PRD-61 (unlock by approval, migration 0021) are dev-done; next
-   PRD-62 (retire the recovery password, devices list, passkey
-   removal; migrations from 0022). Then write a PRD for Google's own sign-in window so the
+   PRD-61 (unlock by approval, migration 0021) are dev-done. PRD-62
+   is in progress: the recovery password is gone (migration 0022);
+   left: Settings "Your devices" (passkeys with Remove, signed-in
+   sessions with Sign out; migrations from 0023). Then write a PRD for Google's own sign-in window so the
    consent screen shows our domain, not Supabase's (`IDEAS.md`, "Own
    domain on the Google sign-in screen", option 1).
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /

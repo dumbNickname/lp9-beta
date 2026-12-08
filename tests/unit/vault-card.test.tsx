@@ -29,7 +29,7 @@ vi.mock("~/lib/stores/vault", async () => {
   };
 });
 
-async function card(place: "home" | "settings" | "pair", status: string) {
+async function card(place: "home" | "settings", status: string) {
   const store = (await import("~/lib/stores/vault")) as unknown as { __set: (s: string) => void };
   store.__set(status);
   const VaultCard = (await import("~/components/VaultCard")).default;
@@ -68,11 +68,8 @@ describe("VaultCard (PRD-60)", () => {
     expect(screen.getByRole("button", { name: "Add another passkey" })).toBeTruthy();
   });
 
-  it("pair: unlock only when locked", async () => {
-    const a = await card("pair", "none");
-    expect(a.container.textContent).toBe("");
-    a.unmount();
-    await card("pair", "locked");
+  it("home: locked shows Use passkey", async () => {
+    await card("home", "locked");
     expect(screen.getByRole("button", { name: "Use passkey" })).toBeTruthy();
   });
 

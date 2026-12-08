@@ -9,6 +9,16 @@
 > ratified or changed, move the rationale into `DESIGN.md`/the PRD and
 > trim the entry here.
 
+## Accounts: retire recovery password (PRD-62) 2026-12-08
+
+Rationale in the PRD.
+
+### D-62.2 Removal ships before the devices list
+
+### D-62.3 Anonymous pairing follow-up is a dismissible "Keep this on any device" card on Give
+
+### D-62.4 Locked-note "unlock" link only when signed in
+
 ## Accounts: unlock by approval (PRD-61) 2026-12-08
 
 Rationale in the PRD.
