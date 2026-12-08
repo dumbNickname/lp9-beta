@@ -5,7 +5,7 @@ import type { AuthFailure } from "~/lib/account";
 import { authNotice, setAuthNotice } from "~/lib/session";
 
 const TEXT = {
-  linked: "Account saved. Sign in with Google on any device to get your pairs.",
+  linked: "Account saved. You're signed in with Google.",
   signed_in: "Signed in. Welcome back.",
   new_account:
     "No account used that Google address yet, so we made a new one. Signed in.",
