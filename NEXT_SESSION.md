@@ -113,7 +113,10 @@
 - Sign-in (PRD-59): set up Google OAuth + Supabase per
   `docs/sign-in-setup.md` (beta, then prod), then on a phone: link
   Google, sign in on a second device, email code, sign out, and the
-  "to check once" item in that guide.
+  "to check once" item in that guide. Beta fully set up (Google +
+  email code). Prod: Google client set; templates are locked until
+  custom SMTP (Resend), so set SMTP + code template + CAPTCHA before
+  releasing sign-in to production.
 - Push: none (steps 1–4 done).
 - Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.

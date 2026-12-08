@@ -50,7 +50,10 @@ environment keeps them apart):
 The app signs in with a typed 6-digit code, not a link (D-59.7), so
 the mail must show the code.
 
-Supabase -> Authentication -> Emails -> Templates:
+Supabase -> Authentication -> Emails -> Templates. Some projects
+(newer ones) only allow editing templates once custom SMTP is set
+(step 3); their default mail holds a link, not a code, so email sign-in
+there waits for SMTP.
 
 1. **Magic link** (used for email sign-in) and **Change email address**
    (used when an anonymous account adds its email). Put the code in
