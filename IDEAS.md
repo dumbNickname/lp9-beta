@@ -29,12 +29,6 @@ Owner direction: anonymous mode is a temporary home, not an account.
   could otherwise mail codes to strangers. Needs the app to pass the
   token (PRD-59 guide, step C4).
 
-## Sitemap and robots.txt
-
-The public pages (home, privacy, terms, guides) have no `sitemap.xml`
-or `robots.txt`. Add both at build (keep `/app` out of the sitemap),
-then submit the sitemap in Google Search Console.
-
 ## Own domain on the Google sign-in screen
 
 Google's consent screen names the redirect domain (`<ref>.supabase.co`).

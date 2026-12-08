@@ -33,6 +33,9 @@ separate Supabase project. Neither Supabase project pauses.
   build time; the page title, app bar and manifest follow it.
 - D-57.8 Prod is quiet until launch (Phase 9): full app works, but
   `noindex` (meta + `robots.txt` disallow). Beta always `noindex`.
+  Launch switch: set `INDEX_SITE_URL=https://endeary.com` on the
+  production post-build step (robots allows public pages, sitemap,
+  meta stripped; `/app` stays noindex). Never on beta.
 - D-57.9 Prod gets its own VAPID key pair and webhook secret; beta keys
   never reach prod.
 - D-57.10 Prod build values live in a GitHub **environment**

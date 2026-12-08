@@ -508,3 +508,12 @@ Align the code.
   extra "Write to" button); friends look recolours links and focus
   rings teal; starter step 3 caption "waiting". Kept: Send looks
   disabled until an amount is picked (it is disabled).
+
+## Sign-in setup and launch indexing switch
+
+- Owner set up Google sign-in (one Google project, beta + prod clients;
+  published) and email codes on beta. Prod email templates are locked
+  until custom SMTP (EU sender next). Search Console verified.
+- Post-build gained a launch switch: `INDEX_SITE_URL` opens the public
+  pages to indexing with a sitemap; unset keeps disallow-all (default,
+  D-57.8). Unit test runs the script on a fixture.
