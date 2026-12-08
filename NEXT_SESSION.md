@@ -114,7 +114,7 @@
   `docs/sign-in-setup.md` (beta, then prod), then on a phone: link
   Google, sign in on a second device, email code, sign out, and the
   "to check once" item in that guide. Beta fully set up (Google +
-  email code). Prod: Google client set; templates are locked until
+  email code). Prod: Google client set; Google app published (In production); templates are locked until
   custom SMTP. Next owner step: EU SMTP sender with a free tier (e.g.
   Brevo or Mailjet; SMTP key, not a password) on both projects, then
   the code template (prod) and CAPTCHA, before releasing sign-in to
