@@ -24,18 +24,20 @@ Supabase dashboard -> project -> Authentication:
 
 ## B. Google Cloud OAuth client
 
-Google Cloud console (one project for Endeary is fine; one client per
-environment keeps them apart):
+Google Cloud console: one project, one web client per environment.
+Audience, branding and test users are per project, so both sites
+share them.
 
-1. **Google Auth Platform -> Branding:** app name (Endeary / Endeary
-   beta), support email, logo optional, home page `<site>`, privacy
-   `<site>/privacy`, terms `<site>/terms`, authorised domain (the
-   site's domain; for beta `workers.dev` cannot be verified, so keep
-   beta in test mode).
-2. **Audience:** External. Beta: stay in **Testing** and add the test
-   Google accounts (max 100). Production: **Publish** when the full
-   privacy text is live; only basic scopes, so no security review,
-   but Google may ask for brand verification.
+1. **Google Auth Platform -> Branding:** app name `Endeary`, support
+   email, no logo (a logo triggers brand verification), home page
+   `https://endeary.com`, privacy `/privacy`, terms `/terms`.
+   Authorised domains: `endeary.com` and both Supabase project domains
+   (`<ref>.supabase.co`).
+2. **Audience:** External. Stay in **Testing** (only listed test
+   Google accounts, max 100) until the full privacy text is live and
+   sign-in is released to production; then **Publish**. Only basic
+   scopes, so no security review. Publishing opens Google sign-in on
+   beta too (beta is reachable by its address anyway).
 3. **Data access / scopes:** `openid`, `email`, `profile` only.
 4. **Clients -> Create client -> Web application.**
    - Authorised JavaScript origins: `<site>`.
