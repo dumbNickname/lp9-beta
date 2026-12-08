@@ -118,7 +118,9 @@
   custom SMTP. Next owner step: EU SMTP sender with a free tier (e.g.
   Brevo or Mailjet; SMTP key, not a password) on both projects, then
   the code template (prod) and CAPTCHA, before releasing sign-in to
-  production (`docs/sign-in-setup.md` C3-C4).
+  production (`docs/sign-in-setup.md` C3-C4). Also: verify
+  `endeary.com` in Google Search Console (DNS TXT at OVH, domain
+  property) and submit the sitemap.
 - Push: none (steps 1–4 done).
 - Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.
