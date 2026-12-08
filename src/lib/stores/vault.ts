@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { APP_NAME } from "~/constants";
-import { generateKey } from "~/lib/crypto/aes";
+import { generateKey, uuidBytes } from "~/lib/crypto/aes";
 import { getKey, getVaultKey, putKey, putVaultKey } from "~/lib/crypto/keystore";
 import { createPasskey, evaluatePrf, PasskeyError } from "~/lib/crypto/passkey";
 import {
@@ -49,9 +49,6 @@ export function platformLabel(ua = typeof navigator === "undefined" ? "" : navig
   if (os && browser) return `${browser} on ${os}`;
   return os || browser || "Passkey";
 }
-
-const uuidBytes = (id: string) =>
-  Uint8Array.from(id.replace(/-/g, "").match(/../g) ?? [], (h) => parseInt(h, 16));
 
 function signedInUser() {
   const u = user();
@@ -175,6 +172,11 @@ export async function unlockWithPasskey(): Promise<void> {
     await putVaultKey(u.id, vaultKey);
     void touchVaultPasskey(credentialId).catch(() => undefined);
   });
+}
+
+// Keys stored by another path (approval): re-decrypt notes and recount.
+export function keysArrived(): void {
+  setKeysTick((n) => n + 1);
 }
 
 export { vaultStatus, missingKeys, heldKeys, keysTick };

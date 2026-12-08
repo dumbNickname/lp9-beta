@@ -191,3 +191,77 @@ describe("passkey key vault (0020, PRD-60)", () => {
     expect(all).not.toMatch(/grant [^;]* on table [^;]*public\.vault_\w+[^;]* to [^;]*anon/);
   });
 });
+
+describe("unlock by approval (0021, PRD-61)", () => {
+  const fnBody = (name: string) => {
+    const at = all.lastIndexOf(`create function public.${name}(`);
+    return all.slice(at, all.indexOf("$$;", at));
+  };
+  it("key_requests: RLS on, select only, no write policies, anon gets nothing", () => {
+    expect(all).toContain("alter table public.key_requests enable row level security");
+    expect(all).not.toMatch(/on public\.key_requests for (insert|update|delete|all)/);
+    expect(all).toContain("grant select on table public.key_requests to authenticated");
+    expect(all).not.toMatch(/grant [^;]* on table public\.key_requests to [^;]*anon/);
+  });
+  it("partners see only requests of active pairs", () => {
+    const at = all.indexOf('create policy "own or active pair key requests"');
+    expect(all.slice(at, all.indexOf(";", at))).toContain("r.status = 'active'");
+  });
+  it("helpers locked; create needs a signed-in, non-anonymous caller", () => {
+    for (const sig of ["key_request_helper_ok(uuid, uuid)", "key_request_for_helper(uuid)"]) {
+      expect(all).toContain(`revoke execute on function public.${sig} from public, anon, authenticated`);
+    }
+    expect(fnBody("create_key_request")).toContain("v_user uuid := public.vault_caller()");
+    expect(fnBody("key_request_helper_ok")).toContain("auth.uid() <> p_requester");
+  });
+  it("create: commitment only, safe label, membership, rate and open limits, push throttle", () => {
+    const c = fnBody("create_key_request");
+    expect(c).toContain("octet_length(p_commitment) <> 32");
+    expect(c).toContain("p_label !~ '^[a-za-z0-9 ._()/+-]{1,40}$'");
+    expect(c).toContain("r.status = 'active'");
+    expect(c).toContain("pg_advisory_xact_lock(hashtext('key_requests:' || v_user::text))");
+    expect(c).toContain("created_at > now() - interval '1 hour') >= 6");
+    expect(c).toContain("status in ('open', 'begun', 'revealed', 'answered')) >= 3");
+    expect(c).toContain("created_at > now() - interval '15 minutes'");
+    expect(c.indexOf("pg_advisory_xact_lock")).toBeLessThan(c.indexOf("too many requests"));
+    expect(c).not.toContain("device_pubkey");
+    expect(c.indexOf("insert into public.key_requests")).toBeLessThan(c.indexOf("push_event"));
+  });
+  it("begin/answer/deny lock the requester first and check scope", () => {
+    const h = fnBody("key_request_for_helper");
+    expect(h.indexOf("pg_advisory_xact_lock")).toBeLessThan(h.indexOf("for update"));
+    expect(h).toContain("coalesce(public.key_request_helper_ok(v_req.requester, v_req.relationship_id), false)");
+    expect(h).toContain("if not found");
+    for (const fn of ["begin_key_request", "answer_key_request", "deny_key_request"]) {
+      expect(fnBody(fn)).toContain("public.key_request_for_helper(p_id)");
+    }
+  });
+  it("steps in order: begin from open only, several per scope locks, reveal checks the commitment", () => {
+    const b = fnBody("begin_key_request");
+    expect(b).toContain("v_req.status <> 'open'");
+    expect(b).toContain("relationship_id is not distinct from v_req.relationship_id");
+    expect(b).toContain("> 1 then raise exception 'several requests'");
+    const r = fnBody("reveal_key_request");
+    expect(r).toContain("requester = auth.uid() and status = 'begun'");
+    expect(r).toContain("commitment = sha256(p_pubkey || p_nonce)");
+    const a = fnBody("answer_key_request");
+    expect(a).toContain("v_req.status <> 'revealed'");
+    expect(a).toContain("v_req.responder is distinct from auth.uid()");
+    const f = fnBody("finish_key_request");
+    expect(f).toContain("requester = auth.uid()");
+    expect(f).toContain("sealed_payload = null");
+  });
+  it("RPC grants: authenticated only", () => {
+    for (const sig of [
+      "create_key_request(uuid, bytea, text)",
+      "begin_key_request(uuid, bytea)",
+      "reveal_key_request(uuid, bytea, bytea)",
+      "answer_key_request(uuid, bytea)",
+      "deny_key_request(uuid)",
+      "finish_key_request(uuid)",
+    ]) {
+      expect(all).toContain(`revoke execute on function public.${sig} from public, anon`);
+      expect(all).toContain(`grant execute on function public.${sig} to authenticated`);
+    }
+  });
+});

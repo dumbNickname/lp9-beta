@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decrypt, encrypt, exportKeyRaw, generateKey } from "~/lib/crypto/aes";
 import {
-  HKDF_INFO,
+  VAULT_HKDF_INFO,
   openKey,
   pairContext,
   passkeyContext,
@@ -15,7 +15,7 @@ const prf = (fill: number) => new Uint8Array(32).fill(fill);
 
 describe("crypto/vault (PRD-60)", () => {
   it("pins the HKDF info and sizes", () => {
-    expect(HKDF_INFO).toBe("endeary-vault-v1");
+    expect(VAULT_HKDF_INFO).toBe("endeary-vault-v1");
     expect(PRF_SALT_BYTES).toBe(32);
     expect(WRAP_BYTES).toBe(60);
   });

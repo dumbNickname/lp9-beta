@@ -5,7 +5,7 @@ import { exportKeyRaw, importKeyRaw } from "~/lib/crypto/aes";
 // server stores only salts and `iv || ciphertext` blobs.
 
 export const PRF_SALT_BYTES = 32;
-export const HKDF_INFO = "endeary-vault-v1";
+export const VAULT_HKDF_INFO = "endeary-vault-v1";
 const IV_BYTES = 12;
 // iv (12) + raw AES-256 key (32) + GCM tag (16).
 export const WRAP_BYTES = 60;
@@ -17,7 +17,7 @@ const utf8 = (s: string) => new TextEncoder().encode(s);
 export async function prfWrappingKey(prfOutput: Uint8Array): Promise<CryptoKey> {
   const material = await crypto.subtle.importKey("raw", prfOutput, "HKDF", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(
-    { name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: utf8(HKDF_INFO) },
+    { name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: utf8(VAULT_HKDF_INFO) },
     material,
     { name: "AES-GCM", length: 256 },
     false,

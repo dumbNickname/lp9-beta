@@ -5013,3 +5013,29 @@ button.signin-google {
 .vault-actions button {
   min-block-size: 2.75rem;
 }
+
+/* Unlock by approval (PRD-61): the 4-icon code. */
+.unlock-code {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0 0;
+}
+
+.unlock-code li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-radius: var(--radius);
+  background-color: var(--w-soft, var(--world-give-soft));
+  color: var(--w, var(--world-give));
+  font-size: var(--text-sm);
+}
+
+.unlock-code-icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+}

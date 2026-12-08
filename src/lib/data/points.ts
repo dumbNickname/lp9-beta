@@ -55,6 +55,26 @@ export async function listReceivedAmounts(
   return ((data ?? []) as { amount: number }[]).map((r) => r.amount);
 }
 
+// Newest note the partner wrote, to check a received key opens it
+// (PRD-61): someone holding this user's session can't write one.
+export async function latestPartnerNote(
+  relId: string,
+  userId: string,
+): Promise<EncryptedComment | null> {
+  const { data, error } = await supabase
+    .from("points")
+    .select("comment_ciphertext, comment_iv")
+    .eq("relationship_id", relId)
+    .neq("giver_id", userId)
+    .not("comment_ciphertext", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error) throw error;
+  const row = data?.[0] as { comment_ciphertext: unknown; comment_iv: unknown } | undefined;
+  if (!row || row.comment_iv == null) return null;
+  return { ciphertext: byteaToBytes(row.comment_ciphertext), iv: byteaToBytes(row.comment_iv) };
+}
+
 export async function givePoints(
   relId: string,
   amount: HeartAmount,

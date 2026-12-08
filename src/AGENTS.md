@@ -116,6 +116,15 @@ page shell where pairs give hearts, wish and claim.
   shares the keystore (slot per user) so the device wipe clears it.
   Pair keys arriving bump a tick that re-decrypts notes. PRF output and
   raw keys never leave the browser.
+- Unlock by approval (PRD-61): commit, then reveal; the code covers
+  requester, scope, both devices' keys and the nonce. The asking device
+  pins the first approver key it sees and opens answers only with it;
+  the approver pins the commitment, requester and scope it saw before
+  posting its key, and seals by those, never by the current row. Every received
+  key is checked before any write (own-device keys must open a
+  partner-written note). Network errors leave a request as it is; only
+  failed checks close it. The approver card sits above the tabs; the
+  approver's key lives in memory only.
 
 **Privacy mode** (§15c)
 - Off by default, remembered per device. One eye switch in the app bar

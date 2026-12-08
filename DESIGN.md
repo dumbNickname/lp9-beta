@@ -411,6 +411,13 @@ the partner missed it (because they didn't have their phone, etc.).
   AES-GCM with AAD binding user + passkey or user + pair. The server
   stores only salts and blobs; pair wraps are insert-only. Anonymous
   users keep the password below until PRD-62.
+- **Amended 2026-12-08 (PRD-61, built):** without a passkey, the user's
+  other device or the partner hands keys over after both screens show
+  the same 4 icons. Commit, then reveal: the new device commits to its
+  key, the approver posts its key, then the new device reveals; the
+  code covers both keys, so no one (the server included) can swap one
+  unseen. Received pair keys must open a note the partner wrote; a
+  partner hands over only the shared pair key.
 - **Decision:** **Recovery enabled via user-set password.** Applies to
   both anonymous and logged-in users — login does NOT help with key
   recovery (the key was never on the server).

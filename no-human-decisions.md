@@ -9,6 +9,26 @@
 > ratified or changed, move the rationale into `DESIGN.md`/the PRD and
 > trim the entry here.
 
+## Accounts: unlock by approval (PRD-61) 2026-12-08
+
+Rationale in the PRD.
+
+### D-61.3 Commit-then-reveal code; approver taps "Show pictures" first
+
+### D-61.4 Own-device keys must open a partner-written note; partner answers only for the asked pair
+
+### D-61.5 Limits: 3 live, 6 per hour, several lock per scope, push once per pair per 15 min
+
+### D-61.6 Own device sends all pair keys plus the vault key
+
+### D-61.7 Approver card above the tabs; polling only while visible
+
+### D-61.8 Approver key in memory only (reload: deny and ask again)
+
+### D-61.9 Device label ASCII whitelist
+
+### D-61.10 Denial of service by whoever writes rows accepted
+
 ## Accounts: passkey vault (PRD-60) 2026-12-08
 
 ### D-60.8 Recovery prompt stays until the vault is ready on this device

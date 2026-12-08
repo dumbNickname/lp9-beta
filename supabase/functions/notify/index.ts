@@ -17,6 +17,7 @@ const COPY: Record<string, { title: string; body: string; path: string; tag: str
   cancelled: { title: "A plan was cancelled", body: "Hearts were returned.", path: "app", tag: "claim" },
   auto_refunded: { title: "Hearts returned", body: "A claim waited 14 days with no answer.", path: "app#mine", tag: "claim" },
   nudge: { title: "A gentle reminder", body: "A coupon is waiting for your answer.", path: "app#theirs", tag: "claim" },
+  unlock_help: { title: "Your partner asks for help", body: "Open the app to unlock their notes on a new device.", path: "app", tag: "unlock" },
   test: { title: "Notifications are on", body: "You'll hear from us gently.", path: "app#settings", tag: "test" },
 };
 

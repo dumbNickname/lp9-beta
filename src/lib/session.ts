@@ -14,6 +14,7 @@ import { readLocal, removeLocal, removeLocalWhere, writeLocal } from "~/lib/stor
 import { STARTER_HIDDEN_PREFIX } from "~/lib/starterPath";
 import { ACTIVE_REL_KEY } from "~/lib/stores/relationship";
 import { VAULT_PROMPT_HIDDEN_KEY } from "~/lib/vaultPrompt";
+import { KEY_REQUEST_KEY } from "~/lib/keyRequestKey";
 
 const [session, setSession] = createSignal<Session | null>(null);
 const [user, setUser] = createSignal<User | null>(null);
@@ -176,6 +177,7 @@ export function resetStorageKeys(): { keys: string[]; prefixes: string[] } {
       DEVICE_USER_KEY,
       AUTH_INTENT_KEY,
       VAULT_PROMPT_HIDDEN_KEY,
+      KEY_REQUEST_KEY,
     ],
     prefixes: [RECOVERY_PROMPTED_PREFIX, LAST_SEEN_PREFIX, STARTER_HIDDEN_PREFIX],
   };

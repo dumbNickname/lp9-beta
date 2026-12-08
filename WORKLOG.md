@@ -37,6 +37,33 @@ one PRD at a time, test, and get independent code and security reviews.
 - **Look at:** passkey set-up and unlock on iPhone Safari, Android
   Chrome and desktop Chrome with a signed-in beta account; a synced
   passkey on a second device (CDP can't copy PRF secrets).
+- **PRD-61 built:** unlock by approval. The new device asks "my other
+  device" or the partner; the approver taps "Show pictures", both
+  screens show 4 named icons, "They match" seals the keys end to end.
+  Migration 0021, push kind `unlock_help`.
+- **Reviews found:** the first code (request id + device key) could be
+  ground out offline by whoever writes rows, and the answer wasn't tied
+  to the approver (now commit-then-reveal over both keys); a session
+  thief could plant their own pair key via a note written as the user
+  (keys now must open a partner-written note); unlimited
+  create/finish loops and pushes (now rate limit and push throttle);
+  answer raced create (advisory lock); ex-partners could read rows
+  (active pairs only); look-alike labels (ASCII whitelist). Code:
+  network errors discarded good answers, overlapping checks, approver
+  cards remounting each refresh, stale refreshes, partner "several"
+  lock they couldn't clear (now per scope).
+- **Second security review:** the approver now pins the commitment
+  it saw before posting its key, and the code binds requester and
+  scope; the server helper refuses a vanished row; the partner push
+  goes after the insert; a device no longer lists its own pair request.
+- **Learned:** a short matching code only helps if neither side (nor
+  the server) can choose its key after seeing the other's, and both
+  sides pin what they saw before committing; it must also cover what
+  is being asked for (who, which scope); "verified by
+  opening a note" must name whose note. Solid 2: `onCleanup` inside
+  `onSettled` throws; return the cleanup instead.
+- **Real-device walk (PRD-60 + PRD-61), beta, signed in:** see the
+  owner checklist given in chat on 2026-12-08; record results here.
 
 ## Session: production DNS (PRD-57 Part E)
 

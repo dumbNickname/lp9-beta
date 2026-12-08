@@ -16,6 +16,8 @@ import PairBadge from "~/components/PairBadge";
 import RecoveryPassword from "~/components/RecoveryPassword";
 import SettingsPage from "~/components/SettingsPage";
 import VaultCard from "~/components/VaultCard";
+import ApproveRequest from "~/components/ApproveRequest";
+import UnlockRequest from "~/components/UnlockRequest";
 import { keysTick, vaultStatus } from "~/lib/stores/vault";
 import GuidePage from "~/components/GuidePage";
 import TabBar, { type Page, type Tab, readPage, readTab, writeTab } from "~/components/TabBar";
@@ -239,6 +241,9 @@ export default function Dashboard(props: Props) {
         </div>
       </Show>
 
+      {/* Another device asks this one for note keys (PRD-61): any tab. */}
+      <ApproveRequest relationshipId={props.relationship.id} partnerName={partnerNameRes() ?? null} />
+
       {/* Locked notes on a signed-in device: the passkey opens them. */}
       <Show when={restoring() && vaultStatus() === "locked"}>
         <VaultCard place="pair" />
@@ -266,6 +271,11 @@ export default function Dashboard(props: Props) {
               {greeting()}, {props.displayName}.
             </p>
             <VaultCard place="home" />
+            <UnlockRequest
+              relationshipId={props.relationship.id}
+              partnerName={partnerNameRes() ?? null}
+              pairLocked={hasCommentKey() === false}
+            />
             <Show when={pointsLoaded() && couponsLoaded() && !starterOff() && !starterDone(starter())}>
               <StarterPath
                 state={starter()}
