@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const getKey = vi.fn();
 const getRelationshipWrap = vi.fn();
 const resetAccount = vi.fn(() => Promise.resolve());
+let anonymous = true;
 
 vi.mock("~/lib/supabase", () => ({
   supabase: { from: vi.fn(), rpc: vi.fn(), auth: { getUser: vi.fn() } },
@@ -14,10 +15,14 @@ vi.mock("~/lib/data/relationship", () => ({
   getRelationshipWrap: (id: string) => getRelationshipWrap(id),
   setRecoveryPassword: vi.fn(),
 }));
-vi.mock("~/lib/session", () => ({ resetAccount: () => resetAccount() }));
+vi.mock("~/lib/session", () => ({
+  resetAccount: () => resetAccount(),
+  isAnonymous: () => anonymous,
+}));
 
 beforeEach(() => {
   localStorage.clear();
+  anonymous = true;
 });
 afterEach(() => {
   cleanup();
@@ -113,5 +118,32 @@ describe("DeviceSettings", () => {
     const { findByRole, findByText } = render(() => <DeviceSettings relationshipId="r1" />);
     expect(await findByText(/Set — you can unlock/)).toBeInTheDocument();
     expect(await findByRole("button", { name: "Unlock notes" })).toBeInTheDocument();
+  });
+
+  it("signed in: offers sign out instead of reset (D-59.5)", async () => {
+    anonymous = false;
+    const { fireEvent, render, screen, waitFor, within } = await import("@solidjs/testing-library");
+    getKey.mockResolvedValue({});
+    getRelationshipWrap.mockResolvedValue(null);
+    const { default: ConfirmHost } = await import("~/components/ConfirmSheet");
+    const DeviceSettings = (await import("~/components/DeviceSettings")).default;
+    const reload = vi.fn();
+    Object.defineProperty(window, "location", { value: { ...window.location, reload }, configurable: true });
+    const { container } = render(() => (
+      <>
+        <DeviceSettings relationshipId="r1" />
+        <ConfirmHost />
+      </>
+    ));
+    const view = within(container);
+    expect(view.queryByRole("button", { name: "Reset device" })).toBeNull();
+    expect(view.queryByText(/without an account/)).toBeNull();
+    fireEvent.click(view.getByRole("button", { name: "Sign out on this device" }));
+    // An earlier test's host may still be mounted; both show the one sheet.
+    const sheet = (await screen.findAllByRole("alertdialog")).at(-1)!;
+    expect(within(sheet).getByText(/account and pairs stay saved/i)).toBeInTheDocument();
+    fireEvent.click(within(sheet).getByRole("button", { name: "Sign out" }));
+    await waitFor(() => expect(resetAccount).toHaveBeenCalled());
+    await waitFor(() => expect(reload).toHaveBeenCalled());
   });
 });

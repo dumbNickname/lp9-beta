@@ -24,6 +24,10 @@ Owner direction: anonymous mode is a temporary home, not an account.
   must the device keep for that, and what does the partner see.
 - Logging in later upgrades the same anonymous user in place, so no
   data transfer is needed.
+- CAPTCHA (Cloudflare Turnstile) on anonymous sign-in and email-code
+  sends before custom SMTP raises the mail limit: free anonymous users
+  could otherwise mail codes to strangers. Needs the app to pass the
+  token (PRD-59 guide, step C4).
 
 ## Parked: endeary.pl redirect
 
@@ -43,17 +47,14 @@ free OVH hosting takes only its own domain. When needed, via GitHub Pages:
   `.pl` nameservers to a free Cloudflare zone (copy MX/SPF, move DNSSEC)
   and add a Redirect Rule.
 
-## Parked: email + account linking
+## Parked: email notifications
 
-Thinking so far, to pick up when Phase 6 resumes:
-- **Anonymous users have no email.** Email notifications (§8) require
-  linking an identity first. Google OAuth (`linkIdentity`) keeps
-  `auth.uid()` (§3) and needs the `/privacy` + `/terms` content (§11d)
-  plus the Google Cloud OAuth client (owner action).
-- **Alternative that fits anonymous mode:** magic-link email linking
-  (`updateUser({ email })`) — no Google, and one field. But
-  Supabase's built-in SMTP is rate-limited (a few/hour) and meant for
-  auth mail; it's fine for linking, not for notifications.
+Account linking is now PRD-59..62 (Google + email code, passkey vault,
+approval). Thinking so far, to pick up when Phase 6 resumes:
+- **Only kept accounts have an email.** Email notifications (§8) need
+  PRD-59 first.
+- Supabase's built-in SMTP is rate-limited (a few/hour) and meant for
+  auth mail; fine for sign-in links, not for notifications.
 - **Transactional mail** (claim / accepted / declined / daily hearts):
   a Supabase Edge Function + Resend (free tier ~3k/mo), triggered by a
   DB webhook on `coupon_claims` status changes, plus a daily cron
@@ -63,8 +64,6 @@ Thinking so far, to pick up when Phase 6 resumes:
   answered your coupon, open the app".
 - **Cheaper interim:** in-app "new since last visit" dots (no email),
   and the Web Share API to ping the partner via WhatsApp etc. manually.
-- **Multi-device** also depends on linking (§10); the key comes via
-  recovery password (already built).
 
 ## Discussed with owner
 
@@ -214,10 +213,9 @@ Each idea: a short line, then options. Nothing here is decided.
 - Daily prompt served from a table (owner edits without a release),
   same prompt for both partners that day.
 - Push digest: one gentle push a day max, content-free.
-- Lazy jobs to cron: auto-refund, reminders, invite cleanup.
+- Lazy jobs to cron: auto-refund, reminders, invite cleanup, deleting unpaired anonymous users left behind by a sign-in switch (D-59.3).
 - Encrypted backup export (JSON + key file) and import.
-- Account linking (email / passkey) so anonymous users survive
-  device loss (see "Anonymous users are temporary").
+- Account linking: now PRD-59..62.
 - Abuse limits per pair (rate limits on invites, hearts per minute).
 - Anonymous usage counters (no content): pairs active per week, to
   learn what is used. Options: opt-in only; drop if it feels creepy.

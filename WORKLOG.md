@@ -4,6 +4,25 @@ Log of autonomous work sessions: owner brief, findings, decisions, what
 to look at. Product rules live in `DESIGN.md`; open agent choices in
 `no-human-decisions.md`.
 
+## Session: accounts and devices (PRD-59..62)
+
+**Brief:** replace the per-pair recovery password with kept accounts
+(Google or email code); pairs and note keys follow the person. Build
+one PRD at a time, test, and get independent code and security reviews.
+- **Planned (owner grilled):** four PRDs: sign-in, passkey key vault,
+  own-device / partner approval with a 4-icon code match, retire the
+  recovery password + devices list. DESIGN §3/§10/§12b amended.
+- **PRD-59 built:** sign-in panel, Account card, onboarding entry,
+  return notices, per-device sign out, device user marker.
+- **Reviews found:** sign out was global (now local scope); another
+  user's session via the auth listener skipped the wipe (now wipes and
+  reloads); crafted error links raised notices (now need a started
+  redirect); Google sign-in can create a new account (now said);
+  privacy fact incomplete (rewritten); email abuse once custom SMTP
+  is on (CAPTCHA step in the guide).
+- **Look at:** Google + email flows on a real phone once the dashboards
+  are set up.
+
 ## Session: production DNS (PRD-57 Part E)
 
 **Brief:** point `endeary.com` at GitHub Pages via the `ovhcloud` CLI,

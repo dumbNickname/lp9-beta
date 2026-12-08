@@ -12,6 +12,9 @@ let relationshipLoadingValue = false;
 
 vi.mock("~/lib/supabase", () => ({ getSupabase: vi.fn() }));
 vi.mock("~/lib/session", () => ({
+  isAnonymous: () => true,
+  authNotice: () => null,
+  setAuthNotice: () => {},
   loading: () => sessionLoadingValue,
   user: () => userValue,
 }));

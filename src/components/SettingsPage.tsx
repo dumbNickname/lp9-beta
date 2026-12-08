@@ -1,3 +1,4 @@
+import AccountCard from "~/components/AccountCard";
 import DeviceSettings from "~/components/DeviceSettings";
 import InstallApp from "~/components/InstallApp";
 import NotificationsCard from "~/components/NotificationsCard";
@@ -27,6 +28,8 @@ export default function SettingsPage(props: Props) {
         </button>
         <h1 class="settings-title">Settings</h1>
       </div>
+
+      <AccountCard />
 
       <section class="card settings-panel" aria-labelledby="you-title">
         <h2 id="you-title" class="templates-title">You</h2>

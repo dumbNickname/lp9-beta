@@ -4,8 +4,10 @@ import { initial, NAME_MAX } from "~/components/PairBadge";
 import { peekPairCode } from "~/lib/data/relationship";
 import { parseInvitePayload } from "~/lib/pairing/qr";
 import { pendingJoin, setJoinConfirmed } from "~/lib/pairing/pendingJoin";
+import { isAnonymous } from "~/lib/session";
 import { saveProfile, refreshProfile } from "~/lib/stores/profile";
 import Callout from "~/components/Callout";
+import SignInPanel from "~/components/SignInPanel";
 import { createFetched } from "~/lib/createFetched";
 
 const LOCALES = [
@@ -19,6 +21,7 @@ export default function Onboarding() {
   const [locale, setLocale] = createSignal<"en" | "pl" | "de">("en");
   const [submitting, setSubmitting] = createSignal(false);
   const [error, setError] = createSignal("");
+  const [signingIn, setSigningIn] = createSignal(false);
 
   // Arrived through an invite link: show who is waiting, skip the
   // relationship question (the inviter already chose it).
@@ -60,92 +63,111 @@ export default function Onboarding() {
   };
 
   return (
-    <form class="onboarding" onSubmit={handleSubmit}>
-      <div class="onboarding-art" aria-hidden="true">
+    <>
+      <form class="onboarding" onSubmit={handleSubmit}>
+        <div class="onboarding-art" aria-hidden="true">
+          <Show
+            when={joining()}
+            fallback={
+              <span class="onboarding-hearts">
+                <HeartIcon filled class="onboarding-heart onboarding-heart--a" />
+                <HeartIcon filled class="onboarding-heart onboarding-heart--b" />
+                <HeartIcon filled class="onboarding-heart onboarding-heart--c" />
+              </span>
+            }
+          >
+            <span class="pair-avatars onboarding-invite-avatars">
+              <span class="avatar avatar--me">{initial(name() || "?")}</span>
+              <span class="avatar-heart">
+                <HeartIcon filled />
+              </span>
+              <span class="avatar avatar--partner">{initial(inviterName() ?? "?")}</span>
+            </span>
+          </Show>
+        </div>
+
         <Show
           when={joining()}
           fallback={
-            <span class="onboarding-hearts">
-              <HeartIcon filled class="onboarding-heart onboarding-heart--a" />
-              <HeartIcon filled class="onboarding-heart onboarding-heart--b" />
-              <HeartIcon filled class="onboarding-heart onboarding-heart--c" />
-            </span>
+            <>
+              <h2 class="onboarding-title">
+                Notice the small things. <em>Tell them.</em>
+              </h2>
+              <p class="onboarding-lede">Hearts and short notes for your person.</p>
+            </>
           }
         >
-          <span class="pair-avatars onboarding-invite-avatars">
-            <span class="avatar avatar--me">{initial(name() || "?")}</span>
-            <span class="avatar-heart">
-              <HeartIcon filled />
-            </span>
-            <span class="avatar avatar--partner">{initial(inviterName() ?? "?")}</span>
-          </span>
+          <p class="eyebrow">You're invited</p>
+          <h2 class="onboarding-title">
+            <Show when={inviterName()} fallback={<>Opening your invite…</>}>
+              <em>{inviterName()}</em> is waiting for you
+            </Show>
+          </h2>
         </Show>
-      </div>
 
-      <Show
-        when={joining()}
-        fallback={
-          <>
-            <h2 class="onboarding-title">
-              Notice the small things. <em>Tell them.</em>
-            </h2>
-            <p class="onboarding-lede">Hearts and short notes for your person.</p>
-          </>
-        }
-      >
-        <p class="eyebrow">You're invited</p>
-        <h2 class="onboarding-title">
-          <Show when={inviterName()} fallback={<>Opening your invite…</>}>
-            <em>{inviterName()}</em> is waiting for you
-          </Show>
-        </h2>
-      </Show>
-
-      <label class="onboarding-name">
-        <span>Your name</span>
-        <input
-          type="text"
-          value={name()}
-          onInput={(e) => setName(e.currentTarget.value)}
-          maxlength={NAME_MAX}
-          required
-          autocomplete="given-name"
-          placeholder={joining() ? "So they know it's you" : "How your partner will see you"}
-          aria-label="Display name"
-        />
-      </label>
-
-      <Show when={error()}>
-        <p class="error" role="alert">{error()}</p>
-      </Show>
-
-      <button type="submit" class="onboarding-go" disabled={submitting()}>
-        {submitting()
-          ? "Saving..."
-          : joining() && inviterName()
-            ? `Join ${inviterName()}`
-            : "Continue"}
-      </button>
-
-      <div class="onboarding-foot">
-        <label class="onboarding-lang">
-          <span class="visually-hidden">Language</span>
-          <select
-            value={locale()}
-            onChange={(e) => setLocale(e.currentTarget.value as "en" | "pl" | "de")}
-          >
-            <For each={LOCALES}>
-              {(l) => <option value={l.value}>{l.label}</option>}
-            </For>
-          </select>
+        <label class="onboarding-name">
+          <span>Your name</span>
+          <input
+            type="text"
+            value={name()}
+            onInput={(e) => setName(e.currentTarget.value)}
+            maxlength={NAME_MAX}
+            required
+            autocomplete="given-name"
+            placeholder={joining() ? "So they know it's you" : "How your partner will see you"}
+            aria-label="Display name"
+          />
         </label>
-        <Callout variant="info">
-          <p class="onboarding-note">
-            No sign-up needed. Without linking an account, you cannot recover
-            your data if you clear your browser or switch devices.
-          </p>
-        </Callout>
-      </div>
-    </form>
+
+        <Show when={error()}>
+          <p class="error" role="alert">{error()}</p>
+        </Show>
+
+        <button type="submit" class="onboarding-go" disabled={submitting()}>
+          {submitting()
+            ? "Saving..."
+            : joining() && inviterName()
+              ? `Join ${inviterName()}`
+              : "Continue"}
+        </button>
+
+        <div class="onboarding-foot">
+          <label class="onboarding-lang">
+            <span class="visually-hidden">Language</span>
+            <select
+              value={locale()}
+              onChange={(e) => setLocale(e.currentTarget.value as "en" | "pl" | "de")}
+            >
+              <For each={LOCALES}>
+                {(l) => <option value={l.value}>{l.label}</option>}
+              </For>
+            </select>
+          </label>
+          <Callout variant="info">
+            <p class="onboarding-note">
+              No sign-up needed. Without linking an account, you cannot recover
+              your data if you clear your browser or switch devices.
+            </p>
+          </Callout>
+        </div>
+      </form>
+      {/* Hidden while an invite key is held in memory (D-59.4), and for a
+          signed-in user who has no profile yet. */}
+      <Show when={!pendingJoin() && isAnonymous()}>
+        <div class="onboarding-signin">
+          <Show
+            when={signingIn()}
+            fallback={
+              <button type="button" class="quiet small" onClick={() => setSigningIn(true)}>
+                I already have an account
+              </button>
+            }
+          >
+            <p class="settings-value">Sign in to the account you already have.</p>
+            <SignInPanel intent="signin" />
+          </Show>
+        </div>
+      </Show>
+    </>
   );
 }

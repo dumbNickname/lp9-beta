@@ -99,6 +99,7 @@ label {
 }
 
 input[type="text"],
+input[type="email"],
 input[type="password"],
 input[type="date"],
 select,
@@ -4871,4 +4872,85 @@ button.kind-option[aria-pressed="true"] {
   .daily-face {
     transition: rotate 0.6s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
+}
+
+/* ======================================================================
+   PRD-59 sign-in: Google button, email code, account card
+   ====================================================================== */
+
+.signin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+
+.signin-choices,
+.signin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.signin-panel button,
+.settings-panel > button.quiet.small,
+.onboarding-signin button,
+.auth-notice button {
+  min-block-size: 2.75rem;
+}
+
+/* Google's own button look: neutral surface, brand logo, never accent. */
+button.signin-google {
+  color: var(--color-fg);
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.google-logo {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  flex: none;
+}
+
+.signin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.signin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.signin-field input {
+  max-inline-size: 22rem;
+  min-block-size: 2.75rem;
+}
+
+.signin-error .error {
+  margin: 0;
+}
+
+.account-signed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.onboarding-signin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  text-align: center;
+}
+
+.auth-notice {
+  margin-block-end: var(--space-3);
 }

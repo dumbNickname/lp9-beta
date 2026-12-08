@@ -20,7 +20,8 @@ export function getSupabase(): SupabaseClient {
     );
   }
 
-  instance = createClient(url, key);
+  // PKCE: Google returns a one-time `?code=`, never tokens in the URL.
+  instance = createClient(url, key, { auth: { flowType: "pkce" } });
   return instance;
 }
 

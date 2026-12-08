@@ -100,7 +100,7 @@ Product name: **Endeary** (`endeary.com`, `endeary.pl`; `DESIGN.md`
 - `IDEAS.md` — backlog; promote to a PRD before building.
 - `REVIEW.md` — ranked review findings.
 - `HANDOFF.md` — historical roadmap; loses to DESIGN/PROGRESS.
-- `docs/` — setup guides (production + beta, push). `LICENSE` (AGPL-3.0+), `TRADEMARK.md`.
+- `docs/` — setup guides (production + beta, push, sign-in). `LICENSE` (AGPL-3.0+), `TRADEMARK.md`.
 
 AGENTS.md files hold operating rules; they do not replace `DESIGN.md`.
 Docs describe ideas, contracts and where things live, not code lines.
@@ -190,11 +190,11 @@ Docs describe ideas, contracts and where things live, not code lines.
 - Edge Functions deploy only when declared in the Supabase config;
   their secrets live in the dashboard.
 - Prerender runs without `VITE_*` env: never read them at module load.
-- Git remote is `origin`; `git rebase --continue` needs `GIT_EDITOR=true`.
-- Gitleaks installer is x86_64 only; this machine is ARM, so the
-  pre-commit hook has no scanner. Before pushing, scan with the ARM
-  build of the pinned version (from the release, checksum-checked) in
-  `/tmp/opencode`.
+- Git remote name varies by clone (`origin` or `beta`; check `git remote -v`); `git rebase --continue` needs `GIT_EDITOR=true`.
+- Gitleaks installer is x86_64 only. The machine's CPU has changed
+  before (check `uname -m`); on ARM the pre-commit hook has no
+  scanner, so scan with the matching build of the pinned version (from
+  the release, checksum-checked) in `/tmp/opencode` before pushing.
 - Gitleaks: low-entropy fakes don't trip it; high-entropy fixtures need
   an inline allow marker; publishable-looking test strings trip it.
 - Tests: no `indexedDB` in jsdom (use fake-indexeddb, fresh per test);

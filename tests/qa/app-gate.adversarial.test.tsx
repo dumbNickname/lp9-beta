@@ -22,6 +22,9 @@ vi.mock("~/lib/supabase", () => ({
 }));
 
 vi.mock("~/lib/session", () => ({
+  isAnonymous: () => true,
+  authNotice: () => null,
+  setAuthNotice: () => {},
   loading: () => sessionLoadingValue,
   user: () => userValue,
   session: () => null,

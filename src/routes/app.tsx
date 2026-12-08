@@ -26,6 +26,8 @@ import RecoveryPassword from "~/components/RecoveryPassword";
 import ConfirmHost from "~/components/ConfirmSheet";
 import Dashboard from "~/components/Dashboard";
 import AppLoading from "~/components/AppLoading";
+import AccountCard from "~/components/AccountCard";
+import AuthNoticeBar from "~/components/AuthNoticeBar";
 import DeviceSettings from "~/components/DeviceSettings";
 import { markRecoveryPrompted, wasRecoveryPrompted } from "~/lib/recoveryPrompted";
 
@@ -89,6 +91,9 @@ export default function AppShell() {
       <Show when={firstLoading()}>
         <AppLoading />
       </Show>
+      <Show when={!firstLoading()}>
+        <AuthNoticeBar />
+      </Show>
       <Show when={!sessionLoading() && user() && fetchStarted()}>
         <Show when={!profileLoading()}>
           <Show when={profile()?.display_name} fallback={<Onboarding />}>
@@ -142,6 +147,10 @@ export default function AppShell() {
         <footer class="app-reset">
           <details class="app-reset-details">
             <summary>This device</summary>
+            {/* Onboarding has its own sign-in entry; linking needs a profile. */}
+            <Show when={profile()?.display_name}>
+              <AccountCard />
+            </Show>
             <DeviceSettings relationshipId={null} />
           </details>
         </footer>

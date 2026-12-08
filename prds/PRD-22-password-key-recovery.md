@@ -76,6 +76,9 @@ survive device loss without the server ever seeing the key or password
 - Prompt redesigned as "Keep your notes safe": two icon facts; the full
   §12b warning folded into a "How recovery works" disclosure (design
   session 2026-10-01). It appears after the full-screen "paired" moment.
+- **Superseded 2026-12-08:** removed by PRD-62; note keys follow a
+  kept account via passkey vault (PRD-60) and approval (PRD-61),
+  `DESIGN.md` §12b amendment.
 - Change and restore live in the Settings page (PRD-45, then PRD-51
   `#settings`); restore is also offered from the dashboard when notes
   are locked.

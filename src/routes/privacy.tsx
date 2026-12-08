@@ -13,7 +13,11 @@ const POINTS = [
   },
   {
     title: "No account needed.",
-    body: "The app starts an anonymous session when you open it. We do not ask for your email.",
+    body: "The app starts an anonymous session when you open it. Without signing in, we have no email or name of yours beyond the name you type.",
+  },
+  {
+    title: "Signing in is optional.",
+    body: "If you sign in with Google or an email code, our sign-in provider keeps your email address, and with Google also your Google account id, name and picture link, only to sign you in. Google handles that sign-in; codes are sent by email. Sign-in logs hold IP addresses. We never store a password.",
   },
   {
     title: "Stored in the EU.",

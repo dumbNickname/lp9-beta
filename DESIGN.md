@@ -43,6 +43,11 @@ the partner missed it (because they didn't have their phone, etc.).
   Stronger nudge after first coupon earned / ~1 week of use.
 - **Phrasing note:** Do NOT say "data is only on your device" — that's not
   true (data is on Supabase). Say "you cannot recover it without an account."
+- **Amended 2026-12-08 (owner):** providers are **Google and a
+  passwordless email code** (typed, not a link); the app never stores passwords. Linking
+  keeps `auth.uid()`. Signing in on a device that has its own anonymous
+  user switches accounts, never merges (warn first if that user has a
+  pair). PRD-59.
 
 ### 4. Pairing model: **Multiple 1-to-1 relationships per user, ship single-pair UI first**
 - **Decision:** Data model supports a user being in many independent 1-to-1
@@ -341,6 +346,9 @@ the partner missed it (because they didn't have their phone, etc.).
 - **Note:** pairing two anonymous users on different devices (the QR pair
   flow) is a separate concern and works fine — pairing is between *users*,
   not devices.
+- **Amended 2026-12-08 (owner):** a kept account (Google or email code)
+  brings all pairs, hearts and wishes to any device; note keys follow
+  by passkey or approval (§12b amendment).
 
 ### 11. SEO / SSG split — routing structure
 
@@ -421,6 +429,18 @@ the partner missed it (because they didn't have their phone, etc.).
   Without this, even logged-in users lose comments on device loss /
   IndexedDB eviction. The cost is ~half a day and one extra column group
   on `relationship`.
+- **Superseded 2026-12-08 (owner):** the per-pair recovery password is
+  removed (PRD-62; never released). Note keys now follow a kept account
+  end to end:
+  - **Passkey vault (PRD-60):** one vault key per account, wrapped by a
+    secret from a passkey (WebAuthn PRF); pair keys wrapped by the
+    vault key. One tap unlocks every pair on a new device.
+  - **Approval (PRD-61):** another own device, or the partner (who
+    holds the same pair key), sends keys to the new device over ECDH
+    after both screens show the same 4-symbol code.
+  - No password fallback. Server only ever holds wrapped or sealed
+    keys; losing every device and the passkey, with no partner to
+    approve, still means old notes are gone.
 
 #### 12c. Comment length
 - **Decision:** soft cap **200 characters**. Nudges toward brief

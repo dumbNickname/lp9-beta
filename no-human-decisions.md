@@ -9,6 +9,28 @@
 > ratified or changed, move the rationale into `DESIGN.md`/the PRD and
 > trim the entry here.
 
+## Accounts: sign-in (PRD-59) 2026-12-08
+
+### D-59.3 Left-behind anonymous user is kept
+- Not deleted at switch time (a cancelled Google consent would lose
+  it); cleanup cron is an idea.
+
+### D-59.7 Email sign-in is a typed 6-digit code, not a link
+- iOS installed app and Safari keep separate storage; a link often
+  signs in the wrong place.
+
+### D-59.8 / D-59.10 Device user marker
+- A different user's session wipes this device's keys and local state;
+  the auth listener reloads on it.
+
+### D-59.9 Google sign-in can create a new account
+- Supabase cannot refuse it; the notice says a new account was made.
+
+### D-59.11 Sign out is local; notices need a started redirect
+
+### Email messages reveal whether an address has an account
+- Kept for clear UX; Supabase's API reveals the same.
+
 ## "Us" visuals trial 2026-10-02 (owner: build all, prune later)
 
 ### D-UX.7 Shared palette, never per partner

@@ -41,8 +41,7 @@
 - **Migration 0016 (explicit table grants)** live on beta and
   smoke-verified via API; owner to click through the app once (incl.
   push subscribe). Reaches prod with the first `release` push.
-  Security audit done (0017 live); findings in `REVIEW.md`. Owner:
-  set a recovery password in the app once to confirm it still saves.
+  Security audit done (0017 live); findings in `REVIEW.md`.
 
 0. **PRD-57 production** is live on `endeary.com` (HTTPS, prod Supabase
    migrated, `notify` deployed, two-user E2E passed). Left: keep-alive
@@ -50,6 +49,11 @@
    PRD-57 merged. Next PRD: weekly prod backup (D-57.11) before real
    users. PRD-58 loading screen is live on both sites; owner checks
    heartbeat feel and dark skeleton contrast on a phone.
+0a. **Accounts and devices (PRD-59..62)**, owner decisions 2026-12-08
+   (Google + email code, passkey vault, own-device / partner approval,
+   recovery password removed). Build in order; status in `PROGRESS.md`.
+   PRD-59 (Google + email-code sign-in) is dev-done; next PRD-60
+   (passkey key vault; migrations start at 0020).
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /
    clock / words), milestone ribbon, wish stamps, week warmth on the
    live site and picks which stay (D-UX.7–10). Remove the rest.
@@ -103,6 +107,10 @@
 
 ## Owner action items
 
+- Sign-in (PRD-59): set up Google OAuth + Supabase per
+  `docs/sign-in-setup.md` (beta, then prod), then on a phone: link
+  Google, sign in on a second device, email code, sign out, and the
+  "to check once" item in that guide.
 - Push: none (steps 1–4 done).
 - Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.

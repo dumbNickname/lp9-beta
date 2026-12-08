@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const clearKeys = vi.fn(() => Promise.resolve());
-const signOut = vi.fn(() => Promise.resolve({ error: null }));
+const signOut = vi.fn<(opts?: unknown) => Promise<{ error: null }>>(() =>
+  Promise.resolve({ error: null }),
+);
 
 vi.mock("~/lib/crypto/keystore", () => ({
   clearKeys: () => clearKeys(),
@@ -13,7 +15,7 @@ vi.mock("~/lib/supabase", () => ({
       getSession: vi.fn(() => Promise.resolve({ data: { session: null } })),
       signInAnonymously: vi.fn(),
       onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
-      signOut: () => signOut(),
+      signOut: (opts?: unknown) => signOut(opts),
     },
   },
 }));
@@ -40,6 +42,8 @@ describe("resetAccount", () => {
 
     expect(clearKeys).toHaveBeenCalledOnce();
     expect(signOut).toHaveBeenCalledOnce();
+    // This device only (D-59.5): other devices stay signed in.
+    expect(signOut).toHaveBeenCalledWith({ scope: "local" });
     expect(localStorage.getItem("pair_invite_pending")).toBeNull();
     expect(localStorage.getItem("archetype_hint")).toBeNull();
     expect(localStorage.getItem("recovery_prompted:r1")).toBeNull();

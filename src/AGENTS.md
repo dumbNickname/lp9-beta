@@ -97,6 +97,19 @@ page shell where pairs give hearts, wish and claim.
   The look is remembered per device and applied by the same script, so
   a friends pair never flashes rose.
 
+**Accounts** (PRD-59, §3)
+- Anonymous first; signing in (Google or a typed email code, never a
+  password or link) is optional. "Keep" links the current user; "I
+  already have an account" switches to another (warn if this device's
+  anonymous user has a pair; never merge). PKCE only.
+- The device remembers its last user id; any other user's session
+  (redirect return, code sign-in, another tab) wipes keys and local
+  state, then reloads. Sign out is local scope and reuses that wipe.
+- Sign-in entries hide while an invite key is held (a redirect drops
+  it). Redirect results show once, in the page flow, and only for a
+  redirect this device started.
+- Google's logo keeps its brand colours (the one exception to tokens).
+
 **Privacy mode** (§15c)
 - Off by default, remembered per device. One eye switch in the app bar
   (mirrored in Settings). Veiled notes/private wishes are tappable:
