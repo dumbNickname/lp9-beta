@@ -52,8 +52,11 @@
 0a. **Accounts and devices (PRD-59..62)**, owner decisions 2026-12-08
    (Google + email code, passkey vault, own-device / partner approval,
    recovery password removed). Build in order; status in `PROGRESS.md`.
-   PRD-59 (Google + email-code sign-in) is dev-done; next PRD-60
-   (passkey key vault; migrations start at 0020).
+   PRD-59 (Google + email-code sign-in) is dev-done and Google linking
+   works on beta; next PRD-60 (passkey key vault; migrations start at
+   0020). Then write a PRD for Google's own sign-in window so the
+   consent screen shows our domain, not Supabase's (`IDEAS.md`, "Own
+   domain on the Google sign-in screen", option 1).
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /
    clock / words), milestone ribbon, wish stamps, week warmth on the
    live site and picks which stay (D-UX.7–10). Remove the rest.

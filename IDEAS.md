@@ -29,6 +29,22 @@ Owner direction: anonymous mode is a temporary home, not an account.
   could otherwise mail codes to strangers. Needs the app to pass the
   token (PRD-59 guide, step C4).
 
+## Own domain on the Google sign-in screen
+
+Google's consent screen names the redirect domain (`<ref>.supabase.co`).
+Options:
+1. **Google Identity Services (preferred, free):** the app opens
+   Google's own sign-in window, gets an ID token, and passes it to
+   Supabase (`signInWithIdToken`, `linkIdentity` with a token, nonce).
+   Google then shows the app's own address. Load Google's script only
+   on tap; test the iOS installed app (pop-ups); keep the redirect flow
+   as fallback. Dashboard: add the client ID to the Supabase Google
+   provider's authorised client IDs. Next: write it as a PRD.
+2. **Supabase custom domain** (`auth.endeary.com`): no code, but needs
+   the paid plan plus the custom-domain add-on, per project.
+3. **Google brand verification** (production): official app name, but
+   likely still names the Supabase domain; not enough alone.
+
 ## Parked: endeary.pl redirect
 
 `endeary.pl` stays on OVH parking until the Polish version. DNS alone
