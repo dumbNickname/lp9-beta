@@ -115,8 +115,10 @@
   Google, sign in on a second device, email code, sign out, and the
   "to check once" item in that guide. Beta fully set up (Google +
   email code). Prod: Google client set; templates are locked until
-  custom SMTP (Resend), so set SMTP + code template + CAPTCHA before
-  releasing sign-in to production.
+  custom SMTP. Next owner step: EU SMTP sender with a free tier (e.g.
+  Brevo or Mailjet; SMTP key, not a password) on both projects, then
+  the code template (prod) and CAPTCHA, before releasing sign-in to
+  production (`docs/sign-in-setup.md` C3-C4).
 - Push: none (steps 1–4 done).
 - Landing: look at the hero slip swap and the scroll-in worlds on a real phone.
 - Legal pages are interim (D-BR.9): full privacy policy and terms, plus a contact address, before launch.

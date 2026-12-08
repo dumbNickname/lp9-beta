@@ -66,9 +66,13 @@ there waits for SMTP.
    provider" on. Email OTP length 6. "Secure email change" can stay on
    (anonymous accounts have no old address to confirm).
 3. **Sending limits:** the built-in mailer sends only a few mails an
-   hour per project. Fine for beta. Before public launch, set a custom
-   SMTP sender (Authentication -> Emails -> SMTP, e.g. Resend) on
-   production (D-59.6).
+   hour, and on newer projects only to team members. Before real users
+   (beta testers included), set a custom SMTP sender on both projects
+   (Authentication -> Emails -> SMTP Settings, D-59.6). Pick an EU
+   provider with a free tier and revocable SMTP keys (for example
+   Brevo or Mailjet; check current limits). Verify `endeary.com` with
+   its DKIM/SPF/DMARC records at the DNS host; sender
+   `noreply@endeary.com`, name "Endeary". Never use a mailbox password.
 4. **Abuse guard, with custom SMTP:** anonymous users are free to make
    and any of them can ask for a code to any address, so a raised mail
    limit could be used to spam strangers. When custom SMTP goes on,
