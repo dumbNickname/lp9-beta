@@ -5,6 +5,7 @@ import { getMyRelationships } from "~/lib/data/relationship";
 import { adoptPendingInvite, readPendingInvite } from "~/lib/pairing/pendingInvite";
 import { user } from "~/lib/session";
 import type { Relationship } from "~/lib/data/types";
+import { syncVault } from "~/lib/stores/vault";
 
 // All active relationships + the selected one (PRD-43, DESIGN §4).
 // Selection priority: `?rel=<id>` (if mine) > remembered on this device >
@@ -94,6 +95,8 @@ export async function refreshRelationship(force = false): Promise<void> {
       return;
     }
     setRelationships(rels);
+    // Signed-in devices keep pair keys in step with the vault (PRD-60).
+    void syncVault(rels.map((r) => r.id));
     const current = selectedId();
     const keep =
       adopted ?? (current && rels.some((r) => r.id === current) ? current : null);

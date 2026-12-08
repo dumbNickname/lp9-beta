@@ -63,3 +63,9 @@ export async function hasKey(relationshipId: string): Promise<boolean> {
 export function clearKeys(): Promise<void> {
   return tx("readwrite", (s) => s.clear()).then(() => undefined);
 }
+
+// The account's vault key (PRD-60) shares the store; the device wipe on a
+// user switch clears it with the pair keys.
+const vaultSlot = (userId: string) => `vault:${userId}`;
+export const putVaultKey = (userId: string, key: CryptoKey) => putKey(vaultSlot(userId), key);
+export const getVaultKey = (userId: string) => getKey(vaultSlot(userId));

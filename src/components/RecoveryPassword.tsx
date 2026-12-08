@@ -8,6 +8,7 @@ import {
   wrapKey,
 } from "~/lib/crypto/recovery";
 import { getKey, putKey } from "~/lib/crypto/keystore";
+import { syncVault } from "~/lib/stores/vault";
 import {
   getRelationshipWrap,
   setRecoveryPassword,
@@ -88,6 +89,7 @@ export default function RecoveryPassword(props: Props) {
     );
     const key = await unwrapKey(wrap.wrapped_key_blob, wrappingKey);
     await putKey(props.relationshipId, key);
+    void syncVault();
     props.onDone?.();
   };
 

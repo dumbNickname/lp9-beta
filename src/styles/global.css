@@ -4972,3 +4972,44 @@ button.signin-google {
 .auth-notice {
   margin-block-end: var(--space-3);
 }
+
+/* Passkey vault card (PRD-60). */
+.vault-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.vault-art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--world-mine-soft);
+  color: var(--world-mine);
+  font-size: 1.25rem;
+}
+
+.vault-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-lg);
+}
+
+.vault-line,
+.vault-done {
+  margin: 0;
+  color: var(--color-muted-fg);
+}
+
+.vault-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+
+.vault-actions button {
+  min-block-size: 2.75rem;
+}

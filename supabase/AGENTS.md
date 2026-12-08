@@ -39,6 +39,9 @@ the branch-driven link between this repo and the Supabase project.
 - Config holds no secrets; seed only feeds preview databases.
 - Edge Functions deploy only when declared in config; their secrets
   live in the dashboard. They are excluded from repo typecheck/lint.
+- Passkey vault (PRD-60): vault tables hold only salts and wraps, own
+  rows readable; RPCs require a non-anonymous caller via a revoked
+  helper. Pair wraps are insert-only and need an active membership.
 - Push notifications: DB triggers call a function via pg_net with URL
   and secret from Vault, and must never fail the user's action. Owner
   setup lives in `docs/`.

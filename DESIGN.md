@@ -405,6 +405,12 @@ the partner missed it (because they didn't have their phone, etc.).
   encryption. We do real E2E or none.
 
 #### 12b. Key recovery — password-wrapped key blob
+- **Amended 2026-12-08 (PRD-60, built):** signed-in users keep note keys
+  in a passkey vault: one vault key per account, wrapped per passkey by
+  HKDF of its PRF output; every pair key wrapped by the vault key.
+  AES-GCM with AAD binding user + passkey or user + pair. The server
+  stores only salts and blobs; pair wraps are insert-only. Anonymous
+  users keep the password below until PRD-62.
 - **Decision:** **Recovery enabled via user-set password.** Applies to
   both anonymous and logged-in users — login does NOT help with key
   recovery (the key was never on the server).

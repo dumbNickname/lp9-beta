@@ -9,6 +9,18 @@
 > ratified or changed, move the rationale into `DESIGN.md`/the PRD and
 > trim the entry here.
 
+## Accounts: passkey vault (PRD-60) 2026-12-08
+
+### D-60.8 Recovery prompt stays until the vault is ready on this device
+
+### D-60.9 Only one device can start the vault (lock + "vault exists")
+
+### D-60.10 Session-thief lockout accepted until PRD-62 passkey removal
+
+### D-60.11 Vault key extractable; vault tied to the page host
+
+### D-60.12 Unlock animation and partner hint deferred
+
 ## Accounts: sign-in (PRD-59) 2026-12-08
 
 ### D-59.3 Left-behind anonymous user is kept

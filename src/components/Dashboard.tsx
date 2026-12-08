@@ -15,6 +15,8 @@ import { almanacUnlocked, garlandUnlocked, jarUnlocked, weekWarmth } from "~/lib
 import PairBadge from "~/components/PairBadge";
 import RecoveryPassword from "~/components/RecoveryPassword";
 import SettingsPage from "~/components/SettingsPage";
+import VaultCard from "~/components/VaultCard";
+import { keysTick, vaultStatus } from "~/lib/stores/vault";
 import GuidePage from "~/components/GuidePage";
 import TabBar, { type Page, type Tab, readPage, readTab, writeTab } from "~/components/TabBar";
 import { createFetched } from "~/lib/createFetched";
@@ -110,6 +112,17 @@ export default function Dashboard(props: Props) {
       (c) => c.deliverer_id === props.userId && (c.status === "pending" || c.status === "accepted"),
     ).length;
   usePointsFocusRefresh();
+  // Keys arrived from the passkey vault: decrypt the notes again.
+  // Baseline at mount: only later arrivals refresh.
+  let seenTick = keysTick();
+  createEffect(
+    () => keysTick(),
+    (tick) => {
+      if (tick === seenTick) return;
+      seenTick = tick;
+      void refreshPoints(relId(), props.userId);
+    },
+  );
 
   const balance = () => mySpendable(props.userId);
   const escrow = () => myEscrow(props.userId);
@@ -226,6 +239,10 @@ export default function Dashboard(props: Props) {
         </div>
       </Show>
 
+      {/* Locked notes on a signed-in device: the passkey opens them. */}
+      <Show when={restoring() && vaultStatus() === "locked"}>
+        <VaultCard place="pair" />
+      </Show>
       <Show when={restoring()}>
         <div class="card">
           <RecoveryPassword
@@ -248,6 +265,7 @@ export default function Dashboard(props: Props) {
             <p class="eyebrow greeting">
               {greeting()}, {props.displayName}.
             </p>
+            <VaultCard place="home" />
             <Show when={pointsLoaded() && couponsLoaded() && !starterOff() && !starterDone(starter())}>
               <StarterPath
                 state={starter()}

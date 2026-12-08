@@ -27,7 +27,7 @@ export default function AccountCard() {
               <p class="settings-value">{user()?.email}</p>
               <p class="settings-value">
                 Your pairs, hearts and wishes follow you to any device you sign in on.
-                Notes are end-to-end encrypted, so on a new device they stay locked for now.
+                Notes are end-to-end encrypted; a passkey unlocks them on a new device.
               </p>
               <p class="settings-value">To sign out, see This device below.</p>
             </div>

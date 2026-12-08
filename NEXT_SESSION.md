@@ -52,9 +52,9 @@
 0a. **Accounts and devices (PRD-59..62)**, owner decisions 2026-12-08
    (Google + email code, passkey vault, own-device / partner approval,
    recovery password removed). Build in order; status in `PROGRESS.md`.
-   PRD-59 (Google + email-code sign-in) is dev-done and Google linking
-   works on beta; next PRD-60 (passkey key vault; migrations start at
-   0020). Then write a PRD for Google's own sign-in window so the
+   PRD-59 (sign-in) and PRD-60 (passkey key vault, migration 0020)
+   are dev-done; next PRD-61 (own-device / partner approval,
+   migrations from 0021), then PRD-62. Then write a PRD for Google's own sign-in window so the
    consent screen shows our domain, not Supabase's (`IDEAS.md`, "Own
    domain on the Google sign-in screen", option 1).
 1. **"Us" visuals trial:** owner reviews garland, almanac (season /
@@ -110,6 +110,9 @@
 
 ## Owner action items
 
+- Passkey vault (PRD-60): on beta, signed in, set up a passkey on one
+  phone, then sign in on another device and tap "Use passkey"; notes
+  should open. Try iPhone Safari, Android Chrome, desktop Chrome.
 - Sign-in (PRD-59): set up Google OAuth + Supabase per
   `docs/sign-in-setup.md` (beta, then prod), then on a phone: link
   Google, sign in on a second device, email code, sign out, and the

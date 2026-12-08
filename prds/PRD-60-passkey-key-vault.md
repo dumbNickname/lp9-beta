@@ -64,7 +64,7 @@ key or a passkey secret (`DESIGN.md` §12b amendment 2026-12-08).
 - `src/lib/data/vault.ts` — new: RPC calls.
 - `src/components/VaultCard.tsx` — new: set up / unlock card.
 - Pair key producers (pairing, key move, approval) — add to vault.
-- `supabase/migrations/0021_key_vault.sql` — new.
+- `supabase/migrations/0020_key_vault.sql` — new.
 
 ## Data model impact
 
@@ -135,3 +135,35 @@ key or a passkey secret (`DESIGN.md` §12b amendment 2026-12-08).
   other passkeys.
 - **D-60.3** No server-side WebAuthn verification: the passkey never
   authenticates to the server, so there is nothing to verify.
+- **D-60.4** (owner) A signed-in device without the vault key shows the
+  unlock ("connect") card whenever a vault exists, even with no missing
+  keys; one tap gives it the vault key, uploads its own missing pair
+  keys, and it auto-adds from then on.
+- **D-60.5** (owner) No vault reset in PRD-60. When no passkey works,
+  the card points to another device or the partner (PRD-61).
+- **D-60.6** (owner) Cards: set-up card in the home flow (dismissible)
+  and always in Settings under Account; unlock card in Settings, home,
+  and inside a pair whose notes are locked.
+- **D-60.7** (owner) WebAuthn user name: the account email, or "Endeary
+  account"; RP name: the app name. Stored label: platform name from the
+  browser (e.g. "iPhone", "Chrome on Windows").
+- **D-60.8** (agent) The recovery "set" prompt after pairing stays
+  until this device's vault is ready; then the passkey card replaces it.
+  Signed-in users on browsers without PRF keep the password path.
+- **D-60.9** (agent, review) First vault is single: the add RPC takes a
+  per-user lock and, for a device starting the vault, fails with
+  "vault exists" if another device got there first; that device then
+  unlocks instead. The lock also keeps the 10-passkey cap exact.
+- **D-60.10** (agent, review) Residual risk accepted for now: a stolen
+  signed-in session can register the first passkey or fill slots and
+  plant junk pair wraps (insert-only), locking backup until PRD-62 adds
+  passkey removal from the devices list. Nothing leaks: every wrap is
+  bound by AAD and needs the vault key or PRF output to forge.
+- **D-60.11** (agent, review) The vault key stays extractable like the
+  pair keys (both are in the same store; a non-extractable vault key
+  would cost a second passkey tap when adding one, with little gain).
+  `rpId` is the page host, so beta and production keep separate vaults.
+- **D-60.12** (agent) Out of scope here: the unlock animation for
+  locked notes, and the "ask your partner / other device" hint
+  (PRD-61). Pair-level unlock is the vault card shown with the restore
+  card when a locked note's "Unlock" is tapped.

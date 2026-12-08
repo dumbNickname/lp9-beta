@@ -1,6 +1,7 @@
 import { Show, createEffect, createSignal, onSettled } from "solid-js";
 import { APP_NAME } from "~/constants";
 import { loading as sessionLoading, user } from "~/lib/session";
+import { syncVault, vaultStatus } from "~/lib/stores/vault";
 import {
   profile,
   profileLoading,
@@ -56,6 +57,9 @@ export default function AppShell() {
       if (u) {
         void refreshProfile();
         void refreshRelationship();
+        // Upgrading to a kept account keeps the same pairs: refresh the
+        // vault state now, not at the next throttled pair refresh.
+        void syncVault();
         setFetchStarted(true);
       }
     },
@@ -119,7 +123,8 @@ export default function AppShell() {
                     onDone={() => setJustPaired(null)}
                   />
                 </Show>
-                <Show when={!recoveryDone() && justPaired() !== relationship()?.id}>
+                {/* Once the passkey vault holds the keys it replaces this (D-60.8). */}
+                <Show when={vaultStatus() !== "ready" && !recoveryDone() && justPaired() !== relationship()?.id}>
                   <RecoveryPassword
                     mode="set"
                     relationshipId={relationship()!.id}

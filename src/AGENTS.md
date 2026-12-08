@@ -109,6 +109,13 @@ page shell where pairs give hearts, wish and claim.
   it). Redirect results show once, in the page flow, and only for a
   redirect this device started.
 - Google's logo keeps its brand colours (the one exception to tokens).
+- Passkey vault (PRD-60, §12b): signed-in only. The vault store's
+  sync runs on every pair refresh, user change and recovery restore;
+  it pulls missing pair keys and pushes missing wraps, and stops before
+  any write once a newer run or another user takes over. The vault key
+  shares the keystore (slot per user) so the device wipe clears it.
+  Pair keys arriving bump a tick that re-decrypts notes. PRF output and
+  raw keys never leave the browser.
 
 **Privacy mode** (§15c)
 - Off by default, remembered per device. One eye switch in the app bar

@@ -146,3 +146,48 @@ describe("push fixes (0014)", () => {
     expect(all).toContain("grant execute on function public.test_push_result() to authenticated");
   });
 });
+
+describe("passkey key vault (0020, PRD-60)", () => {
+  const fnBody = (name: string) => {
+    const at = all.lastIndexOf(`create function public.${name}(`);
+    return all.slice(at, all.indexOf("$$;", at));
+  };
+  it("vault tables: select own rows only, no write policies", () => {
+    for (const t of ["vault_passkeys", "vault_pair_keys"]) {
+      expect(all).toContain(`alter table public.${t} enable row level security`);
+      expect(all).not.toMatch(new RegExp(`on public\\.${t} for (insert|update|delete|all)`));
+    }
+    expect(all).toContain("grant select on table public.vault_passkeys, public.vault_pair_keys to authenticated");
+  });
+  it("every vault RPC goes through the signed-in, non-anonymous caller check", () => {
+    const caller = fnBody("vault_caller");
+    expect(caller).toContain("coalesce((auth.jwt() ->> 'is_anonymous')::boolean, true)");
+    expect(all).toContain("revoke execute on function public.vault_caller() from public, anon, authenticated");
+    for (const fn of ["vault_add_passkey", "vault_touch_passkey", "vault_put_pair_key"]) {
+      expect(fnBody(fn)).toContain("v_user uuid := public.vault_caller()");
+      expect(fnBody(fn)).toContain("security definer set search_path = ''");
+    }
+  });
+  it("size guards and membership check before writes", () => {
+    const add = fnBody("vault_add_passkey");
+    expect(add).toContain("octet_length(p_prf_salt) <> 32");
+    expect(add).toContain("octet_length(p_wrapped_vault_key) <> 60");
+    expect(add).toContain("char_length(btrim(p_label)) not between 1 and 60");
+    expect(add.indexOf("raise exception 'invalid label'")).toBeLessThan(add.indexOf("insert into"));
+    const put = fnBody("vault_put_pair_key");
+    expect(put).toContain("octet_length(p_wrapped_pair_key) <> 60");
+    expect(put).toContain("r.member_a = v_user or r.member_b = v_user");
+    expect(put).toContain("on conflict (user_id, relationship_id) do nothing");
+    expect(put).toContain("r.status = 'active'");
+    expect(add).toContain("pg_advisory_xact_lock(hashtext('vault:' || v_user::text))");
+    expect(add.indexOf("pg_advisory_xact_lock")).toBeLessThan(add.indexOf("raise exception 'vault exists'"));
+    expect(add.indexOf("raise exception 'vault exists'")).toBeLessThan(add.indexOf("too many passkeys"));
+  });
+  it("vault RPC grants: authenticated only, tables not exposed to anon", () => {
+    for (const sig of ["vault_add_passkey(text, bytea, bytea, text, boolean)", "vault_touch_passkey(text)", "vault_put_pair_key(uuid, bytea)"]) {
+      expect(all).toContain(`revoke execute on function public.${sig} from public, anon`);
+      expect(all).toContain(`grant execute on function public.${sig} to authenticated`);
+    }
+    expect(all).not.toMatch(/grant [^;]* on table [^;]*public\.vault_\w+[^;]* to [^;]*anon/);
+  });
+});

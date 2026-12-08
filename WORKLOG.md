@@ -22,6 +22,21 @@ one PRD at a time, test, and get independent code and security reviews.
   is on (CAPTCHA step in the guide).
 - **Look at:** Google + email flows on a real phone once the dashboards
   are set up.
+- **PRD-60 built:** passkey vault (PRF), cards on home / Settings /
+  locked notes, sync on load, focus, pairing and recovery restore;
+  migration 0020. Chromium virtual authenticator: PRF create/get,
+  exclude and no-PRF paths pass.
+- **Reviews found:** overlapping syncs could drop the note refresh and
+  a user switch mid-sync could write old keys (now checked before each
+  write); two first set-ups could split the vault (now a lock plus
+  "vault exists"); signed-in users lost the recovery prompt with no
+  replacement (kept until vault ready); Settings hid the success line;
+  no unlock next to locked notes; upgrade did not sync; empty passkey
+  list opened an open prompt; archived pairs accepted wraps; label
+  control chars. Accepted: session-thief lockout until PRD-62.
+- **Look at:** passkey set-up and unlock on iPhone Safari, Android
+  Chrome and desktop Chrome with a signed-in beta account; a synced
+  passkey on a second device (CDP can't copy PRF secrets).
 
 ## Session: production DNS (PRD-57 Part E)
 

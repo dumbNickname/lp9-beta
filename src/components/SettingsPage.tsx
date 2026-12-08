@@ -6,6 +6,7 @@ import PairBadge from "~/components/PairBadge";
 import PairKinds from "~/components/PairKinds";
 import PrivacyToggle from "~/components/PrivacyToggle";
 import ThemeToggle from "~/components/ThemeToggle";
+import VaultCard from "~/components/VaultCard";
 
 const HOME = import.meta.env.BASE_URL || "/";
 
@@ -30,6 +31,7 @@ export default function SettingsPage(props: Props) {
       </div>
 
       <AccountCard />
+      <VaultCard place="settings" />
 
       <section class="card settings-panel" aria-labelledby="you-title">
         <h2 id="you-title" class="templates-title">You</h2>

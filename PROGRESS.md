@@ -150,7 +150,7 @@ in order.
 | #  | Title                                                 | PRD                                            | Status |
 |----|-------------------------------------------------------|------------------------------------------------|--------|
 | 59 | Sign in with Google or an email code                  | `prds/PRD-59-sign-in-google-email.md`          | dev-done |
-| 60 | Passkey key vault                                     | `prds/PRD-60-passkey-key-vault.md`             | todo |
+| 60 | Passkey key vault                                     | `prds/PRD-60-passkey-key-vault.md`             | dev-done |
 | 61 | Unlock by approval (own device or partner)            | `prds/PRD-61-device-partner-approval.md`       | todo |
 | 62 | Retire recovery password; devices and passkeys list   | `prds/PRD-62-retire-recovery-device-list.md`   | todo |
 
