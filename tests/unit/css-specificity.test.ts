@@ -34,3 +34,17 @@ describe("season dots", () => {
     for (const sel of levels) expect(beats(specificity(sel), reset), sel).toBe(true);
   });
 });
+
+describe("onboarding sign-in", () => {
+  // Regression (E2E): in the centred welcome column the capped inputs
+  // and the button rows sat left of centre.
+  it("centres the capped inputs and the button rows", () => {
+    const rule = (sel: string) =>
+      [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^}]*)\}/g)].find((m) =>
+        m[1]!.split(",").map((s) => s.trim()).includes(sel),
+      )?.[2] ?? "";
+    expect(rule(".onboarding-signin .signin-field input")).toMatch(/margin-inline:\s*auto/);
+    expect(rule(".onboarding-signin .signin-actions")).toMatch(/justify-content:\s*center/);
+    expect(rule(".onboarding-signin .signin-choices")).toMatch(/justify-content:\s*center/);
+  });
+});
